@@ -755,6 +755,56 @@ int CExoResMan::ServiceFromImage(CRes* pRes, int bAsync)
     return 0;
 }
 
+// NONMATCH: everything but block layout matches. The original keeps the
+// head==NULL exit on the loop's own return block and aligns the loop head
+// (lea esp,[esp]); we emit the exit at the shared tail epilogue instead,
+// shifting every later offset.
+// FUNCTION: SWKOTOR 0x00407bd0
+int CExoResMan::ServiceFromEncapsulated(CRes* pRes, int bAsync)
+{
+    if (pRes == 0) {
+        return 0;
+    }
+    if (pRes->m_nStatus & 4) {
+        return 0;
+    }
+
+    CExoLinkedListPosition pos = m_lstEncapsulatedKeyTables.GetHeadPos();
+    if (pos) {
+        CExoKeyTable* pTable = m_lstEncapsulatedKeyTables.GetAtPos(pos);
+        while (pos) {
+            if (pTable && (pTable->m_nTableID & 0x0fffffff) == ((pRes->m_nID >> 14) & 0x3f)) {
+                if (bAsync) {
+                    pTable->m_ppResFile[0]->AddAsyncRefs();
+                    unsigned long nSize = pTable->m_ppResFile[0]->GetResourceSize(pRes->m_nID & 0x3fff);
+                    pRes->m_nSize = nSize;
+                    if (!Malloc(pRes)) {
+                        pTable->m_ppResFile[0]->DelAsyncRefs();
+                        return 0;
+                    }
+                    m_pAsyncFile = pTable->m_ppResFile[0]->GetAsyncFile();
+                    pTable->m_ppResFile[0]->ReadResourceAsync(pRes->m_nID, pRes->m_pResource, nSize, 0);
+                    return 1;
+                }
+                pTable->m_ppResFile[0]->AddRefs();
+                unsigned long nSize = pTable->m_ppResFile[0]->GetResourceSize(pRes->m_nID & 0x3fff);
+                pRes->m_nSize = nSize;
+                if (!Malloc(pRes) ||
+                    pTable->m_ppResFile[0]->ReadResource(pRes->m_nID, pRes->m_pResource, nSize, 0) != nSize) {
+                    pTable->m_ppResFile[0]->DelRefs();
+                    return 0;
+                }
+                pTable->m_ppResFile[0]->DelRefs();
+                int nResult = pRes->OnResourceServiced();
+                pRes->m_nStatus = (pRes->m_nStatus & ~4) | (nResult ? 4 : 0);
+                return nResult;
+            }
+            pTable = m_lstEncapsulatedKeyTables.GetNext(pos);
+        }
+    }
+    return 0;
+}
+
 // FUNCTION: SWKOTOR 0x004082d0
 int CExoResMan::ServiceFromEncapsulatedRaw(CRes* pRes, int nSize, char* pBuffer)
 {

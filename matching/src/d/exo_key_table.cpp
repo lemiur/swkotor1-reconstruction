@@ -599,6 +599,57 @@ struct KEY_KEY_ENTRY {
 void* __cdecl ExoMalloc(unsigned int nSize);    // 0x005e9350
 void __cdecl ExoFree(void* pMemory);            // 0x005e9360 (descriptive)
 
+// FUNCTION: SWKOTOR 0x0040f990
+int CExoKeyTable::AddResourceImageContents(int nFlags)
+{
+    CResRef cResRef;
+    RIM_ENTRY entry;
+
+    m_nFiles = 1;
+    m_ppResFile = new CExoBaseResFile*;
+    if (m_ppResFile == 0) {
+        return 0;
+    }
+    *m_ppResFile = new CExoResourceImageFile;
+    if (*m_ppResFile == 0) {
+        delete m_ppResFile;
+        m_ppResFile = 0;
+        return 0;
+    }
+    (*m_ppResFile)->m_sFileName = m_sName;
+    if (!(*m_ppResFile)->OpenFile()) {
+        return 0;
+    }
+    RIM_HEADER* pHeader = ((CExoResourceImageFile*)*m_ppResFile)->m_pHeader;
+    if (pHeader->nEntries <= 0) {
+        m_nTableType = 0;
+        if (*m_ppResFile) {
+            delete *m_ppResFile;
+        }
+        delete m_ppResFile;
+        m_ppResFile = 0;
+        return 0;
+    }
+    m_nTableSize = (unsigned long)(pHeader->nEntries * 1.2);
+    m_pTable = AllocateTable(m_nTableSize);
+    if (m_pTable == 0) {
+        m_nTableType = 0;
+        if (*m_ppResFile) {
+            delete *m_ppResFile;
+        }
+        delete m_ppResFile;
+        m_ppResFile = 0;
+        return 0;
+    }
+    for (unsigned long i = 0; i < pHeader->nEntries; i++) {
+        entry = *((CExoResourceImageFile*)*m_ppResFile)->GetEntry(i);
+        cResRef = entry.resRef;
+        entry.nID = (((m_nTableID & 0x3ff) | 0x400) << 20) | (entry.nID & 0xfffff);
+        AddKey(&cResRef, (unsigned short)entry.nType, entry.nID, nFlags);
+    }
+    return 1;
+}
+
 // FUNCTION: SWKOTOR 0x0040fb80
 int CExoKeyTable::AddKeyTableContents(int nFlags)
 {

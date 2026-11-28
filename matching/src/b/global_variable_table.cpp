@@ -1,5 +1,7 @@
 // CSWGlobalVariableTable (0x00528E50-0x0052B270).
 
+#include "b/exo_string.h"
+#include "b/res_gff.h"
 #include "b/global_variable_table.h"
 
 #include <string.h>

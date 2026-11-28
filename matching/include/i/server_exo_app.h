@@ -473,13 +473,7 @@ public:
     CSWSAreaMap* m_pAreaMap;                        // +0x218
 };
 
-struct CSWGlobalVariableTable {
-    CSWGlobalVariableTable();                       // 0x0052B170
-    ~CSWGlobalVariableTable();                      // 0x00528DE0
-    int Load();                                     // 0x0052ADE0
-    void ReadCatalogue(const CResRef& cResRef);     // 0x0052AE50
-    char m_data[0x1b770 - 0x100fc];
-};
+#include "b/global_variable_table.h"
 
 struct CSWPartyTable {
     CSWPartyTable();                                // 0x00563D20

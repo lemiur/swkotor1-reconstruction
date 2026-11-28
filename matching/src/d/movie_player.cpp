@@ -156,56 +156,7 @@ public:
 
 void __cdecl RunFrame(float fDelta, int bRunServer, int bNoRender);    // 0x00401c10
 
-class CExoMoviePlayerInternal {
-public:
-    CExoMoviePlayerInternal();
-    ~CExoMoviePlayerInternal();
-
-    int m_bQuit;                    // 0x00
-    void* m_hEvent;                 // 0x04
-    CExoArrayList<CExoString> m_lstMovies;  // 0x08
-    int m_bAbort;                   // 0x14
-    int m_n18;                      // 0x18
-    int m_bDirty;                   // 0x1c
-    int m_n20;                      // 0x20
-    int m_bClosing;                 // 0x24
-    CExoString m_sMovie;            // 0x28
-    int m_nState;                   // 0x30
-    int m_n34;                      // 0x34
-    void* m_hThread;                // 0x38
-    unsigned long m_nThreadId;      // 0x3c
-    CExoCriticalSection m_csFade;   // 0x40
-    class CSWGuiFadePanel* m_pFadePanel;    // 0x44
-    BINK* m_hBink;                  // 0x48
-    BINKBUFFER* m_hBinkBuffer;      // 0x4c
-    void* m_hWnd;                   // 0x50
-    char pad_0x54[0x0c];
-    int m_n60;                      // 0x60
-    int m_n64;                      // 0x64
-    CExoString m_sMovieFile;        // 0x68
-    int m_n70;                      // 0x70
-    char pad_0x74[0x10];
-    int m_nOffsetX;                 // 0x84
-    int m_nOffsetY;                 // 0x88
-    int m_n8c;                      // 0x8c
-    CExoArrayList<int> m_lstSkippable;      // 0x90
-    void* m_p9c;                    // 0x9c
-
-    void CloseMovie();
-    void SetMode(int n);
-    void SetSkip(int n, int bForce);
-    int GetState();
-    void StopMovie();
-    void CheckWindowPos(MOVIE_RECT* pRect);
-    int PlayLoop(int n);
-    void ShowFadePanel();
-    void HideFadePanel();
-    void UpdateWindowPos(MOVIE_RECT* pRect);
-    void Resume();
-    int OpenMovie(const CExoString& sMovie);                    // 0x004053e0
-    void PlayMoviesAsync(CExoArrayList<CExoString>& lstMovies, int n, CExoArrayList<int>* pSkippable);
-    static unsigned long __stdcall ThreadProc(void* pParam);   // 0x00405b30
-};
+#include "shared/exo_movie_player_internal.h"
 
 void* g_hMovieWnd;                  // 0x007a3cf8
 
@@ -242,7 +193,7 @@ void CExoMoviePlayerInternal::SetMode(int n)
 }
 
 // FUNCTION: SWKOTOR 0x00404c40
-void CExoMoviePlayerInternal::SetSkip(int n, int bForce)
+void CExoMoviePlayerInternal::CancelMovie(int n, int bForce)
 {
     if (bForce || (m_nState == 1 && m_p9c)) {
         m_bAbort = 1;
@@ -251,7 +202,7 @@ void CExoMoviePlayerInternal::SetSkip(int n, int bForce)
 }
 
 // FUNCTION: SWKOTOR 0x00404dd0
-int CExoMoviePlayerInternal::GetState()
+int CExoMoviePlayerInternal::IsMoviePlaying()
 {
     return m_nState;
 }
@@ -424,8 +375,8 @@ CExoMoviePlayerInternal::CExoMoviePlayerInternal()
 }
 
 // FUNCTION: SWKOTOR 0x00405e50
-void CExoMoviePlayerInternal::PlayMoviesAsync(CExoArrayList<CExoString>& lstMovies, int n,
-                                              CExoArrayList<int>* pSkippable)
+void CExoMoviePlayerInternal::PlayMoviesAsync(const CExoArrayList<CExoString>& lstMovies, int n,
+                                              const CExoArrayList<int>* pSkippable)
 {
     SetThreadPriority(m_hThread, 0);
     m_lstMovies = lstMovies;
@@ -461,7 +412,7 @@ public:
 inline CClientOptions* GetClientOptions() { return g_pAppManager->m_pClientExoApp->GetClientOptions(); }
 
 // NONMATCH: 23 insns; the original keeps g_pMoviePlayer in ecx across SetMode
-// (no reload before SetSkip), i.e. cross-function register knowledge.
+// (no reload before CancelMovie), i.e. cross-function register knowledge.
 // FUNCTION: SWKOTOR 0x00405190
 long __stdcall MovieWndProc(void* hWnd, unsigned int nMsg, unsigned int wParam, long lParam)
 {
@@ -473,30 +424,30 @@ long __stdcall MovieWndProc(void* hWnd, unsigned int nMsg, unsigned int wParam, 
         break;
     case 0x100:
         if (wParam == 0x1b && g_pMoviePlayer) {
-            g_pMoviePlayer->SetSkip(0, 0);
+            g_pMoviePlayer->CancelMovie(0, 0);
         }
         break;
     case 0x1c:
         if (wParam == 0 && g_pMoviePlayer && !g_pMoviePlayer->m_bClosing) {
             g_pMoviePlayer->SetMode(0);
-            g_pMoviePlayer->SetSkip(1, 1);
+            g_pMoviePlayer->CancelMovie(1, 1);
         }
         break;
     case 0x105:
         if (wParam == 0x0d && (lParam & 0x20000000) && g_pMoviePlayer) {
             g_pMoviePlayer->SetMode(1);
-            g_pMoviePlayer->SetSkip(1, 1);
+            g_pMoviePlayer->CancelMovie(1, 1);
             return 0;
         }
         break;
     case 0x202:
         if (g_pMoviePlayer && !GetClientOptions()->m_bSwapMouseButtons) {
-            g_pMoviePlayer->SetSkip(0, 0);
+            g_pMoviePlayer->CancelMovie(0, 0);
         }
         return 0;
     case 0x205:
         if (g_pMoviePlayer && GetClientOptions()->m_bSwapMouseButtons) {
-            g_pMoviePlayer->SetSkip(0, 0);
+            g_pMoviePlayer->CancelMovie(0, 0);
         }
         return 0;
     case 0x201:

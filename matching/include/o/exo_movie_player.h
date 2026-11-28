@@ -13,21 +13,7 @@ public:
     int array_size;
 };
 
-class CExoMoviePlayerInternal {
-public:
-    CExoMoviePlayerInternal();                      // 0x00405D70
-    ~CExoMoviePlayerInternal();                     // 0x00405A50
-    void CancelMovie(int nSkip, int bForce);        // 0x00404C40
-    int IsMoviePlaying();                           // 0x00404DD0
-    void ShowFadePanel();                           // 0x00404E00
-    void HideFadePanel();                           // 0x00404F00
-    int GetNumberOfMoviesToPlay();                  // 0x00405040
-    void Resume();                                  // 0x00405050
-    void PlayMoviesAsync(const CExoArrayList<CExoString>& lstMovies, int nFlags,
-                         const CExoArrayList<int>* pSkippable); // 0x00405E50
-
-    char pad_0x0[0xa0];
-};
+#include "shared/exo_movie_player_internal.h"
 
 #include "shared/exo_movie_player.h"
 

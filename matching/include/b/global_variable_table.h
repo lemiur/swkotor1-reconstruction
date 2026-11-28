@@ -2,8 +2,11 @@
 #ifndef B_GLOBAL_VARIABLE_TABLE_H
 #define B_GLOBAL_VARIABLE_TABLE_H
 
-#include "b/exo_string.h"
-#include "b/res_gff.h"
+#include "shared/exo_string.h"
+
+class CResGFF;
+struct CResStruct;
+class CResRef;
 
 class CScriptLocation {
 public:

@@ -102,9 +102,7 @@ public:
     void SetNavigation(int nDirection, CSWGuiControl* pControl); // 0x00417660
 };
 
-class CSWGuiScrollBar {
-public:
-};
+class CSWGuiScrollBar;
 
 // Control vtable slots used here.
 class CSWGuiControl {
