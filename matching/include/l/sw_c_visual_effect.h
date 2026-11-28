@@ -280,25 +280,7 @@ public:
 };
 
 // Client projectile (nwcprojectile.o, 0x1C8 bytes); only what ApplyMirv uses.
-class CSWCProjectile : public CSWCObject {
-public:
-    CSWCProjectile();                               // 0x006D57B0
-    void SetDuration(unsigned long nDuration);      // 0x006D2C30
-    void SetSpellId(int nSpell);                    // 0x006D41B0
-    int PlayAnimation(unsigned short nAnim);        // 0x006D4250
-    void SetTarget(unsigned long oidTarget, const CExoString& sNode);  // 0x006D42D0
-    void SetMode(int nMode);                        // 0x006D6EE0
-    void SetTargetPosition(const Vector& vPosition);    // 0x0064B4D0
-
-    char pad_0x3c[0x114 - 0x3c];
-    Vector m_vTargetPosition;                       // 0x114
-    char pad_0x120[0x158 - 0x120];
-    unsigned char m_n158;                           // 0x158
-    char pad_0x159[0x1a1 - 0x159];
-    unsigned char m_n1A1;                           // 0x1a1
-    char pad_0x1a2[0x1c4 - 0x1a2];
-    unsigned long m_oidSource;                      // 0x1c4
-};
+#include "shared/swc_projectile.h"
 
 class CSWCMiniGame;
 
