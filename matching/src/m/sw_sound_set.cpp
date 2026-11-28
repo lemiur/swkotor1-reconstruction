@@ -23,22 +23,7 @@ public:
 
 #include "shared/globals.h"
 
-template <class T, int nType>
-class CResHelper {
-public:
-    CResHelper()
-    {
-        m_pRes = 0;
-        m_cResRef = "";
-        m_bAutoRequest = 0;
-    }
-    virtual ~CResHelper();
-    void SetResRef(const CResRef& cResRef, int bAutoRequest);
-
-    int m_bAutoRequest;                             // 0x04
-    T* m_pRes;                                      // 0x08
-    CResRef m_cResRef;                              // 0x0c
-};
+#include "shared/res_helper.h"
 
 template <class T, int nType>
 CResHelper<T, nType>::~CResHelper()

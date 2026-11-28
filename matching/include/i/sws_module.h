@@ -145,15 +145,7 @@ public:
     virtual ~CResIFO();
 };
 
-template <class T, int nType>
-class CResHelper {
-public:
-    CResHelper() {}
-    virtual ~CResHelper();                          // <CResIFO, 2014> 0x004C4C60
-    int m_bAutoRequest;
-    T* m_pRes;
-    CResRef m_cResRef;
-};
+#include "shared/res_helper.h"
 
 template <class T>
 class CExoArrayList {

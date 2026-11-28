@@ -21,15 +21,7 @@ public:
     AreaGFF();                                      // 0x00504830
 };
 
-template <class T, int nType>
-class CResHelper {
-public:
-    virtual ~CResHelper();
-    void SetResRef(const CResRef& cResRef, int bAutoRequest);
-    int m_bAutoRequest;                             // 0x04
-    T* m_pRes;                                      // 0x08
-    CResRef m_cResRef;                              // 0x0c
-};
+#include "shared/res_helper.h"
 
 template <class T, int nType>
 CResHelper<T, nType>::~CResHelper()

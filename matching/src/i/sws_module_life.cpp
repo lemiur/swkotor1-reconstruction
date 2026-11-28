@@ -18,21 +18,7 @@ public:
     virtual ~CResIFO();
 };
 
-template <class T, int nType>
-class CResHelper {
-public:
-    CResHelper()
-    {
-        m_pRes = NULL;
-        m_cResRef = "";
-        m_bAutoRequest = 0;
-    }
-    virtual ~CResHelper();                          // 0x004C4C60
-    void SetResRef(const CResRef& cResRef, int bAutoRequest);  // 0x004C4CC0
-    int m_bAutoRequest;                             // +0x04
-    T* m_pRes;                                      // +0x08
-    CResRef m_cResRef;                              // +0x0c
-};
+#include "shared/res_helper.h"
 
 class CSWSModule;
 

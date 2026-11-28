@@ -36,22 +36,7 @@ public:
     int m_bBinary;                  // 0x38
 };
 
-template <class T, int nType>
-class CResHelper {
-public:
-    CResHelper()
-    {
-        m_pRes = 0;
-        m_cResRef = "";
-        m_bAutoRequest = 0;
-    }
-    virtual ~CResHelper();
-    void SetResRef(const CResRef& cResRef, int bAutoRequest);
-
-    int m_bAutoRequest;     // 0x04
-    T* m_pRes;              // 0x08
-    CResRef m_cResRef;      // 0x0c
-};
+#include "shared/res_helper.h"
 
 // vtable 0x0073e2f8
 class C2DA : public CResHelper<CRes2DA, 2017> {
