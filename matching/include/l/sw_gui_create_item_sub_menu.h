@@ -22,9 +22,7 @@ public:
     char pad_0x10[0x4];
 };
 
-struct CResStruct {
-    unsigned long m_nStructIndex;
-};
+#include "shared/res_struct.h"
 
 class CRes {
 public:

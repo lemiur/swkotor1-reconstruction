@@ -55,13 +55,9 @@ struct CResGFFLabel {
     char m_pLabel[16];
 };
 
-struct CResStruct {
-    unsigned long m_nStructIndex;
-};
+#include "shared/res_struct.h"
 
-struct CResList : public CResStruct {
-    char m_pLabel[16];
-};
+#include "shared/res_struct.h"
 
 // vtable 0x0073e2c4
 class CResGFF : public CRes {

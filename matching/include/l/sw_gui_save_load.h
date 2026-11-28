@@ -16,9 +16,7 @@
 #define L_SAVE_VTABLE
 #endif
 
-struct CResStruct {
-    unsigned long m_nStructIndex;
-};
+#include "shared/res_struct.h"
 
 class CResGFF {
 public:

@@ -1,6 +1,6 @@
 // CSWMiniEnemy (b0062 message leaves).
 
-class CResStruct;
+struct CResStruct;
 
 class CResGFF {
 public:

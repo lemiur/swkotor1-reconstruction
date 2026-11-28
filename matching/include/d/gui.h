@@ -16,13 +16,9 @@ extern "C" int __cdecl strcmp(const char* a, const char* b);
 
 #include "shared/res_ref.h"
 
-struct CResStruct {
-    unsigned long m_nStructIndex;
-};
+#include "shared/res_struct.h"
 
-struct CResList : public CResStruct {
-    char m_pLabel[16];
-};
+#include "shared/res_struct.h"
 
 #include "shared/vector.h"
 

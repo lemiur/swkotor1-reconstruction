@@ -13,9 +13,7 @@
 
 #include "shared/exo_string.h"
 
-struct CResStruct {
-    unsigned long m_nStructIndex;
-};
+#include "shared/res_struct.h"
 
 class CResGFF;
 

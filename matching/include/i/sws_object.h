@@ -41,14 +41,9 @@ inline float operator*(const Vector& a, const Vector& b)
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-struct CResStruct {
-    unsigned long m_nStructIndex;
-};
+#include "shared/res_struct.h"
 
-struct CResList {
-    unsigned long m_nStructIndex;
-    char m_pLabel[16];
-};
+#include "shared/res_struct.h"
 
 class CResGFF {
 public:

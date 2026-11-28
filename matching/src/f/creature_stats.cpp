@@ -42,10 +42,7 @@ public:
     unsigned long m_nStructIndex;
 };
 
-class CResList {
-public:
-    char m_data[0x14];
-};
+#include "shared/res_struct.h"
 
 class CResGFF {
 public:

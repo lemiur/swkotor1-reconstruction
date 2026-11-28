@@ -1,9 +1,7 @@
 // Worker A round s3: CSWSCreature cutscene/gold/detection/inventory helpers.
 #include "a/sws_creature.h"
 
-struct CResStruct {
-    unsigned long m_nStructIndex;
-};
+#include "shared/res_struct.h"
 
 // FUNCTION: SWKOTOR 0x004F9FB0
 int CSWSCreature::AddCutsceneAttackActions(unsigned long oidTarget, int nAnimation, int nResult, int nDamage)

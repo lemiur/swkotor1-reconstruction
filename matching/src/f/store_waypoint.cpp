@@ -7,7 +7,7 @@
 
 #include "shared/vector.h"
 
-class CResStruct;
+struct CResStruct;
 
 class CResGFF {
 public:

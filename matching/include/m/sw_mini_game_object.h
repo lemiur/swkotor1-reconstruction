@@ -164,15 +164,9 @@ public:
 
 #include "shared/res_ref.h"
 
-class CResStruct {
-public:
-    unsigned long m_nStructIndex;
-};
+#include "shared/res_struct.h"
 
-class CResList {
-public:
-    char pad_0x0[0x10];
-};
+#include "shared/res_struct.h"
 
 class CResGFF {
 public:

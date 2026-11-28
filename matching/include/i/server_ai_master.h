@@ -7,13 +7,9 @@
 
 #include "shared/exo_string.h"
 
-struct CResStruct {
-    unsigned long m_nStructIndex;
-};
+#include "shared/res_struct.h"
 
-struct CResList : public CResStruct {
-    char m_pLabel[16];
-};
+#include "shared/res_struct.h"
 
 class CResGFF {
 public:

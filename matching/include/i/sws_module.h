@@ -102,14 +102,9 @@ extern "C" int strcmp(const char* a, const char* b);
 
 #include "shared/res_ref.h"
 
-struct CResStruct {
-    unsigned long m_nStructIndex;
-};
+#include "shared/res_struct.h"
 
-struct CResList {
-    unsigned long m_nStructIndex;
-    char m_pLabel[16];
-};
+#include "shared/res_struct.h"
 
 class CRes {
 public:

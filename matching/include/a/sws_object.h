@@ -15,14 +15,9 @@ class CSWSCreature;
 
 #include "shared/res_ref.h"
 
-struct CResStruct {
-    unsigned long m_nStructIndex;
-};
+#include "shared/res_struct.h"
 
-struct CResList {
-    unsigned long m_nStructIndex;
-    char m_pLabel[16];
-};
+#include "shared/res_struct.h"
 
 class CResGFF {
 public:
