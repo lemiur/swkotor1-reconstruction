@@ -373,7 +373,7 @@ void CSWGuiItemCreateMenu::HandleInputEvent(int nEvent, int bDown)
             if (m_nSelected > 0) {
                 m_nSelected--;
             } else if (m_nSelected == 0) {
-                m_nSelected = g_pRules->m_pBaseItems->m_nNumBaseItems;
+                m_nSelected = g_pRules->m_pBaseItemArray->m_nNumBaseItems;
             }
             if (m_pManager) {
                 m_pManager->PlayGuiSound(1);
@@ -381,9 +381,9 @@ void CSWGuiItemCreateMenu::HandleInputEvent(int nEvent, int bDown)
             break;
         case 0x32:
         case 0x3e:
-            if (g_pRules->m_pBaseItems->m_nNumBaseItems > m_nSelected) {
+            if (g_pRules->m_pBaseItemArray->m_nNumBaseItems > m_nSelected) {
                 m_nSelected++;
-            } else if (m_nSelected == g_pRules->m_pBaseItems->m_nNumBaseItems) {
+            } else if (m_nSelected == g_pRules->m_pBaseItemArray->m_nNumBaseItems) {
                 m_nSelected = 0;
             }
             if (m_pManager) {

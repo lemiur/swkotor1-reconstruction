@@ -608,22 +608,22 @@ float CSWSCreature::ComputeSpellRange(CExoString sRange, unsigned long oidTarget
         sRange = "T";
     }
     if (sRange == "P") {
-        fRange = g_pRules->m_fRangePersonal;
+        fRange = g_pRules->m_fPrimaryRange[0];
     }
     else if (sRange == "T") {
-        fRange = g_pRules->m_fRangeTouch;
+        fRange = g_pRules->m_fPrimaryRange[1];
     }
     else if (sRange == "S") {
-        fRange = g_pRules->m_fRangeShort;
+        fRange = g_pRules->m_fPrimaryRange[2];
     }
     else if (sRange == "M") {
-        fRange = g_pRules->m_fRangeMedium;
+        fRange = g_pRules->m_fPrimaryRange[3];
     }
     else if (sRange == "L") {
-        fRange = g_pRules->m_fRangeLong;
+        fRange = g_pRules->m_fPrimaryRange[4];
     }
     else if (sRange == "W") {
-        fRange = g_pRules->m_fRangeW;
+        fRange = g_pRules->m_fPrimaryRange[5];
     }
     fRange += m_pFollowInfo->m_fPersonalSpace - 0.1f;
     CSWSCreature* pTarget = GetServerExoApp()->GetCreatureByGameObjectID(oidTarget);

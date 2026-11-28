@@ -38,12 +38,7 @@ public:
     CSWBaseItem *GetBaseItem(int nBaseItem);
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0x34];
-    CSWBaseItemArray *m_pBaseItemArray;  // +0x34
-    CSWBaseItemArray *GetBaseItemArray() { return m_pBaseItemArray; }
-};
+#include "shared/sw_rules.h"
 
 #include "shared/globals.h"
 

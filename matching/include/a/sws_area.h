@@ -494,13 +494,7 @@ int BoxIntersect(Vector* pStart, Vector* pEnd, Vector* pMin, Vector* pMax); // 0
 
 #include "shared/two_dim_arrays.h"
 
-class CSWRules {
-public:
-    char pad_0x0[0xb8];
-    CTwoDimArrays* m_p2DArrays;                             // 0xb8
-
-    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
-};
+#include "shared/sw_rules.h"
 
 class CSWSArea {
 public:

@@ -39,15 +39,8 @@ struct CSWClass {
     char pad_0x55[0x1a0 - 0x55];
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0xab];
-    unsigned char m_nNumSkills;                     // 0xab
-    CSWClass* m_lstClasses;                         // 0xac
-    CSWRace* m_lstRaces;                            // 0xb0
-
-    CSWClass* GetClassObject(unsigned char nClass) { return &m_lstClasses[nClass]; }
-};
+#include "shared/sw_rules.h"
+inline CSWClass* CSWRules::GetClassObject(unsigned char nClass) { return &m_pClasses[nClass]; }
 
 #include "shared/globals.h"
 
@@ -257,7 +250,7 @@ void CSWCCreature::SaveCharGenCreature()
         pGFF->WriteFieldWORD(&cFeat, nFeatId, "Feat");
     }
 
-    CSWRace* pRace = &g_pRules->m_lstRaces[GetCreatureStats()->GetRace()];
+    CSWRace* pRace = &g_pRules->m_pRaces[GetCreatureStats()->GetRace()];
     pGFF->WriteFieldBYTE(&cTopLevel, GetCreatureStats()->GetSTR() - pRace->GetSTRAdjust(), "Str");
     pGFF->WriteFieldBYTE(&cTopLevel, GetCreatureStats()->GetDEX() - pRace->GetDEXAdjust(), "Dex");
     pGFF->WriteFieldBYTE(&cTopLevel, GetCreatureStats()->GetCON() - pRace->GetCONAdjust(), "Con");

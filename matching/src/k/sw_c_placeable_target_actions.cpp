@@ -57,11 +57,7 @@ public:
     char pad_0x18[0x8];
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0xb4];
-    CSWSkill* m_lstSkills;                          // 0xb4
-};
+#include "shared/sw_rules.h"
 
 #include "shared/globals.h"
 
@@ -201,7 +197,7 @@ void CSWCPlaceable::GetTargetActions(CSWCCreature* pSource, int nMenu, CSWGuiAct
             unsigned long oidSelf = m_idSelf;
             lstActions.element[nIndex].m_oidTarget = oidSelf;
             lstActions.element[nIndex].m_nActionId = 0x3f3;
-            lstActions.element[nIndex].m_resIcon = g_pRules->m_lstSkills[6].m_sIcon;
+            lstActions.element[nIndex].m_resIcon = g_pRules->m_pSkills[6].m_sIcon;
         }
         break;
     }

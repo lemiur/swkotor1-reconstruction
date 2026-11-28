@@ -147,15 +147,7 @@ public:
 
 #include "shared/two_dim_arrays.h"
 
-class CSWRules {
-public:
-    CSWRules();                                     // 0x00552C50
-    char pad_0x0[0xb8];
-    CTwoDimArrays* m_p2DArrays;                     // 0xb8
-    char pad_0xbc[0xdc - 0xbc];
-
-    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
-};
+#include "shared/sw_rules.h"
 
 class CExoResMan {
 public:

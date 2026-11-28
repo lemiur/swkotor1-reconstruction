@@ -44,7 +44,7 @@ int CCombatInformation::LoadData(CResGFF* pGFF, CResStruct* pStruct)
             pNode->m_n0 = pGFF->ReadFieldCHAR(&cElement, "Modifier", bSuccess, 0);
             pNode->m_n2 = pGFF->ReadFieldBYTE(&cElement, "WeaponWield", bSuccess, 0);
             pNode->m_n3 = pGFF->ReadFieldBYTE(&cElement, "VersusGoodEvil", bSuccess, 0);
-            pNode->m_n4 = pGFF->ReadFieldBYTE(&cElement, "VersusRace", bSuccess, g_pRules->GetAA());
+            pNode->m_n4 = pGFF->ReadFieldBYTE(&cElement, "VersusRace", bSuccess, g_pRules->GetNumRaces());
             m_lNodes14.Add(pNode);
         }
     }
@@ -56,7 +56,7 @@ int CCombatInformation::LoadData(CResGFF* pGFF, CResStruct* pStruct)
             pNode->m_n1 = pGFF->ReadFieldBYTE(&cElement, "ModifierType", bSuccess, 0);
             pNode->m_n2 = pGFF->ReadFieldBYTE(&cElement, "WeaponWield", bSuccess, 0);
             pNode->m_n3 = pGFF->ReadFieldBYTE(&cElement, "VersusGoodEvil", bSuccess, 0);
-            pNode->m_n4 = pGFF->ReadFieldBYTE(&cElement, "VersusRace", bSuccess, g_pRules->GetAA());
+            pNode->m_n4 = pGFF->ReadFieldBYTE(&cElement, "VersusRace", bSuccess, g_pRules->GetNumRaces());
             m_lNodes20.Add(pNode);
         }
     }

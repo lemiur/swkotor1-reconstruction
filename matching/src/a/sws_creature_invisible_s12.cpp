@@ -22,7 +22,7 @@ int CSWSCreature::GetInvisible(CSWSObject* pObject)
             return 0;
         }
         if (pEffect->m_nType == EFFECT_TYPE_0746738) {
-            if (nRace != pEffect->GetInteger(1) && g_pRules->m_nAA != pEffect->GetInteger(1)) {
+            if (nRace != pEffect->GetInteger(1) && g_pRules->m_nNumRaces != pEffect->GetInteger(1)) {
                 continue;
             }
             if (nType != pEffect->GetInteger(3) && pEffect->GetInteger(3) != 0) {
@@ -42,7 +42,7 @@ int CSWSCreature::GetInvisible(CSWSObject* pObject)
             }
         } else if (pEffect->m_nType == EFFECT_TYPE_0746778) {
             if (pViewer->GetAIStateReputation(m_idSelf) == 2 &&
-                (nRace == pEffect->GetInteger(1) || g_pRules->m_nAA == pEffect->GetInteger(1)) &&
+                (nRace == pEffect->GetInteger(1) || g_pRules->m_nNumRaces == pEffect->GetInteger(1)) &&
                 (nType == pEffect->GetInteger(3) || pEffect->GetInteger(3) == 0)) {
                 CSWSCreatureListEntry* pEntry = pViewer->GetFromList920(m_idSelf);
                 if (pEntry) {

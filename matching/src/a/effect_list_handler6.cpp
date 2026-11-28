@@ -338,21 +338,21 @@ int CSWSEffectListHandler::OnApplyPureEvilPowers(CSWSObject* pObject, CGameEffec
                 pNew->m_nType = 0xd;
                 pNew->SetInteger(0, 8);
                 pNew->SetInteger(1, 3);
-                pNew->SetInteger(2, g_pRules->m_nAA);
+                pNew->SetInteger(2, g_pRules->m_nNumRaces);
                 pNew->SetInteger(5, 1);
                 pCreature->ApplyEffect(pNew, 0, 0);
                 pNew = new CGameEffect(pEffect);
                 pNew->m_nType = 0xd;
                 pNew->SetInteger(0, 8);
                 pNew->SetInteger(1, 3);
-                pNew->SetInteger(2, g_pRules->m_nAA);
+                pNew->SetInteger(2, g_pRules->m_nNumRaces);
                 pNew->SetInteger(5, 2);
                 pCreature->ApplyEffect(pNew, 0, 0);
             } else if (nClass == CLASS_TYPE_JEDI_SENTINEL) {
                 CGameEffect* pNew = new CGameEffect(pEffect);
                 pNew->m_nType = 0x16;
                 pNew->SetInteger(0, 2);
-                pNew->SetInteger(1, g_pRules->m_nAA);
+                pNew->SetInteger(1, g_pRules->m_nNumRaces);
                 pCreature->ApplyEffect(pNew, 0, 0);
             }
         }

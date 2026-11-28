@@ -15,28 +15,7 @@ class CSWFeat;
 class CSWSkill;
 class CSWClass;
 
-class CSWRules {
-public:
-    CSWFeat* GetFeat(unsigned short nFeat);         // 0x00550C00
-    char pad_0x0[0x34];
-    class CSWBaseItemArrayL* m_pBaseItems;          // 0x34
-    unsigned long m_anExperienceTable[21];          // 0x38 (experience needed per level)
-    CSWSpellArray* m_pSpellArray;                   // 0x8c
-    char pad_0x90[0x10];
-    unsigned short* m_pFeatIds;                     // 0xa0 (sorted feat list)
-    unsigned short m_nNumFeats;                     // 0xa4
-    unsigned short m_nNumFeatIds;                   // 0xa6
-    char pad_0xa8[0x3];
-    unsigned char m_nNumSkills;                     // 0xab
-    CSWClass* m_pClasses;                           // 0xac
-    char pad_0xb0[0x4];
-    CSWSkill* m_pSkills;                            // 0xb4
-    CTwoDimArrays* m_p2DArrays;                     // 0xb8
-    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
-    class CSWBaseItemArrayL* GetBaseItemArray() { return m_pBaseItems; }
-    unsigned short GetFeatId(unsigned short nIndex) { return m_pFeatIds[nIndex]; }
-    unsigned char GetNumSkills() { return m_nNumSkills; }
-};
+#include "shared/sw_rules.h"
 
 #include "shared/globals.h"
 

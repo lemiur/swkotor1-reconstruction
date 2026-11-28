@@ -26,24 +26,7 @@ public:
     char pad_0x18[8];
 };
 
-class CSWRules {
-public:
-    virtual ~CSWRules();
-    char pad_0x4[0x30];
-    CSWBaseItemArray* m_pBaseItemArray;                      // 0x34
-    char pad_0x38[0x8c - 0x38];
-    CSWSpellArray* m_pSpellArray;                            // 0x8c
-    CSWFeat* m_pFeats;                                       // 0x90
-    char* m_p94;
-    char* m_p98;
-    char* m_p9C;
-    char* m_pA0;
-    char pad_0xa4[8];
-    CSWClass* m_pClasses;                                    // 0xac
-    CSWRace* m_pRaces;                                       // 0xb0
-    CSWSkill* m_pSkills;                                     // 0xb4
-    CTwoDimArrays* m_p2DArrays;                              // 0xb8
-};
+#include "shared/sw_rules.h"
 
 // FUNCTION: SWKOTOR 0x00551440
 CSWRules::~CSWRules()
@@ -56,7 +39,7 @@ CSWRules::~CSWRules()
     if (m_pBaseItemArray) { delete m_pBaseItemArray; m_pBaseItemArray = 0; }
     if (m_pSpellArray) { delete m_pSpellArray; m_pSpellArray = 0; }
     if (m_pFeats) { delete[] m_pFeats; m_pFeats = 0; }
-    if (m_pA0) { delete[] m_pA0; m_pA0 = 0; }
+    if (m_pFeatIds) { delete[] m_pFeatIds; m_pFeatIds = 0; }
     if (m_pClasses) { delete[] m_pClasses; m_pClasses = 0; }
     if (m_pRaces) { delete[] m_pRaces; m_pRaces = 0; }
     if (m_pSkills) { delete[] m_pSkills; m_pSkills = 0; }

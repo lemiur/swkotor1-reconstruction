@@ -139,7 +139,7 @@ public: char data[16]; CSWPortrait(); ~CSWPortrait(); int SetPortraitId(unsigned
 };
 #include "shared/two_da.h"
 #include "shared/two_dim_arrays.h"
-class CSWRules { public: char pad_0x0[0xb8]; CTwoDimArrays* m_p2DArrays; };
+#include "shared/sw_rules.h"
 #include "shared/globals.h"
 class CSWCModule;
 class CGuiInGame { public: char pad_0x0[0xb4]; int m_bItemsHidden; int IsLoopingDialogAnimation(unsigned short); int IsFireForgetDialogAnimation(unsigned short); };

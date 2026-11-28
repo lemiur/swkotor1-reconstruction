@@ -8,9 +8,7 @@
 #include "shared/two_dim_arrays.h"
 class CSWBaseItem { public: char pad_000[0x18]; unsigned char m_nModelType; char pad_019[0x48-0x19]; void* m_pModelHook; };
 class CSWBaseItemArray { public: CSWBaseItem* GetBaseItem(int); };
-class CSWRules { public: char pad_000[0x34]; CSWBaseItemArray* m_pBaseItemArray; char pad_038[0xb8-0x38]; CTwoDimArrays* m_p2DArrays;
- CSWBaseItemArray* GetBaseItemArray() { return m_pBaseItemArray; }
- CTwoDimArrays* Get2DArrays() { return m_p2DArrays; } };
+#include "shared/sw_rules.h"
 #include "shared/globals.h"
 class CSWCArea { public: char pad_000[0x184]; int m_nAreaState; void AddCorpse(unsigned long); };
 class CSWCModule { public: char pad_000[0x48]; CSWCArea* m_pArea; };

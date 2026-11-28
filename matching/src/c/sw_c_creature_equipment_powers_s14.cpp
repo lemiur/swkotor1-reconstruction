@@ -137,11 +137,7 @@ public:
     CSWSpell* GetSpell(int nSpell);                 // 0x0059B6D0
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0x8c];
-    CSWSpellArray* m_pSpellArray;                   // 0x8c
-};
+#include "shared/sw_rules.h"
 
 
 class CSWCCreature {

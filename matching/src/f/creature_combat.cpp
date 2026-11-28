@@ -100,10 +100,7 @@ int CSWSCreature::IsLightsaberEquipped()
 // ---------------------------------------------------------------------------
 // CSWClass
 
-class CSWRules {
-public:
-    int IsFeatUseable(unsigned short nFeat);
-};
+#include "shared/sw_rules.h"
 #include "shared/globals.h"
 
 #include "shared/sw_class_feat.h"

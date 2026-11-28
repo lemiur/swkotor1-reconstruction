@@ -12,14 +12,7 @@ public:
 
 #include "shared/two_dim_arrays.h"
 
-class CSWRules {
-public:
-    char pad_0x0[0xaa];
-    unsigned char m_nRacialTypeInvalid;  // +0xaa (placeholder name)
-    char pad_0xab[0xb8 - 0xab];
-    CTwoDimArrays *m_p2DArrays;      // +0xb8
-    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
-};
+#include "shared/sw_rules.h"
 
 #include "shared/globals.h"
 
@@ -89,7 +82,7 @@ int CSWSCreatureStats::GetEffectImmunity(unsigned char nImmunityType, CSWSCreatu
         nRace = pVersus->m_pStats->m_nRace;
         nAlignment = pVersus->m_pStats->GetSimpleAlignmentGoodEvil();
     } else {
-        nRace = g_pRules->m_nRacialTypeInvalid;
+        nRace = g_pRules->m_nNumRaces;
         nAlignment = -1;
     }
     CExoArrayList<CGameEffect *> *pEffects = &m_pBaseCreature->m_appliedEffects;
@@ -102,7 +95,7 @@ int CSWSCreatureStats::GetEffectImmunity(unsigned char nImmunityType, CSWSCreatu
         int nVsAlignment = pEffect->GetInteger(2);
         if (pEffect->m_nType == EFFECT_TRUETYPE_IMMUNITY &&
             (nType == IMMUNITY_TYPE_NONE || nType == nImmunityType) &&
-            (nVsRace == g_pRules->m_nRacialTypeInvalid || nVsRace == nRace) &&
+            (nVsRace == g_pRules->m_nNumRaces || nVsRace == nRace) &&
             (!nVsAlignment || nVsAlignment == nAlignment))
             return 1;
     }

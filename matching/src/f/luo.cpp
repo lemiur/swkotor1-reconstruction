@@ -411,11 +411,7 @@ void CSWSPlayerLastUpdateObject::AddKnownSpell(unsigned char nClass, unsigned ch
 
 // ---------------------------------------------------------------------------
 
-class CSWRules {
-public:
-    char pad_0x0[0xab];
-    unsigned char m_nNumSkills;                         // +0xab
-};
+#include "shared/sw_rules.h"
 
 
 #include "shared/sw_combat_information.h"

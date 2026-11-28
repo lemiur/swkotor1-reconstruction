@@ -362,7 +362,7 @@ int CSWSItemPropertyHandler::ApplyACBonus(CSWSItem* pItem, CSWItemProperty* pPro
     pEffect->SetInteger(0, g_pRules->GetBaseItem(pItem->m_nBaseItem)->m_nACEnchantmentType);
     pEffect->SetInteger(1, nValue);
     pEffect->SetInteger(5, AC_DEFLECTION_BONUS_VS_DAMAGE);
-    pEffect->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+    pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     if (pProperty->m_nPropertyName == 2) {
         int nACType = pProperty->m_nSubType;
         if (nACType > 0 && nACType <= 3) {
@@ -400,7 +400,7 @@ int CSWSItemPropertyHandler::ApplyDecreasedAC(CSWSItem* pItem, CSWItemProperty* 
     pEffect->SetCreator(pItem->m_idSelf);
     pEffect->SetInteger(0, pProperty->m_nSubType);
     pEffect->SetInteger(1, nValue);
-    pEffect->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+    pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     pEffect->SetInteger(5, AC_DEFLECTION_BONUS_VS_DAMAGE);
     pCreature->ApplyEffect(pEffect, bLoadingGame, 0);
     return 0;
@@ -427,7 +427,7 @@ int CSWSItemPropertyHandler::ApplyDecreasedSkillModifier(CSWSItem* pItem, CSWIte
     pEffect->SetCreator(pItem->m_idSelf);
     pEffect->SetInteger(0, pProperty->m_nSubType);
     pEffect->SetInteger(1, nValue);
-    pEffect->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+    pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     pCreature->ApplyEffect(pEffect, bLoadingGame, 0);
     return 0;
 }
@@ -573,7 +573,7 @@ int CSWSItemPropertyHandler::RemoveDecreasedAC(CSWSItem* pItem, CSWItemProperty*
             pEffect->m_oidCreator == pItem->m_idSelf) {
             unsigned short nSub = pProperty->m_nSubType;
             if (pEffect->GetInteger(0) == nSub && pEffect->GetInteger(1) == nValue) {
-                unsigned char nRacialType = g_pRules->m_nDifficultyRacialType;
+                unsigned char nRacialType = g_pRules->m_nNumRaces;
                 if (pEffect->GetInteger(2) == nRacialType) {
                     pCreature->RemoveEffectById(pEffect->m_nID);
                     break;
@@ -605,7 +605,7 @@ int CSWSItemPropertyHandler::RemoveDecreasedSkillModifier(CSWSItem* pItem, CSWIt
             pEffect->m_oidCreator == pItem->m_idSelf) {
             unsigned short nSub = pProperty->m_nSubType;
             if (pEffect->GetInteger(0) == nSub && pEffect->GetInteger(1) == nValue) {
-                unsigned char nRacialType = g_pRules->m_nDifficultyRacialType;
+                unsigned char nRacialType = g_pRules->m_nNumRaces;
                 if (pEffect->GetInteger(2) == nRacialType) {
                     pCreature->RemoveEffectById(pEffect->m_nID);
                     break;
@@ -687,7 +687,7 @@ int CSWSItemPropertyHandler::ApplyChangedSavingThrow(CSWSItem* pItem, int nValue
     }
     pEffect->SetInteger(0, nValue);
     pEffect->SetInteger(2, 0);
-    pEffect->SetInteger(3, g_pRules->m_nDifficultyRacialType);
+    pEffect->SetInteger(3, g_pRules->m_nNumRaces);
     pCreature->ApplyEffect(pEffect, bLoadingGame, 0);
     return 0;
 }
@@ -706,7 +706,7 @@ int CSWSItemPropertyHandler::RemoveChangedSavingThrow(int nValue, CSWSItem* pIte
             pEffect->m_oidCreator == pItem->m_idSelf &&
             pEffect->GetInteger(0) == nValue &&
             pEffect->GetInteger(1) == 0) {
-            unsigned char nRacialType = g_pRules->m_nDifficultyRacialType;
+            unsigned char nRacialType = g_pRules->m_nNumRaces;
             if (pEffect->GetInteger(3) == nRacialType) {
                 int nType = pCreature->m_appliedEffects.element[i]->GetInteger(1);
                 if ((nType == 1 && nSaveType == 1) || (nType == 3 && nSaveType == 3) ||
@@ -741,7 +741,7 @@ int CSWSItemPropertyHandler::ApplyAttackPenalty(CSWSItem* pItem, CSWItemProperty
     unsigned long oidItem = pItem->m_idSelf;
     pEffect->SetCreator(oidItem);
     pEffect->SetInteger(0, nValue);
-    pEffect->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+    pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     if (nSlot == 0x10) {
         pEffect->SetInteger(1, ITEM_SLOT_ATTACK_TYPE_RIGHT_WEAPON);
     }
@@ -811,7 +811,7 @@ int CSWSItemPropertyHandler::ApplyDamagePenalty(CSWSItem* pItem, CSWItemProperty
     }
     pEffect->SetInteger(0, nValue);
     pEffect->SetInteger(1, pItem->GetDamageFlags());
-    pEffect->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+    pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     if (g_pRules->GetBaseItem(pItem->m_nBaseItem)->m_nWeaponWield == 3) {
         CGameEffect* pOffHand = new CGameEffect(0);
         pOffHand->CopyEffect(pEffect, 0);
@@ -841,7 +841,7 @@ int CSWSItemPropertyHandler::RemoveEnhancementPenalty(CSWSItem* pItem, CSWItemPr
             pEffect->GetDurationType() == SUBTYPE_EQUIPPED &&
             pEffect->m_oidCreator == pItem->m_idSelf &&
             pEffect->GetInteger(0) == nValue) {
-            unsigned char nRacialType = g_pRules->m_nDifficultyRacialType;
+            unsigned char nRacialType = g_pRules->m_nNumRaces;
             if (pEffect->GetInteger(2) == nRacialType) {
                 if (nSlot == 0x10) {
                     if (pEffect->GetInteger(1) != ITEM_SLOT_ATTACK_TYPE_RIGHT_WEAPON) { i++; continue; }
@@ -874,7 +874,7 @@ int CSWSItemPropertyHandler::RemoveEnhancementPenalty(CSWSItem* pItem, CSWItemPr
             pEffect->GetDurationType() == SUBTYPE_EQUIPPED &&
             pEffect->m_oidCreator == pItem->m_idSelf &&
             pEffect->GetInteger(0) == nValue) {
-            unsigned char nRacialType = g_pRules->m_nDifficultyRacialType;
+            unsigned char nRacialType = g_pRules->m_nNumRaces;
             if (pEffect->GetInteger(2) == nRacialType) {
                 if (nSlot == 0x10) {
                     if (pEffect->GetInteger(5) != ITEM_SLOT_DAMAGE_TYPE_RIGHT_WEAPON) { i++; continue; }
@@ -928,7 +928,7 @@ int CSWSItemPropertyHandler::RemoveAttackPenalty(CSWSItem* pItem, CSWItemPropert
             pEffect->GetDurationType() == SUBTYPE_EQUIPPED &&
             pEffect->m_oidCreator == pItem->m_idSelf &&
             pEffect->GetInteger(0) == nValue) {
-            unsigned char nRacialType = g_pRules->m_nDifficultyRacialType;
+            unsigned char nRacialType = g_pRules->m_nNumRaces;
             if (pEffect->GetInteger(2) == nRacialType) {
                 if (nSlot == 0x10) {
                     if (pEffect->GetInteger(1) != ITEM_SLOT_ATTACK_TYPE_RIGHT_WEAPON) { i++; continue; }
@@ -980,7 +980,7 @@ int CSWSItemPropertyHandler::RemoveDamagePenalty(CSWSItem* pItem, CSWItemPropert
             pEffect->GetDurationType() == SUBTYPE_EQUIPPED &&
             pEffect->m_oidCreator == pItem->m_idSelf &&
             pEffect->GetInteger(0) == nValue) {
-            unsigned char nRacialType = g_pRules->m_nDifficultyRacialType;
+            unsigned char nRacialType = g_pRules->m_nNumRaces;
             if (pEffect->GetInteger(2) == nRacialType) {
                 if (nSlot == 0x10) {
                     if (pEffect->GetInteger(5) != ITEM_SLOT_DAMAGE_TYPE_RIGHT_WEAPON) { i++; continue; }
@@ -1061,7 +1061,7 @@ int CSWSItemPropertyHandler::RemoveDamageBonus(CSWSItem* pItem, CSWItemProperty*
             if (bMatch && pEffect->GetInteger(1) == 1 << nDamageType) {
                 int bRemove = 1;
                 if (pProperty->m_nPropertyName == 0xb || pProperty->m_nPropertyName == 0xc) {
-                    if (pEffect->GetInteger(2) != g_pRules->m_nDifficultyRacialType) {
+                    if (pEffect->GetInteger(2) != g_pRules->m_nNumRaces) {
                         bRemove = 0;
                     }
                 }
@@ -1132,7 +1132,7 @@ int CSWSItemPropertyHandler::RemoveAttackBonus(CSWSItem* pItem, CSWItemProperty*
                 { i++; continue; }
             }
             if (pProperty->m_nPropertyName == 0x26 || pProperty->m_nPropertyName == 0x27) {
-                unsigned char nRacialType = g_pRules->m_nDifficultyRacialType;
+                unsigned char nRacialType = g_pRules->m_nNumRaces;
                 if (pEffect->GetInteger(2) != nRacialType) { i++; continue; }
             }
             if (pProperty->m_nPropertyName == 0x27) {
@@ -1200,7 +1200,7 @@ int CSWSItemPropertyHandler::RemoveEnhancementBonus(CSWSItem* pItem, CSWItemProp
                 continue;
             }
             if (pProperty->m_nPropertyName == 5 || pProperty->m_nPropertyName == 6) {
-                unsigned char nRacialType = g_pRules->m_nDifficultyRacialType;
+                unsigned char nRacialType = g_pRules->m_nNumRaces;
                 if (pEffect->GetInteger(2) != nRacialType) { i++; continue; }
             }
             if (pProperty->m_nPropertyName == 6) {
@@ -1250,7 +1250,7 @@ int CSWSItemPropertyHandler::RemoveEnhancementBonus(CSWSItem* pItem, CSWItemProp
             }
             if ((pEffect->GetInteger(1) & pItem->GetDamageFlags()) == 0) { i++; continue; }
             if (pProperty->m_nPropertyName == 5 || pProperty->m_nPropertyName == 6) {
-                unsigned char nRacialType = g_pRules->m_nDifficultyRacialType;
+                unsigned char nRacialType = g_pRules->m_nNumRaces;
                 if (pEffect->GetInteger(2) != nRacialType) { i++; continue; }
             }
             if (pProperty->m_nPropertyName == 6) {
@@ -1315,7 +1315,7 @@ int CSWSItemPropertyHandler::ApplyAttackBonus(CSWSItem* pItem, CSWItemProperty* 
     else if (nSlot == 8) {
         pEffect->SetInteger(1, ITEM_SLOT_ATTACK_TYPE_ONHAND);
     }
-    pEffect->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+    pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     if (pProperty->m_nPropertyName == 0x27) {
         if (pProperty->m_nSubType == 1) {
             pEffect->SetInteger(3, 1);
@@ -1381,7 +1381,7 @@ int CSWSItemPropertyHandler::ApplyDamageBonus(CSWSItem* pItem, CSWItemProperty* 
     else if (nSlot == 8) {
         pEffect->SetInteger(5, ITEM_SLOT_DAMAGE_TYPE_ONHAND);
     }
-    pEffect->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+    pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     if (pProperty->m_nPropertyName == 0xc) {
         unsigned short nSub = pProperty->m_nSubType;
         if (nSub == 1) {
@@ -1451,7 +1451,7 @@ int CSWSItemPropertyHandler::ApplyEnhancementBonus(CSWSItem* pItem, CSWItemPrope
     else if (nSlot == 8) {
         pAttack->SetInteger(1, ITEM_SLOT_ATTACK_TYPE_ONHAND);
     }
-    pAttack->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+    pAttack->SetInteger(2, g_pRules->m_nNumRaces);
     if (pProperty->m_nPropertyName == 6) {
         if (pProperty->m_nSubType == 1) {
             pAttack->SetInteger(3, 1);
@@ -1499,7 +1499,7 @@ int CSWSItemPropertyHandler::ApplyEnhancementBonus(CSWSItem* pItem, CSWItemPrope
     }
     pDamage->SetInteger(0, nValue);
     pDamage->SetInteger(1, pItem->GetDamageFlags());
-    pDamage->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+    pDamage->SetInteger(2, g_pRules->m_nNumRaces);
     if (pProperty->m_nPropertyName == 6) {
         if (pProperty->m_nSubType == 1) {
             pDamage->SetInteger(3, 1);
@@ -1550,7 +1550,7 @@ int CSWSItemPropertyHandler::ApplyEnhancementPenalty(CSWSItem* pItem, CSWItemPro
     unsigned long oidItem = pItem->m_idSelf;
     pAttack->SetCreator(oidItem);
     pAttack->SetInteger(0, nValue);
-    pAttack->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+    pAttack->SetInteger(2, g_pRules->m_nNumRaces);
     if (nSlot == 0x10) {
         pAttack->SetInteger(1, ITEM_SLOT_ATTACK_TYPE_RIGHT_WEAPON);
     }
@@ -1602,7 +1602,7 @@ int CSWSItemPropertyHandler::ApplyEnhancementPenalty(CSWSItem* pItem, CSWItemPro
     }
     pDamage->SetInteger(0, nValue);
     pDamage->SetInteger(1, pItem->GetDamageFlags());
-    pDamage->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+    pDamage->SetInteger(2, g_pRules->m_nNumRaces);
     if (g_pRules->GetBaseItem(pItem->m_nBaseItem)->m_nWeaponWield == 3) {
         CGameEffect* pOffHand = new CGameEffect(0);
         pOffHand->CopyEffect(pDamage, 0);
@@ -1654,7 +1654,7 @@ int CSWSItemPropertyHandler::ApplyFreedomOfMovement(CSWSItem* pItem, CSWItemProp
         pEffect->SetCreator(oidItem);
     }
     pEffect->SetInteger(0, IMMUNITY_TYPE_PARALYSIS);
-    pEffect->SetInteger(1, g_pRules->m_nDifficultyRacialType);
+    pEffect->SetInteger(1, g_pRules->m_nNumRaces);
     pCreature->ApplyEffect(pEffect, bLoadingGame, bLoadingGame);
 
     pEffect = new CGameEffect(1);
@@ -1665,7 +1665,7 @@ int CSWSItemPropertyHandler::ApplyFreedomOfMovement(CSWSItem* pItem, CSWItemProp
         pEffect->SetCreator(oidItem);
     }
     pEffect->SetInteger(0, IMMUNITY_TYPE_ENTANGLE);
-    pEffect->SetInteger(1, g_pRules->m_nDifficultyRacialType);
+    pEffect->SetInteger(1, g_pRules->m_nNumRaces);
     pCreature->ApplyEffect(pEffect, bLoadingGame, bLoadingGame);
 
     pEffect = new CGameEffect(1);
@@ -1676,7 +1676,7 @@ int CSWSItemPropertyHandler::ApplyFreedomOfMovement(CSWSItem* pItem, CSWItemProp
         pEffect->SetCreator(oidItem);
     }
     pEffect->SetInteger(0, IMMUNITY_TYPE_SLOW);
-    pEffect->SetInteger(1, g_pRules->m_nDifficultyRacialType);
+    pEffect->SetInteger(1, g_pRules->m_nNumRaces);
     pCreature->ApplyEffect(pEffect, bLoadingGame, bLoadingGame);
 
     pEffect = new CGameEffect(1);
@@ -1687,7 +1687,7 @@ int CSWSItemPropertyHandler::ApplyFreedomOfMovement(CSWSItem* pItem, CSWItemProp
         pEffect->SetCreator(oidItem);
     }
     pEffect->SetInteger(0, IMMUNITY_TYPE_MOVEMENT_SPEED_DECREASE);
-    pEffect->SetInteger(1, g_pRules->m_nDifficultyRacialType);
+    pEffect->SetInteger(1, g_pRules->m_nNumRaces);
     pCreature->ApplyEffect(pEffect, bLoadingGame, bLoadingGame);
     return 0;
 }
@@ -1758,7 +1758,7 @@ int CSWSItemPropertyHandler::ApplyImmunity(CSWSItem* pItem, CSWItemProperty* pPr
     pEffect->SetType(EFFECT_TYPE_IMMUNITY);
     pEffect->SetDurationType(3);
     pEffect->SetInteger(0, nImmunity);
-    pEffect->SetInteger(1, g_pRules->m_nDifficultyRacialType);
+    pEffect->SetInteger(1, g_pRules->m_nNumRaces);
     {
         unsigned long oidItem = pItem->m_idSelf;
         pEffect->SetCreator(oidItem);
@@ -1772,7 +1772,7 @@ int CSWSItemPropertyHandler::ApplyImmunity(CSWSItem* pItem, CSWItemProperty* pPr
         pEffect->SetType(EFFECT_TYPE_IMMUNITY);
         pEffect->SetDurationType(3);
         pEffect->SetInteger(0, nSecondImmunity);
-        pEffect->SetInteger(1, g_pRules->m_nDifficultyRacialType);
+        pEffect->SetInteger(1, g_pRules->m_nNumRaces);
         pEffect->SetCreator(pItem->m_idSelf);
         pCreature->ApplyEffect(pEffect, bLoadingGame, bLoadingGame);
     }
@@ -1989,7 +1989,7 @@ int CSWSItemPropertyHandler::ApplyProperty36(CSWSItem* pItem, CSWItemProperty* p
     pEffect->SetCreator(pItem->m_idSelf);
     pEffect->SetInteger(0, pProperty->m_nSubType);
     pEffect->SetInteger(1, nValue);
-    pEffect->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+    pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     pCreature->ApplyEffect(pEffect, bLoadingGame, 0);
     return 0;
 }

@@ -11,7 +11,7 @@ int CSWCCreatureStats::GetCanUseSkill(unsigned short nSkill)
     if (nSkill >= g_pRules->m_nNumSkills) {
         return 0;
     }
-    if (g_pRules->m_lstSkills[nSkill].m_nFlags & 2) {
+    if (g_pRules->m_pSkills[nSkill].m_nFlags & 2) {
         for (unsigned char i = 0; i < m_nNumMultiClasses; i++) {
             if (GetClassObject(i)->IsSkillUseable(nSkill)) {
                 return 1;
@@ -91,7 +91,7 @@ unsigned char CSWCCreatureStats::GetTotalLevel()
 // FUNCTION: SWKOTOR 0x00648830
 char CSWCCreatureStats::GetSkillModifier(unsigned short nSkill)
 {
-    switch (g_pRules->m_lstSkills[nSkill].m_nKeyAbility) {
+    switch (g_pRules->m_pSkills[nSkill].m_nKeyAbility) {
     case 0:
         return GetSTRMod();
     case 1:
@@ -112,7 +112,7 @@ char CSWCCreatureStats::GetSkillModifier(unsigned short nSkill)
 void CSWCCreatureStats::UpdateAbilityModifiedSkillRanks()
 {
     for (unsigned short i = 0; i < g_pRules->m_nNumSkills; i++) {
-        if (!(g_pRules->m_lstSkills[i].m_nFlags & 2) && GetSkillRank(i) == 0) {
+        if (!(g_pRules->m_pSkills[i].m_nFlags & 2) && GetSkillRank(i) == 0) {
             SetModifiedSkillRank(i, 0);
         } else {
             SetModifiedSkillRank(i, GetSkillRank(i) + GetSkillModifier(i));
@@ -133,13 +133,13 @@ void CSWCCreatureStats::InitializeCombatInformation()
         {
         int nValue;
         g_pRules->m_p2DArrays->m_pAppearance->GetINTEntry(
-            g_pRules->m_lstRaces[m_nRace].m_nRacialTypeRow, g_nRacialTypeColumn, &nValue);
+            g_pRules->m_pRaces[m_nRace].m_nRacialTypeRow, g_nRacialTypeColumn, &nValue);
         }
         pInfo->m_n08 = 0;
         {
         int nValue;
         g_pRules->m_p2DArrays->m_pAppearance->GetINTEntry(
-            g_pRules->m_lstRaces[m_nRace].m_nRacialTypeRow, g_nRacialTypeColumn, &nValue);
+            g_pRules->m_pRaces[m_nRace].m_nRacialTypeRow, g_nRacialTypeColumn, &nValue);
         }
         pInfo->m_n09 = 0;
         pInfo->m_n0a = 1;

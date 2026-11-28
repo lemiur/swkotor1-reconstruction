@@ -373,7 +373,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectSavingThrowDecrease(int nComm
     pEffect->SetInteger(0, nValue);
     pEffect->SetInteger(1, nSave);
     pEffect->SetInteger(2, nSaveType);
-    pEffect->SetInteger(3, g_pRules->m_nAA);
+    pEffect->SetInteger(3, g_pRules->m_nNumRaces);
     if (g_pAppManager->GetServerExoApp()->GetObjectArray()->GetGameObject(m_oidObjectRunScript, &pObject) == GAME_OBJECT_VALID &&
         pObject) {
         pEffect->SetCreator(m_oidObjectRunScript);
@@ -412,7 +412,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectSavingThrowIncrease(int nComm
     pEffect->SetInteger(0, nValue);
     pEffect->SetInteger(1, nSave);
     pEffect->SetInteger(2, nSaveType);
-    pEffect->SetInteger(3, g_pRules->m_nAA);
+    pEffect->SetInteger(3, g_pRules->m_nNumRaces);
     if (g_pAppManager->GetServerExoApp()->GetObjectArray()->GetGameObject(m_oidObjectRunScript, &pObject) == GAME_OBJECT_VALID &&
         pObject) {
         pEffect->SetCreator(m_oidObjectRunScript);
@@ -490,7 +490,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectType2F(int nCommandId, int nP
         pEffect->m_nType = EFFECT_TYPE_2F;
         pEffect->m_nSubType = (pEffect->m_nSubType & 0xffef) | 0x8;
         pEffect->SetInteger(0, nValue);
-        pEffect->SetInteger(1, g_pRules->m_nAA);
+        pEffect->SetInteger(1, g_pRules->m_nNumRaces);
     }
     if (!g_pVirtualMachine->StackPushEngineStructure(ENGINE_STRUCTURE_EFFECT, pEffect)) {
         return VIRTUAL_MACHINE_ERROR_STACK_OVERFLOW;
@@ -725,7 +725,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectImmunity(int nCommandId, int 
     }
     nImmunityType = B_MAX(0, B_MIN(IMMUNITY_TYPE_MAX, nImmunityType));
     pEffect->SetInteger(0, nImmunityType);
-    pEffect->SetInteger(1, g_pRules->m_nAA);
+    pEffect->SetInteger(1, g_pRules->m_nNumRaces);
     if (!g_pVirtualMachine->StackPushEngineStructure(ENGINE_STRUCTURE_EFFECT, pEffect)) {
         return VIRTUAL_MACHINE_ERROR_STACK_OVERFLOW;
     }
@@ -883,7 +883,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectACDecrease(int nCommandId, in
     pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nModifyType);
     pEffect->SetInteger(1, nValue);
-    pEffect->SetInteger(2, g_pRules->m_nAA);
+    pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     pEffect->SetInteger(5, nDamageType);
     CGameObject* pObject;
     if (g_pAppManager->GetServerExoApp()->GetObjectArray()->GetGameObject(m_oidObjectRunScript, &pObject) == GAME_OBJECT_VALID &&
@@ -921,7 +921,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectACIncrease(int nCommandId, in
     pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nModifyType);
     pEffect->SetInteger(1, nValue);
-    pEffect->SetInteger(2, g_pRules->m_nAA);
+    pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     pEffect->SetInteger(5, nDamageType);
     CGameObject* pObject;
     if (g_pAppManager->GetServerExoApp()->GetObjectArray()->GetGameObject(m_oidObjectRunScript, &pObject) == GAME_OBJECT_VALID &&
@@ -954,7 +954,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectAttackDecrease(int nCommandId
     pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nBonus);
     pEffect->SetInteger(1, nModifierType);
-    pEffect->SetInteger(2, g_pRules->m_nAA);
+    pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     CGameObject* pObject;
     if (g_pAppManager->GetServerExoApp()->GetObjectArray()->GetGameObject(m_oidObjectRunScript, &pObject) == GAME_OBJECT_VALID &&
         pObject) {
@@ -986,7 +986,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectAttackIncrease(int nCommandId
     pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nBonus);
     pEffect->SetInteger(1, nModifierType);
-    pEffect->SetInteger(2, g_pRules->m_nAA);
+    pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     CGameObject* pObject;
     if (g_pAppManager->GetServerExoApp()->GetObjectArray()->GetGameObject(m_oidObjectRunScript, &pObject) == GAME_OBJECT_VALID &&
         pObject) {
@@ -1013,7 +1013,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectConcealment(int nCommandId, i
         pEffect->SetSubTypeCategory(0x8);
         pEffect->m_nType = EFFECT_TYPE_CONCEALMENT;
         pEffect->SetInteger(0, nPercentage);
-        pEffect->SetInteger(1, g_pRules->m_nAA);
+        pEffect->SetInteger(1, g_pRules->m_nNumRaces);
     } else {
         pEffect->m_nType = EFFECT_TYPE_INVALIDEFFECT;
     }
@@ -1046,7 +1046,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectDamageDecrease(int nCommandId
     pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nPenalty);
     pEffect->SetInteger(1, nDamageType);
-    pEffect->SetInteger(2, g_pRules->m_nAA);
+    pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     CGameObject* pObject;
     if (g_pAppManager->GetServerExoApp()->GetObjectArray()->GetGameObject(m_oidObjectRunScript, &pObject) == GAME_OBJECT_VALID &&
         pObject) {
@@ -1116,7 +1116,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectDamageIncrease(int nCommandId
     pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nBonus);
     pEffect->SetInteger(1, nDamageType);
-    pEffect->SetInteger(2, g_pRules->m_nAA);
+    pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     CGameObject* pObject;
     if (g_pAppManager->GetServerExoApp()->GetObjectArray()->GetGameObject(m_oidObjectRunScript, &pObject) == GAME_OBJECT_VALID &&
         pObject) {
@@ -1520,7 +1520,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectSkillDecrease(int nCommandId,
     if ((nSkill > 0 && nSkill < g_pRules->m_nNumSkills) || nSkill == 0xff) {
         pEffect->SetInteger(0, nSkill);
         pEffect->SetInteger(1, nValue);
-        pEffect->SetInteger(2, g_pRules->m_nAA);
+        pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     } else {
         pEffect->m_nType = EFFECT_TYPE_INVALIDEFFECT;
     }
@@ -1554,7 +1554,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectSkillIncrease(int nCommandId,
     if ((nSkill > 0 && nSkill < g_pRules->m_nNumSkills) || nSkill == 0xff) {
         pEffect->SetInteger(0, nSkill);
         pEffect->SetInteger(1, nValue);
-        pEffect->SetInteger(2, g_pRules->m_nAA);
+        pEffect->SetInteger(2, g_pRules->m_nNumRaces);
     } else {
         pEffect->m_nType = EFFECT_TYPE_INVALIDEFFECT;
     }

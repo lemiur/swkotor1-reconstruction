@@ -171,7 +171,7 @@ int CSWSEffectListHandler::OnApplySlow(CSWSObject* pObject, CGameEffect* pEffect
         pNew = new CGameEffect(pEffect);
         pNew->SetInteger(0, 0);
         pNew->SetInteger(1, 2);
-        pNew->SetInteger(2, g_pRules->m_nAA);
+        pNew->SetInteger(2, g_pRules->m_nNumRaces);
         pNew->SetInteger(5, 0x4007);
         pNew->m_nType = 0x31;
         pObject->ApplyEffect(pNew, bLoadingGame, 0);
@@ -179,12 +179,12 @@ int CSWSEffectListHandler::OnApplySlow(CSWSObject* pObject, CGameEffect* pEffect
         pNew->m_nType = 0x0b;
         pNew->SetInteger(0, 2);
         pNew->SetInteger(1, 0);
-        pNew->SetInteger(2, g_pRules->m_nAA);
+        pNew->SetInteger(2, g_pRules->m_nNumRaces);
         pObject->ApplyEffect(pNew, bLoadingGame, 0);
         pNew = new CGameEffect(pEffect);
         pNew->SetInteger(0, 2);
         pNew->SetInteger(1, 2);
-        pNew->SetInteger(3, g_pRules->m_nAA);
+        pNew->SetInteger(3, g_pRules->m_nNumRaces);
         pNew->m_nType = 0x1b;
         pObject->ApplyEffect(pNew, bLoadingGame, 0);
         pNew = new CGameEffect(pEffect);
@@ -643,7 +643,7 @@ int CSWSEffectListHandler::OnRemoveACIncrease(CSWSObject* pObject, CGameEffect* 
     int n4 = pEffect->GetInteger(4);
     CSWSCreatureStats* pStats = pCreature->m_pStats;
     int i = pStats->m_nACStart;
-    if (nRace != g_pRules->m_nAA || n3 != 0 || n4 != 0) {
+    if (nRace != g_pRules->m_nNumRaces || n3 != 0 || n4 != 0) {
         return 1;
     }
     if (nKind == 0) {
@@ -662,7 +662,7 @@ int CSWSEffectListHandler::OnRemoveACIncrease(CSWSObject* pObject, CGameEffect* 
         if (pOther->GetInteger(0) != nKind) {
             continue;
         }
-        unsigned char nAA = g_pRules->m_nAA;
+        unsigned char nAA = g_pRules->m_nNumRaces;
         if (pOther->GetInteger(2) != nAA) {
             continue;
         }
@@ -711,7 +711,7 @@ int CSWSEffectListHandler::OnRemoveACDecrease(CSWSObject* pObject, CGameEffect* 
     int n4 = pEffect->GetInteger(4);
     CSWSCreatureStats* pStats = pCreature->m_pStats;
     int i = pStats->m_nACStart;
-    if (nRace != g_pRules->m_nAA || n3 != 0 || n4 != 0) {
+    if (nRace != g_pRules->m_nNumRaces || n3 != 0 || n4 != 0) {
         return 1;
     }
     if (nKind == 0) {
@@ -730,7 +730,7 @@ int CSWSEffectListHandler::OnRemoveACDecrease(CSWSObject* pObject, CGameEffect* 
         if (pOther->GetInteger(0) != nKind) {
             continue;
         }
-        unsigned char nAA = g_pRules->m_nAA;
+        unsigned char nAA = g_pRules->m_nNumRaces;
         if (pCreature->m_appliedEffects.element[i]->GetInteger(2) != nAA) {
             continue;
         }

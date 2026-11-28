@@ -291,13 +291,7 @@ public:
 
 #include "shared/two_dim_arrays.h"
 
-class CSWRules {
-public:
-    char pad_0x0[0xab];
-    unsigned char m_nNumSkills;                     // 0xab
-    char pad_0xac[0xc];
-    CTwoDimArrays* m_p2DArrays;                             // 0xb8
-};
+#include "shared/sw_rules.h"
 
 
 Vector __cdecl NormalizeVector(const Vector& v);    // 0x004AB180

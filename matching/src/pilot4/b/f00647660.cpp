@@ -7,11 +7,7 @@ public:
     char pad_0x0[0x34];
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0xb0];
-    CSWRace *m_lstRaces;                        // 0xb0
-};
+#include "shared/sw_rules.h"
 
 #include "shared/globals.h"
 
@@ -28,7 +24,7 @@ public:
 CExoString CSWCCreatureStats::GetRaceName()
 {
     if (m_sSubRace == CExoString("")) {
-        return g_pRules->m_lstRaces[m_nRace].GetNameText();
+        return g_pRules->m_pRaces[m_nRace].GetNameText();
     }
     return m_sSubRace;
 }

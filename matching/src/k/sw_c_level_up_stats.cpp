@@ -12,7 +12,7 @@ int CSWCLevelUpStats::GetSkillPointCostForSkillRank(unsigned short nSkill, int b
     int bUseable = 0;
     int bClassSkill = 0;
     nCost = 0;
-    CSWSkill* pSkill = &g_pRules->m_lstSkills[nSkill];
+    CSWSkill* pSkill = &g_pRules->m_pSkills[nSkill];
     if (!pSkill) {
         return 0;
     }
@@ -53,12 +53,12 @@ void CSWCLevelUpStats::SetSkillRankBase(unsigned short nSkill, char nRank)
 {
     if (nSkill < g_pRules->m_nNumSkills) {
         m_pSkillRanks[nSkill] = nRank;
-        if (!(g_pRules->m_lstSkills[nSkill].m_nFlags & 2) && GetSkillRank(nSkill) == 0) {
+        if (!(g_pRules->m_pSkills[nSkill].m_nFlags & 2) && GetSkillRank(nSkill) == 0) {
             SetModifiedSkillRank(nSkill, 0);
             return;
         }
         char nMod;
-        switch (g_pRules->m_lstSkills[nSkill].m_nKeyAbility) {
+        switch (g_pRules->m_pSkills[nSkill].m_nKeyAbility) {
         case 0:
             nMod = GetSTRMod();
             break;
@@ -155,7 +155,7 @@ int CSWCLevelUpStats::IncreaseSkillRank(unsigned short nSkill)
 {
     int bUseable = 0;
     int bClassSkill = 0;
-    CSWSkill* pSkill = &g_pRules->m_lstSkills[nSkill];
+    CSWSkill* pSkill = &g_pRules->m_pSkills[nSkill];
     if (!pSkill) {
         return 0;
     }
@@ -200,7 +200,7 @@ void CSWCLevelUpStats::DecreaseSkillRank(unsigned short nSkill, unsigned char nM
 {
     int bUseable = 0;
     int bClassSkill = 0;
-    CSWSkill* pSkill = &g_pRules->m_lstSkills[nSkill];
+    CSWSkill* pSkill = &g_pRules->m_pSkills[nSkill];
     if (!pSkill) {
         return;
     }
@@ -248,7 +248,7 @@ unsigned char CSWCLevelUpStats::ComputeNumberKnownSpellsLeft()
 {
     unsigned char n = m_nNumMultiClasses - 1;
     unsigned char nClass = GetClass(n);
-    CSWClass* pClass = &g_pRules->m_lstClasses[nClass];
+    CSWClass* pClass = &g_pRules->m_pClasses[nClass];
     if (!pClass) {
         return 0;
     }
@@ -284,7 +284,7 @@ void CSWCLevelUpStats::SetNormalBonusFlags(unsigned short nFeat, int* pbNormal, 
 // FUNCTION: SWKOTOR 0x006491A0
 void CSWCLevelUpStats::AddDefaultPackageSkills(unsigned char nClass, int bAll)
 {
-    CSWClass* pClass = &g_pRules->m_lstClasses[nClass];
+    CSWClass* pClass = &g_pRules->m_pClasses[nClass];
     int nPoints = m_nSkillPoints;
     int nNumSkills = g_pRules->m_nNumSkills;
     int i = 1;
@@ -293,7 +293,7 @@ void CSWCLevelUpStats::AddDefaultPackageSkills(unsigned char nClass, int bAll)
         if (nSkill != -1) {
             CSWSkill* pSkill;
             if (bAll ||
-                (((pSkill = &g_pRules->m_lstSkills[(unsigned short)nSkill])->m_nFlags & 0x10) &&
+                (((pSkill = &g_pRules->m_pSkills[(unsigned short)nSkill])->m_nFlags & 0x10) &&
                  (m_nRace != RACIAL_TYPE_DROID || (pSkill->m_nFlags & 0x20)))) {
                 while (IncreaseSkillRank(nSkill)) {
                 }
@@ -327,7 +327,7 @@ int CSWCLevelUpStats::HasFeat(unsigned short nFeat, CExoArrayList<unsigned short
 void CSWCLevelUpStats::SetCONBase(unsigned char nCON)
 {
     m_nCONBase = nCON;
-    m_nCON = g_pRules->m_lstRaces[m_nRace].m_nCONAdjust + nCON;
+    m_nCON = g_pRules->m_pRaces[m_nRace].m_nCONAdjust + nCON;
     if (GetTotalLevel() == 1 && !m_bIsPC) {
         CSWClass* pClass = GetClassObject(m_nNumMultiClasses - 1);
         if (pClass) {
@@ -347,7 +347,7 @@ void CSWCLevelUpStats::SetCONBase(unsigned char nCON)
 void CSWCLevelUpStats::SetWISBase(unsigned char nWIS)
 {
     m_nWISBase = nWIS;
-    m_nWIS = g_pRules->m_lstRaces[m_nRace].m_nWISAdjust + nWIS;
+    m_nWIS = g_pRules->m_pRaces[m_nRace].m_nWISAdjust + nWIS;
     SetWillSavingThrow();
 }
 
@@ -404,7 +404,7 @@ void CSWCLevelUpStats::AddGrantedFeats(CSWCLevelUpFeatList* pList)
 {
     unsigned char nLevel;
     CSWClass* pClass;
-    CSWRace* pRace = &g_pRules->m_lstRaces[m_nRace];
+    CSWRace* pRace = &g_pRules->m_pRaces[m_nRace];
     for (int i = 0; i < g_pRules->m_nNumFeats; i++) {
         if (g_pRules->GetFeat(i)) {
             int nTotal = 0;
@@ -487,7 +487,7 @@ unsigned char CSWCLevelUpStats::AddDefaultPackageSpells(CExoArrayList<unsigned l
     unsigned char nLeft = ComputeNumberKnownSpellsLeft();
     unsigned char nClass = GetClass(m_nNumMultiClasses - 1);
     int nNumSpells = g_pRules->m_pSpellArray->m_nNumSpells;
-    CSWClass* pClass = &g_pRules->m_lstClasses[nClass];
+    CSWClass* pClass = &g_pRules->m_pClasses[nClass];
     int nAdded = 0;
     int i = 1;
     if (pClass->m_bSpellCaster) {
@@ -518,7 +518,7 @@ unsigned char CSWCLevelUpStats::AddDefaultPackageSpells(CExoArrayList<unsigned l
 void CSWCLevelUpStats::SetSTRBase(unsigned char nSTR)
 {
     m_nSTRBase = nSTR;
-    m_nSTR = g_pRules->m_lstRaces[m_nRace].m_nSTRAdjust + nSTR;
+    m_nSTR = g_pRules->m_pRaces[m_nRace].m_nSTRAdjust + nSTR;
     InitializeCombatInformation();
 }
 
@@ -527,7 +527,7 @@ void CSWCLevelUpStats::SetDEXBase(unsigned char nDEX, int bApply)
 {
     int nAC = m_nACNaturalBase - (char)((char)floor(m_nDEX * 0.5) + m_nArmorDexBonus - 5);
     m_nDEXBase = nDEX;
-    m_nDEX = g_pRules->m_lstRaces[m_nRace].m_nDEXAdjust + nDEX;
+    m_nDEX = g_pRules->m_pRaces[m_nRace].m_nDEXAdjust + nDEX;
     SetReflexSavingThrow();
     if (bApply) {
         m_nACNaturalBase = (short)(char)((char)floor(m_nDEX * 0.5) + m_nArmorDexBonus - 5) + nAC;
@@ -546,7 +546,7 @@ void CSWCLevelUpStats::SetClass(unsigned char nIndex, unsigned char nClass)
         SetWillSavingThrow();
         SetFortSavingThrow();
         if (m_nBaseHitPoints == 0) {
-            short nBase = g_pRules->m_lstClasses[nClass].m_nHitDie;
+            short nBase = g_pRules->m_pClasses[nClass].m_nHitDie;
             m_nBaseHitPoints = nBase;
             short nHP = (short)(char)((char)floor(m_nCON * 0.5) - 5) + nBase;
             if (nHP < 1) {
@@ -587,7 +587,7 @@ int CSWCLevelUpStats::FeatRequirementsMet(unsigned short nFeat, CExoArrayList<un
         int bMet = 0;
         for (unsigned char i = 0; !bMet && i < m_nNumMultiClasses; i++) {
             unsigned char nClass = GetClass(i);
-            CSWClass* pClass = &g_pRules->m_lstClasses[nClass];
+            CSWClass* pClass = &g_pRules->m_pClasses[nClass];
             if (pClass->m_bSpellCaster) {
                 unsigned char nCHA = m_nCHABase;
                 unsigned char nSpellLevel = pFeat->m_nMinSpellLevel;
@@ -645,7 +645,7 @@ unsigned char CSWCLevelUpStats::AddDefaultPackageFeats(unsigned char nClass, CEx
         nBonus = 0;
     }
     unsigned char nLeft = nNormal + nBonus;
-    CSWClass* pClass = &g_pRules->m_lstClasses[nClass];
+    CSWClass* pClass = &g_pRules->m_pClasses[nClass];
     int i = 1;
     int nNumFeats = g_pRules->m_nNumFeats;
     while (nLeft > 0 && i <= nNumFeats) {

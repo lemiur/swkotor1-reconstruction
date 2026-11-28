@@ -139,10 +139,7 @@ class CSWBaseItem {
 public: char pad_0x0[8]; unsigned char m_nWeaponClass, m_nWieldType;
 };
 class CSWBaseItemArray { public: CSWBaseItem* GetBaseItem(int nBaseItem); };
-class CSWRules {
-public: char pad_0x0[0x34]; CSWBaseItemArray* m_pBaseItems;
-    char pad_0x38[0x80]; CTwoDimArrays* m_p2DArrays;
-};
+#include "shared/sw_rules.h"
 class CSceneHolder {
 public:
     virtual void v00();
@@ -900,7 +897,7 @@ void CSWCCreature::UpdateWeaponClass()
         CSWCItem* pItem = (CSWCItem*)g_pAppManager->m_pClientExoApp->GetItemByGameObjectID(oidRight);
         if (pItem) {
             int nBaseItem = pItem->m_nBaseItem;
-            CSWBaseItemArray* pBaseItems = g_pRules->m_pBaseItems;
+            CSWBaseItemArray* pBaseItems = g_pRules->m_pBaseItemArray;
             CSWBaseItem* pBase = pBaseItems->GetBaseItem(nBaseItem);
             int bSetWield = 1;
             if (oidLeft == 0x7f000000) {
@@ -916,7 +913,7 @@ void CSWCCreature::UpdateWeaponClass()
                 pItem = (CSWCItem*)g_pAppManager->GetClientExoApp()->GetItemByGameObjectID(oidLeft);
                 if (pItem) {
                     nBaseItem = pItem->m_nBaseItem;
-                    pBaseItems = g_pRules->m_pBaseItems;
+                    pBaseItems = g_pRules->m_pBaseItemArray;
                     pBase = pBaseItems->GetBaseItem(nBaseItem);
                     if (pBase->m_nWeaponClass == 2) nClass = 4;
                     else if (pBase->m_nWeaponClass == 4) nClass = 6;

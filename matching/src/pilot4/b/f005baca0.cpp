@@ -62,10 +62,7 @@ public:
     unsigned char m_nCurrentAttack;             // 0x96c
 };
 
-class CSWRules {
-public:
-    unsigned short RollDice(unsigned char nDice, unsigned char nSides);  // 0x00550B60
-};
+#include "shared/sw_rules.h"
 #include "shared/globals.h"
 
 class CSWSCreature;

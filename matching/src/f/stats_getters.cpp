@@ -496,22 +496,7 @@ public:
     float m_fFPAccumulator;          // +0x1b0
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0x34];
-    CSWBaseItemArray *m_pBaseItemArray;  // +0x34
-    unsigned long m_anExperienceTable[0x15];  // +0x38
-    CSWSpellArray *m_pSpellArray;    // +0x8c
-    char pad_0x90[0x1b];
-    unsigned char m_nNumSkills;      // +0xab
-    CSWClass *m_pClasses;            // +0xac
-    CSWFeat *GetFeat(unsigned short nFeat);
-    unsigned short RollDice(unsigned char nNumDice, unsigned char nDieSize);
-    unsigned short GetWeightedDamageAmount(int nRoll, int nDie, int bAttackerPC, int bDefenderPC,
-                                           int nPercent);
-    CSWRace *m_pRaces;               // +0xb0
-    CSWSkill *m_pSkills;             // +0xb4
-};
+#include "shared/sw_rules.h"
 
 
 
@@ -614,8 +599,8 @@ char CSWSCreatureStats::CalcStatModifier(unsigned char nStat)
 unsigned long CSWSCreatureStats::GetExpNeededForNextLevel()
 {
     for (int i = 0; i <= 20; i++) {
-        if (m_nExperience < g_pRules->m_anExperienceTable[(unsigned char)i])
-            return g_pRules->m_anExperienceTable[(unsigned char)i];
+        if (m_nExperience < g_pRules->m_nExperienceTable[(unsigned char)i])
+            return g_pRules->m_nExperienceTable[(unsigned char)i];
     }
     return 0;
 }
@@ -918,7 +903,7 @@ CGameEffect *CSWSCreatureStats::GetEffect(unsigned char n)
 // FUNCTION: SWKOTOR 0x005A6610
 unsigned long CSWSCreatureStats::GetExpNeededForLevelUp()
 {
-    return g_pRules->m_anExperienceTable[GetLevel(0)];
+    return g_pRules->m_nExperienceTable[GetLevel(0)];
 }
 
 // FUNCTION: SWKOTOR 0x005A6720

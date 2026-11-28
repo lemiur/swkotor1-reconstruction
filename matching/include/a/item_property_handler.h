@@ -32,17 +32,8 @@ public:
     CSWBaseItem* GetBaseItem(int nIndex);
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0x34];
-    CSWBaseItemArray* m_pBaseItemArray;     // 0x34
-    char pad_0x38[0xaa - 0x38];
-    unsigned char m_nDifficultyRacialType;  // 0xaa
-    char pad_0xab[0xb8 - 0xab];
-    CTwoDimArrays* m_p2DArrays;             // 0xb8
-    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
-    CSWBaseItem* GetBaseItem(int nBaseItem) { return m_pBaseItemArray->GetBaseItem(nBaseItem); }
-};
+#include "shared/sw_rules.h"
+inline CSWBaseItem* CSWRules::GetBaseItem(int nItem) { return m_pBaseItemArray->GetBaseItem(nItem); }
 
 #pragma pack(push, 4)
 #include "shared/game_effect.h"

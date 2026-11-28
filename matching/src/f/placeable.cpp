@@ -70,11 +70,7 @@ public:
     CSWBaseItem *GetBaseItem(int n);
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0x34];
-    CSWBaseItemArray *m_pBaseItemArray; // +0x34
-};
+#include "shared/sw_rules.h"
 
 class CSWSPlayer {
 public:

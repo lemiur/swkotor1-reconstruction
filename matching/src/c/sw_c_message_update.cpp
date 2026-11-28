@@ -142,13 +142,7 @@ public:
     CSWBaseItem* GetBaseItem(int nBaseItem);        // 0x005B31A0
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0x34];
-    CSWBaseItemArray* m_pBaseItems;                 // 0x34
-
-    CSWBaseItemArray* GetBaseItemArray() { return m_pBaseItems; }
-};
+#include "shared/sw_rules.h"
 
 
 int GetIsBeam(unsigned short nEffect);              // 0x004CA960

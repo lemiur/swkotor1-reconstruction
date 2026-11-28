@@ -161,7 +161,7 @@ int CSWSEffectListHandler::OnApplyEntangled(CSWSObject* pObject, CGameEffect* pE
     pHold->m_nType = 0x0b;
     pHold->SetInteger(0, 2);
     pHold->SetInteger(1, 0);
-    pHold->SetInteger(2, g_pRules->m_nAA);
+    pHold->SetInteger(2, g_pRules->m_nNumRaces);
     pCreature->ApplyEffect(pHold, bLoadingGame, 0);
     pSpeed->m_nType = 0x25;
     pSpeed->SetInteger(0, 1);
@@ -667,19 +667,19 @@ int CSWSEffectListHandler::OnApplyNegativeLevel(CSWSObject* pObject, CGameEffect
     pNew->m_nType = 0x0b;
     pNew->SetInteger(0, pEffect->GetInteger(0));
     pNew->SetInteger(1, 0);
-    pNew->SetInteger(2, g_pRules->m_nAA);
+    pNew->SetInteger(2, g_pRules->m_nNumRaces);
     pCreature->ApplyEffect(pNew, bLoadingGame, 0);
     pNew = new CGameEffect(pEffect);
     pNew->m_nType = 0x1b;
     pNew->SetInteger(0, pEffect->GetInteger(0));
     pNew->SetInteger(1, 0);
-    pNew->SetInteger(3, g_pRules->m_nAA);
+    pNew->SetInteger(3, g_pRules->m_nNumRaces);
     pCreature->ApplyEffect(pNew, bLoadingGame, 0);
     pNew = new CGameEffect(pEffect);
     pNew->m_nType = 0x38;
     pNew->SetInteger(0, 0xff);
     pNew->SetInteger(1, pEffect->GetInteger(0));
-    pNew->SetInteger(2, g_pRules->m_nAA);
+    pNew->SetInteger(2, g_pRules->m_nNumRaces);
     pCreature->ApplyEffect(pNew, bLoadingGame, 0);
     int nBestClass = 0;
     int nBestLevel = 0;
@@ -779,7 +779,7 @@ int CSWSEffectListHandler::OnApplySetStateInternal(CSWSObject* pObject, CGameEff
             pNew->m_nType = 0x1b;
             pNew->SetInteger(0, 2);
             pNew->SetInteger(1, 0);
-            pNew->SetInteger(3, g_pRules->m_nAA);
+            pNew->SetInteger(3, g_pRules->m_nNumRaces);
             pCreature->ApplyEffect(pNew, bLoadingGame, 0);
             break;
         }
@@ -792,7 +792,7 @@ int CSWSEffectListHandler::OnApplySetStateInternal(CSWSObject* pObject, CGameEff
             pNew->m_nType = 0x1b;
             pNew->SetInteger(0, 2);
             pNew->SetInteger(1, 0);
-            pNew->SetInteger(3, g_pRules->m_nAA);
+            pNew->SetInteger(3, g_pRules->m_nNumRaces);
             pCreature->ApplyEffect(pNew, bLoadingGame, 0);
             pNew = new CGameEffect(pEffect);
             pNew->m_nType = 0x17;

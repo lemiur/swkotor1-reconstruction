@@ -61,19 +61,7 @@ public:
 
 #include "shared/two_dim_arrays.h"
 
-class CSWRules {
-public:
-    char pad_0x0[0x8c];
-    CSWSpellArray* m_pSpellArray;                   // 0x8c
-
-    CSWSpellArray* GetSpellArray() { return m_pSpellArray; }
-    char pad_0x90[0xb0 - 0x90];
-    CSWRace* m_pRaces;                              // 0xb0
-    char pad_0xb4[0xb8 - 0xb4];
-    CTwoDimArrays* m_p2DArrays;                     // 0xb8
-
-    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
-};
+#include "shared/sw_rules.h"
 
 #include "shared/globals.h"
 

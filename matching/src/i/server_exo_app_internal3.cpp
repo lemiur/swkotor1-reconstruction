@@ -251,7 +251,7 @@ int CServerExoAppInternal::LoadCharacterFinish(CSWSPlayer* pPlayer, int bLoadFro
             int nNormalHead;
             {
                 CExoString sColumn("NORMALHEAD");
-                g_pRules->m_p2DArrays->m_pAppearanceTable->GetINTEntry(
+                g_pRules->m_p2DArrays->m_pAppearance->GetINTEntry(
                     pPC->m_cAppearance.m_nAppearanceType, sColumn, &nNormalHead);
             }
             pModule->GetArea()->EnforceNoPCHeadCloning(nNormalHead);

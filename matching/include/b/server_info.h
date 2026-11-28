@@ -33,7 +33,7 @@ public:
         m_n1 = 0;
         m_n2 = 0;
         m_n3 = 0;
-        m_n4 = g_pRules->m_nAA;
+        m_n4 = g_pRules->m_nNumRaces;
     }
     CCombatInformationNode& operator=(const CCombatInformationNode& other)
     {

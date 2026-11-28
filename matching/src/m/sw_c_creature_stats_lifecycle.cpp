@@ -49,13 +49,7 @@ public:
     char pad_0x1e[0x2];
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0xab];
-    unsigned char m_nNumSkills;                     // 0xab
-    char pad_0xac[0x4];
-    struct CSWRace* m_lstRaces;                     // 0xb0
-};
+#include "shared/sw_rules.h"
 
 struct CSWRace {
     char pad_0x0[0x18];
@@ -179,24 +173,24 @@ public:
     void SetSTRBase(unsigned char n)
     {
         m_nSTRBase = n;
-        m_nSTR = g_pRules->m_lstRaces[m_nRace].m_nSTRAdjust + n;
+        m_nSTR = g_pRules->m_pRaces[m_nRace].m_nSTRAdjust + n;
         InitializeCombatInformation();
     }
     void SetINTBase(unsigned char n)
     {
         m_nINTBase = n;
-        m_nINT = g_pRules->m_lstRaces[m_nRace].m_nINTAdjust + n;
+        m_nINT = g_pRules->m_pRaces[m_nRace].m_nINTAdjust + n;
     }
     void SetWISBase(unsigned char n)
     {
         m_nWISBase = n;
-        m_nWIS = g_pRules->m_lstRaces[m_nRace].m_nWISAdjust + n;
+        m_nWIS = g_pRules->m_pRaces[m_nRace].m_nWISAdjust + n;
         SetWillSavingThrow();
     }
     void SetCHABase(unsigned char n)
     {
         m_nCHABase = n;
-        m_nCHA = g_pRules->m_lstRaces[m_nRace].m_nCHAAdjust + n;
+        m_nCHA = g_pRules->m_pRaces[m_nRace].m_nCHAAdjust + n;
     }
     void SetDEXBase(unsigned char nDEX, int bApply);    // 0x0064A100
     void SetCONBase(unsigned char nCON);            // 0x006496D0

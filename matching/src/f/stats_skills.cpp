@@ -25,13 +25,7 @@ public:
     char pad_0x1d[0x3];
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0xab];
-    unsigned char m_nNumSkills;      // +0xab
-    char pad_0xac[0x8];
-    CSWSkill *m_pSkills;             // +0xb4
-};
+#include "shared/sw_rules.h"
 
 
 

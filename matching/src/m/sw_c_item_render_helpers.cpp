@@ -33,9 +33,7 @@ class CSWCCreature { public: unsigned long GetEquippedItemID(unsigned long); CAu
 #include "shared/sw_base_item_data.h"
 class CSWBaseItem : public CSWBaseItemData {};
 class CSWBaseItemArray { public: CSWBaseItem* GetBaseItem(int); };
-class CSWRules { public: char pad_000[0x34]; CSWBaseItemArray* m_pBaseItemArray;
- CSWBaseItemArray* GetBaseItemArray() { return m_pBaseItemArray; }
-};
+#include "shared/sw_rules.h"
 #include "shared/globals.h"
 class CClientAIMaster;
 class CClientExoApp { public: CResRef GetItemDropSound(unsigned char);

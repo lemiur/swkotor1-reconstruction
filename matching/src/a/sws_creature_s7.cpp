@@ -75,7 +75,7 @@ float CSWSCreature::CalculateDeathExperience()
         unsigned long nExperience = pPC->GetStats()->m_nExperience;
         int nLevel;
         for (int i = 20; i >= 0; i--) {
-            if (nExperience >= g_pRules->m_aExperienceTable[(unsigned char)i]) {
+            if (nExperience >= g_pRules->m_nExperienceTable[(unsigned char)i]) {
                 nLevel = i + 1;
                 break;
             }
@@ -304,7 +304,7 @@ int CSWSCreature::AddCounterSpellActions(unsigned long oidTarget)
     }
     unsigned long oidArea = pArea->GetId();
     vPosition = pTarget->m_vPosition;
-    float fRange = g_pRules->m_fRangeLong;
+    float fRange = g_pRules->m_fPrimaryRange[4];
     int bRun = 1;
     int bOne = 1;
     if (!(m_nPartyFollowFlags & 2)) {

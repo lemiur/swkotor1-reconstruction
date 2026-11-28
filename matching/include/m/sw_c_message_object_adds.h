@@ -5,9 +5,7 @@
 #include "shared/res_ref.h"
 #include "shared/two_da.h"
 #include "shared/two_dim_arrays.h"
-class CSWRules { public: char pad_000[0xb8]; CTwoDimArrays* m_p2DArrays;
- CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
-};
+#include "shared/sw_rules.h"
 #include "shared/globals.h"
 class CSWCArea { public: char pad_000[0x184]; void* m_pScene; };
 class CSWCModule { public: char pad_000[0x48]; CSWCArea* m_pArea; };

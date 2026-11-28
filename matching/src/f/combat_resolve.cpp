@@ -9,15 +9,7 @@
 
 class CSWBaseItemArray;
 
-class CSWRules {
-public:
-    char pad_0x00[0x34];
-    CSWBaseItemArray *m_pBaseItemArray; // 0x34
-    char pad_0x38[0xb8 - 0x38];
-    CTwoDimArrays *m_p2DArrays;             // 0xb8
-
-    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
-};
+#include "shared/sw_rules.h"
 
 #include "shared/globals.h"
 

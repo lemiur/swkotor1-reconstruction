@@ -179,17 +179,7 @@ public:
     CSWSpell* GetSpell(int nSpell);                 // 0x0059B6D0
 };
 
-class CSWRules {
-public:
-    CSWFeat* GetFeat(unsigned short nFeat);         // 0x00550C00
-
-    char pad_0x0[0x34];
-    CSWBaseItemArray* m_pBaseItemArray;             // 0x34
-    char pad_0x38[0x8c - 0x38];
-    CSWSpellArray* m_pSpellArray;                   // 0x8c
-
-    CSWBaseItemArray* GetBaseItemArray() { return m_pBaseItemArray; }
-};
+#include "shared/sw_rules.h"
 
 
 #include "shared/game_object.h"

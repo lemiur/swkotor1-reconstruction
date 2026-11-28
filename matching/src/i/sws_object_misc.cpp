@@ -55,7 +55,7 @@ void CSWSObject::SetPortraitId(unsigned short nPortraitId)
         CExoString sPortrait;
         {
             CExoString sColumn("BaseResRef");
-            C2DA* pPortraits = g_pRules->m_p2DArrays->m_pPortraits;
+            C2DA* pPortraits = g_pRules->m_p2DArrays->m_pPortrait;
             pPortraits->GetCExoStringEntry(nPortraitId, sColumn, &sPortrait);
         }
         sPortrait = sPrefix + sPortrait;

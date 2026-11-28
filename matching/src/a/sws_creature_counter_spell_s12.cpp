@@ -19,7 +19,7 @@ int CSWSCreature::AIActionCounterSpell(CSWSObjectActionNode* pNode)
     if (!pArea)
         return AI_ACTION_IN_PROGRESS;
     vPosition = pTarget->m_vPosition;
-    float fRange = g_pRules->m_fRangeLong;
+    float fRange = g_pRules->m_fPrimaryRange[4];
     int bRun = 1;
     int bOne = 1;
     {

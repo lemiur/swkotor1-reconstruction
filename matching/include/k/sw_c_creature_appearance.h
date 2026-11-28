@@ -30,12 +30,7 @@ public:
 
 #include "shared/two_dim_arrays.h"
 
-class CSWRules {
-public:
-    char pad_0x0[0xb8];
-    CTwoDimArrays* m_p2DArrays;                         // 0xb8
-    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
-};
+#include "shared/sw_rules.h"
 
 
 // Cached appearance.2da column indices (placeholder names).

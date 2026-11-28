@@ -33,10 +33,7 @@ public:
 
 class CSWFeat;
 
-class CSWRules {
-public:
-    CSWFeat* GetFeat(unsigned short nFeat);         // 0x00550C00
-};
+#include "shared/sw_rules.h"
 
 #include "shared/globals.h"
 

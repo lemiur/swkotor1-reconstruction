@@ -14,7 +14,7 @@ int CSWSEffectListHandler::OnApplyACIncrease(CSWSObject* pObject, CGameEffect* p
     int n4 = pEffect->GetInteger(4);
     pEffect->GetInteger(5);
     if (nAmount < 1) return 1;
-    if (nRace != g_pRules->m_nAA || n3 || n4 || (unsigned)nKind > 4) return 0;
+    if (nRace != g_pRules->m_nNumRaces || n3 || n4 || (unsigned)nKind > 4) return 0;
     CSWSCreatureStats* pStats = pCreature->m_pStats;
     switch (nKind) {
     case 0: pStats->m_nACBonus[8] += (unsigned char)nAmount; break;
@@ -53,7 +53,7 @@ int CSWSEffectListHandler::OnApplyACDecrease(CSWSObject* pObject, CGameEffect* p
     pEffect->GetInteger(5);
     if (nAmount < 1) return 1;
     if (pCreature->m_bF8) return 1;
-    if (nRace != g_pRules->m_nAA || n3 || n4 || (unsigned)nKind > 4) return 0;
+    if (nRace != g_pRules->m_nNumRaces || n3 || n4 || (unsigned)nKind > 4) return 0;
     CSWSCreatureStats* pStats = pCreature->m_pStats;
     switch (nKind) {
     case 0: pStats->m_nACBonus[9] += (unsigned char)nAmount; break;

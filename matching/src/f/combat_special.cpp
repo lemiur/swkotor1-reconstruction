@@ -20,11 +20,7 @@ public:
 
 #include "shared/globals.h"
 
-class CSWRules {
-public:
-    char pad_0x0[0xaa];
-    unsigned char m_nDifficultyRacialType;  // 0xaa
-};
+#include "shared/sw_rules.h"
 
 
 class CSWSCombatAttackData {
@@ -130,7 +126,7 @@ void CSWSCreature::ResolveRangedSpecialAttack(CSWSObject *pTarget, int nAttack)
         pEffect->SetCreator(m_idSelf);
         pEffect->SetInteger(0, AC_TYPE_DODGE);
         pEffect->SetInteger(1, nValue);
-        pEffect->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+        pEffect->SetInteger(2, g_pRules->m_nNumRaces);
         pEffect->SetInteger(5, AC_VS_DAMAGE_TYPE_ALL);
         ApplyEffect(pEffect, 0, 0);
         break;
@@ -145,7 +141,7 @@ void CSWSCreature::ResolveRangedSpecialAttack(CSWSObject *pTarget, int nAttack)
         pEffect->SetCreator(m_idSelf);
         pEffect->SetInteger(0, AC_TYPE_DODGE);
         pEffect->SetInteger(1, 5);
-        pEffect->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+        pEffect->SetInteger(2, g_pRules->m_nNumRaces);
         pEffect->SetInteger(5, AC_VS_DAMAGE_TYPE_ALL);
         ApplyEffect(pEffect, 0, 0);
         if (!GetIsRangeState0(pAttack->m_nAttackResult))
@@ -196,7 +192,7 @@ void CSWSCreature::ResolveMeleeSpecialAttack(int nAttack, int a2, CSWSObject *pT
         pEffect->SetCreator(m_idSelf);
         pEffect->SetInteger(0, AC_TYPE_DODGE);
         pEffect->SetInteger(1, 5);
-        pEffect->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+        pEffect->SetInteger(2, g_pRules->m_nNumRaces);
         pEffect->SetInteger(5, AC_VS_DAMAGE_TYPE_ALL);
         ApplyEffect(pEffect, 0, 0);
         if (!GetIsRangeState0(pAttack->m_nAttackResult))
@@ -244,7 +240,7 @@ void CSWSCreature::ResolveMeleeSpecialAttack(int nAttack, int a2, CSWSObject *pT
         pEffect->SetCreator(m_idSelf);
         pEffect->SetInteger(0, AC_TYPE_DODGE);
         pEffect->SetInteger(1, nValue);
-        pEffect->SetInteger(2, g_pRules->m_nDifficultyRacialType);
+        pEffect->SetInteger(2, g_pRules->m_nNumRaces);
         pEffect->SetInteger(5, AC_VS_DAMAGE_TYPE_ALL);
         ApplyEffect(pEffect, 0, 0);
         break;

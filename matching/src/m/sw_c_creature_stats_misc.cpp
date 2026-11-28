@@ -43,14 +43,14 @@ char CSWCCreatureStats::GetAbilityMod(unsigned char nScore)
 void CSWCLevelUpStats::SetINTBase(unsigned char nINT)
 {
     m_nINTBase = nINT;
-    m_nINT = g_pRules->m_lstRaces[m_nRace].m_nINTAdjust + nINT;
+    m_nINT = g_pRules->m_pRaces[m_nRace].m_nINTAdjust + nINT;
 }
 
 // FUNCTION: SWKOTOR 0x006478D0
 void CSWCLevelUpStats::SetCHABase(unsigned char nCHA)
 {
     m_nCHABase = nCHA;
-    m_nCHA = g_pRules->m_lstRaces[m_nRace].m_nCHAAdjust + nCHA;
+    m_nCHA = g_pRules->m_pRaces[m_nRace].m_nCHAAdjust + nCHA;
 }
 
 // FUNCTION: SWKOTOR 0x006495F0

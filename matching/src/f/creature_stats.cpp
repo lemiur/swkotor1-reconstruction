@@ -58,13 +58,7 @@ public:
 
 class CSWBaseItemArray;
 
-class CSWRules {
-public:
-    char pad_0x0[0x34];
-    CSWBaseItemArray *m_pBaseItemArray;     // +0x34
-    CSWBaseItemArray *GetBaseItemArray() { return m_pBaseItemArray; }
-    unsigned long m_anExperienceTable[50];  // +0x38
-};
+#include "shared/sw_rules.h"
 
 
 class CSWSCreature {
@@ -210,7 +204,7 @@ int CSWSCreatureStats::CanLevelUp()
 {
     CServerExoApp *pApp = g_pAppManager->GetServerExoApp();
     if (GetLevel(0) < pApp->GetModuleInfo()->m_nMaxLevel &&
-        m_nExperience >= g_pRules->m_anExperienceTable[GetLevel(0)] &&
+        m_nExperience >= g_pRules->m_nExperienceTable[GetLevel(0)] &&
         !m_pBaseCreature->GetIsPossessed() && !m_pBaseCreature->GetIsInConversation())
         return 1;
     return 0;

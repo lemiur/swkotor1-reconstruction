@@ -20,19 +20,7 @@ public:
 
 #include "shared/two_dim_arrays.h"
 
-class CSWRules {
-public:
-    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
-
-    char pad_0x0[0x20];
-    float m_fCreatureSizeTiny;                      // 0x20 ("T" / "P")
-    float m_fCreatureSizeSmall;                     // 0x24
-    float m_fCreatureSizeMedium;                    // 0x28
-    float m_fCreatureSizeLarge;                     // 0x2c
-    float m_fCreatureSizeHuge;                      // 0x30 ("W")
-    char pad_0x34[0xb8 - 0x34];
-    CTwoDimArrays* m_p2DArrays;                             // 0xb8
-};
+#include "shared/sw_rules.h"
 
 
 class CClientOptions {

@@ -25,16 +25,7 @@ public:
     CSWBaseItem* GetBaseItem(int nBaseItem);        // 0x005B31A0
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0x34];
-    CSWBaseItemArray* m_pBaseItems;                 // 0x34
-    char pad_0x38[0xb8 - 0x38];
-    CTwoDimArrays* m_p2DArrays;                             // 0xb8
-
-    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
-    CSWBaseItemArray* GetBaseItems() { return m_pBaseItems; }
-};
+#include "shared/sw_rules.h"
 
 #include "shared/globals.h"
 
@@ -485,7 +476,7 @@ void CSWCCreature::BlurWeapon(int bBlur)
     }
     CSWCItem* pItem = g_pAppManager->GetClientExoApp()->GetItemByGameObjectID(GetEquippedItemID(0x10));
     if (pItem) {
-        g_pRules->m_pBaseItems->GetBaseItem(pItem->m_nBaseItem);
+        g_pRules->m_pBaseItemArray->GetBaseItem(pItem->m_nBaseItem);
         if (pItem->m_bPowered == 1) {
             return;
         }
@@ -780,7 +771,7 @@ int CSWCCreature::PlayHitSound(CSWCCombatAttackData* pData, int bSuppress)
             }
             CSWCItem* pItem = g_pAppManager->m_pClientExoApp->GetItemByGameObjectID(GetEquippedItemID(nSlot));
             if (pItem) {
-                nSoundType = g_pRules->GetBaseItems()->GetBaseItem(pItem->m_nBaseItem)->m_nWeaponSoundRow;
+                nSoundType = g_pRules->GetBaseItemArray()->GetBaseItem(pItem->m_nBaseItem)->m_nWeaponSoundRow;
             }
         }
         if ((pData->m_nAttackResult == 8 || pData->m_nAttackResult == 4) &&

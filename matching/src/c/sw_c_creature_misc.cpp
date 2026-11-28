@@ -201,11 +201,7 @@ public:
     CSWBaseItem* GetBaseItem(int nBaseItem);        // 0x005B31A0
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0x34];
-    CSWBaseItemArray* m_pBaseItems;                 // 0x34
-};
+#include "shared/sw_rules.h"
 
 
 class CSWCItem : public CGameObject {

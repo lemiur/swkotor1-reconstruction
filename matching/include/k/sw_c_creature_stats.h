@@ -155,22 +155,8 @@ public:
     char pad_0x32[0x2];
 };
 
-class CSWRules {
-public:
-    CSWFeat* GetFeat(unsigned short nFeat);         // 0x00550C00
-    CSWSkill* GetSkill(unsigned short nSkill) { return &m_lstSkills[nSkill]; }
-
-    char pad_0x0[0x8c];
-    CSWSpellArray* m_pSpellArray;                   // 0x8c
-    char pad_0x90[0x14];
-    unsigned short m_nNumFeats;                     // 0xa4
-    char pad_0xa6[0x5];
-    unsigned char m_nNumSkills;                     // 0xab
-    CSWClass* m_lstClasses;                         // 0xac
-    CSWRace* m_lstRaces;                            // 0xb0
-    CSWSkill* m_lstSkills;                          // 0xb4
-    CTwoDimArrays* m_p2DArrays;                             // 0xb8
-};
+#include "shared/sw_rules.h"
+inline CSWSkill* CSWRules::GetSkill(unsigned short nSkill) { return &m_pSkills[nSkill]; }
 
 #include "shared/globals.h"
 
@@ -297,7 +283,7 @@ public:
     }
     CSWClass* GetClassObject(unsigned char n)
     {
-        return &g_pRules->m_lstClasses[GetClass(n)];
+        return &g_pRules->m_pClasses[GetClass(n)];
     }
     char GetSkillRank(unsigned short nSkill)
     {

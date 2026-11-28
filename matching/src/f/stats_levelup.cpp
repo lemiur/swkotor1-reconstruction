@@ -626,22 +626,7 @@ public:
     float m_fFPAccumulator;          // +0x1b0
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0x34];
-    CSWBaseItemArray *m_pBaseItemArray;  // +0x34
-    unsigned long m_anExperienceTable[0x15];  // +0x38
-    CSWSpellArray *m_pSpellArray;    // +0x8c
-    char pad_0x90[0x1b];
-    unsigned char m_nNumSkills;      // +0xab
-    CSWClass *m_pClasses;            // +0xac
-    CSWFeat *GetFeat(unsigned short nFeat);
-    unsigned short RollDice(unsigned char nNumDice, unsigned char nDieSize);
-    unsigned short GetWeightedDamageAmount(int nRoll, int nDie, int bAttackerPC, int bDefenderPC,
-                                           int nPercent);
-    CSWRace *m_pRaces;               // +0xb0
-    CSWSkill *m_pSkills;             // +0xb4
-};
+#include "shared/sw_rules.h"
 
 
 
@@ -826,7 +811,7 @@ void CSWSCreatureStats::SetExperience(unsigned long nValue, int bDoLevel)
     if (nDelta < 0) {
         unsigned char nLevel = GetLevel(0);
         while (nLevel > g_pAppManager->m_pServerExoApp->GetServerInfo()->m_nMinLevel && nLevel > 0 &&
-               g_pRules->m_anExperienceTable[--nLevel] > m_nExperience)
+               g_pRules->m_nExperienceTable[--nLevel] > m_nExperience)
             LevelDown(m_bIsPC ? GetLevelStats(nLevel) : 0);
     } else if (nDelta > 0) {
         while (CanLevelUp()) {
@@ -838,7 +823,7 @@ void CSWSCreatureStats::SetExperience(unsigned long nValue, int bDoLevel)
         }
     }
     if (pClient && CanLevelUp() &&
-        nValue - nDelta < g_pRules->m_anExperienceTable[GetLevel(0)])
+        nValue - nDelta < g_pRules->m_nExperienceTable[GetLevel(0)])
         m_pBaseCreature->SendFeedbackMessage(0xb, 0);
 }
 

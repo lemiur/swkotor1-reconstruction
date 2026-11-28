@@ -70,11 +70,7 @@ public:
 
 #include "shared/two_dim_arrays.h"
 
-class CSWRules {
-public:
-    char pad_0x0[0xb8];
-    CTwoDimArrays* m_p2DArrays;                         // 0xb8
-};
+#include "shared/sw_rules.h"
 
 
 #include "shared/nw_message.h"

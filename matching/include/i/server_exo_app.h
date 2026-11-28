@@ -268,16 +268,9 @@ public:
     char m_pad10c[0x42c - 0x10c];
 };
 
-#include "shared/sws2_d_arrays.h"
+#include "shared/two_dim_arrays.h"
 
-class CSWRules {
-public:
-    virtual ~CSWRules();
-    int GetDifficultyOption(int nOption, int nDifficulty);  // 0x00550C30 (unnamed)
-    char m_pad4[0xb8 - 4];
-    CSWS2DArrays* m_p2DArrays;                      // +0xb8 (placeholder name)
-    char m_padbc[0xdc - 0xbc];
-};
+#include "shared/sw_rules.h"
 
 #include "shared/exo_debug.h"
 

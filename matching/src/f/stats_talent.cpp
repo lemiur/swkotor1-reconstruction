@@ -21,15 +21,7 @@ public:
 
 #include "shared/two_dim_arrays.h"
 
-class CSWRules {
-public:
-    char pad_0x0[0x8c];
-    CSWSpellArray *m_pSpellArray;    // +0x8c
-    char pad_0x90[0x24];
-    CSWSkill *m_pSkills;             // +0xb4
-    CTwoDimArrays *m_p2DArrays;          // +0xb8
-    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
-};
+#include "shared/sw_rules.h"
 
 #include "shared/globals.h"
 

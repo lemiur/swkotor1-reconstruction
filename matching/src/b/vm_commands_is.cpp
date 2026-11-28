@@ -142,7 +142,7 @@ int CSWVirtualMachineCommands::ExecuteCommandGetIsPlayableRacialType(int nComman
         if (pObject->m_nObjectType == 5) {
             nRace = pObject->AsSWSCreature()->m_pStats->m_nRace;
         } else {
-            nRace = g_pRules->m_nAA;
+            nRace = g_pRules->m_nNumRaces;
         }
     }
     if (g_pRules->m_pRaces[(unsigned short)nRace].m_bPlayerRace) {

@@ -1,4 +1,4 @@
-// sw_base_item_array_l.h -- CSWBaseItemArrayL
+// sw_base_item_array_l.h -- CSWBaseItemArray
 //
 // One declaration for every unit (CODE_RULES.md, R1), from the fullest copy
 // (include/l/sw_gui_debug_menu.h); the other copies' members fall on its members.
@@ -8,7 +8,7 @@
 
 class CSWBaseItem;
 
-class CSWBaseItemArrayL {
+class CSWBaseItemArray {
 public:
     int m_nNumBaseItems;                            // 0x00
 

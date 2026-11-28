@@ -70,14 +70,7 @@ Vector NormalizeVector(const Vector &v);                    // 0x004AB180 (cdecl
 
 #include "shared/two_dim_arrays.h"
 
-class CSWRules {
-public:
-    unsigned short RollDice(unsigned char nDice, unsigned char nSides);  // 0x00550B60
-
-    char pad_0x0[0xb8];
-    CTwoDimArrays *m_p2DArrays;             // 0xb8
-    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
-};
+#include "shared/sw_rules.h"
 
 
 class CSWSCombatAttackData {

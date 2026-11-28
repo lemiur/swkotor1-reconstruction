@@ -35,30 +35,8 @@ public:
     CSWBaseItem* GetBaseItem(int nItem);            // 0x005B31A0
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0x4];
-    float m_fRangePersonal;                         // 0x04 (placeholder names 0x04-0x18)
-    float m_fRangeTouch;                            // 0x08
-    float m_fRangeShort;                            // 0x0c
-    float m_fRangeMedium;                           // 0x10
-    float m_fRangeLong;                             // 0x14
-    float m_fRangeW;                                // 0x18
-    char pad_0x1c[0x34 - 0x1c];
-    CSWBaseItemArray* m_pBaseItemArray;             // 0x34
-    unsigned long m_aExperienceTable[21];           // 0x38 (placeholder name)
-    class CSWSpellArray* m_pSpellArray;             // 0x8c
-    char pad_0x90[0xaa - 0x90];
-    unsigned char m_nAA;                            // 0xaa (placeholder name)
-    char pad_0xab;
-    CSWClass* m_pClasses;                           // 0xac
-    char pad_0xb0[0xb8 - 0xb0];
-    CTwoDimArrays* m_p2DArrays;                             // 0xb8
-
-    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
-    CSWBaseItem* GetBaseItem(int nItem) { return m_pBaseItemArray->GetBaseItem(nItem); }
-    CSWFeat* GetFeat(unsigned short nFeat);         // 0x00550C00
-};
+#include "shared/sw_rules.h"
+inline CSWBaseItem* CSWRules::GetBaseItem(int nItem) { return m_pBaseItemArray->GetBaseItem(nItem); }
 #include "shared/globals.h"
 
 template <class T> class CExoArrayList {

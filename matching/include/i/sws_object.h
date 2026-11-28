@@ -371,7 +371,7 @@ struct CSWFeat {
     unsigned short m_nSpellId;                      // 0x04 (placeholder name)
 };
 
-#include "shared/sws2_d_arrays.h"
+#include "shared/two_dim_arrays.h"
 
 class CSWSpell;
 
@@ -380,14 +380,7 @@ public:
     CSWSpell* GetSpell(int nSpell);                 // 0x0059B6D0
 };
 
-class CSWRules {
-public:
-    CSWFeat* GetFeat(unsigned short nFeat);         // 0x00550C00
-    char pad_0x0[0x8c];
-    CSWSpellArray* m_pSpellArray;                   // 0x8c
-    char pad_0x90[0xb8 - 0x90];
-    CSWS2DArrays* m_p2DArrays;                      // 0xb8 (placeholder name)
-};
+#include "shared/sw_rules.h"
 
 #include "shared/game_effect.h"
 

@@ -138,14 +138,7 @@ public:
 
 #include "shared/two_dim_arrays.h"
 
-class CSWRules {
-public:
-    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
-    char pad_0x0[0x8c];
-    CSWSpellArray* m_pSpellArray;                   // 0x8c
-    char pad_0x90[0xb8 - 0x90];
-    CTwoDimArrays* m_p2DArrays;                             // 0xb8
-};
+#include "shared/sw_rules.h"
 
 class CWorldTimer {
 public:

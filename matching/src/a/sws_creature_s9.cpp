@@ -95,7 +95,7 @@ void CSWSCreature::BroadcastSpellCast(unsigned long nSpell, int a2, int a3, int 
         CSWSCreature* pCreature = GetServerExoApp()->GetCreatureByGameObjectID(pList->element[i]);
         if (pCreature) {
             Vector v = pCreature->m_vPosition - m_vPosition;
-            float fRange = g_pRules->m_fRangeLong;
+            float fRange = g_pRules->m_fPrimaryRange[4];
             if (v.MagnitudeSquared() > fRange * fRange) {
                 continue;
             }

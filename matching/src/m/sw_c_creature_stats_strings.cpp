@@ -24,11 +24,8 @@ public:
     char pad_0x0[0x1a0];
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0xac];
-    CSWClass* m_lstClasses;                         // 0xac
-};
+#include "shared/sw_rules.h"
+
 
 
 class CSWCCreatureStats_ClassInfo {
@@ -60,7 +57,7 @@ public:
     }
     CSWClass* GetClassObject(unsigned char n)
     {
-        return &g_pRules->m_lstClasses[GetClass(n)];
+        return &g_pRules->m_pClasses[GetClass(n)];
     }
     unsigned char GetSimpleAlignment()
     {

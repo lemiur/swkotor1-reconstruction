@@ -1,11 +1,7 @@
 // CSWCCreatureStats skill-rank access and reset.
 #include <string.h>
 
-class CSWRules {
-public:
-    char pad_0x0[0xab];
-    unsigned char m_nNumSkills;
-};
+#include "shared/sw_rules.h"
 
 #include "shared/globals.h"
 

@@ -235,7 +235,7 @@ int CSWSEffectListHandler::OnApplyRulesEntry(CSWSObject* pObject, CGameEffect* p
     if (!pObject->AsSWSCreature()) {
         return 1;
     }
-    return g_pRules->GetEntryB0(pEffect->GetInteger(0)) == NULL;
+    return g_pRules->GetRace(pEffect->GetInteger(0)) == NULL;
 }
 
 // FUNCTION: SWKOTOR 0x004DD470
@@ -368,7 +368,7 @@ int CSWSEffectListHandler::OnApplyPair2F49(CSWSObject* pObject, CGameEffect* pEf
         CGameEffect* pFirst = new CGameEffect(pEffect);
         pFirst->m_nType = 0x2f;
         pFirst->SetInteger(0, 2);
-        pFirst->SetInteger(1, g_pRules->m_nAA);
+        pFirst->SetInteger(1, g_pRules->m_nNumRaces);
         pCreature->ApplyEffect(pFirst, bLoadingGame, 0);
         CGameEffect* pSecond = new CGameEffect(pEffect);
         pSecond->m_nType = 0x49;
@@ -426,7 +426,7 @@ int CSWSEffectListHandler::OnApplyPair1C30(CSWSObject* pObject, CGameEffect* pEf
         CGameEffect* pSecond = new CGameEffect(pEffect);
         pSecond->SetInteger(0, 0);
         pSecond->SetInteger(1, 4);
-        pSecond->SetInteger(2, g_pRules->m_nAA);
+        pSecond->SetInteger(2, g_pRules->m_nNumRaces);
         pSecond->SetInteger(5, 0x4007);
         pSecond->m_nType = 0x30;
         pObject->ApplyEffect(pSecond, bLoadingGame, 0);
@@ -451,7 +451,7 @@ int CSWSEffectListHandler::OnApplyPair3119(CSWSObject* pObject, CGameEffect* pEf
             pFirst->m_nType = 0x31;
             pFirst->SetInteger(0, 0);
             pFirst->SetInteger(1, pEffect->GetInteger(0));
-            pFirst->SetInteger(2, g_pRules->m_nAA);
+            pFirst->SetInteger(2, g_pRules->m_nNumRaces);
             pFirst->SetInteger(5, 0x4007);
             pObject->ApplyEffect(pFirst, bLoadingGame, 0);
             CGameEffect* pSecond = new CGameEffect(pEffect);

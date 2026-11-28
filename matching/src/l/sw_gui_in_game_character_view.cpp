@@ -94,7 +94,7 @@ void CSWGuiInGameCharacter::StartAutoLevelup()
     unsigned char nLevel = pPC->m_pStats->GetTotalLevel();
     unsigned char nNext = nLevel + 1;
     CExoString sMessage;
-    while (nExperience >= g_pRules->m_anExperienceTable[nNext]) {
+    while (nExperience >= g_pRules->m_nExperienceTable[nNext]) {
         nNext++;
     }
     {

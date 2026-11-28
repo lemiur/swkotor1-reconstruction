@@ -13,12 +13,7 @@ extern "C" double __cdecl fabs(double);
 
 #include "shared/two_dim_arrays.h"
 
-class CSWRules {
-public:
-    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
-    char pad_0x0[0xb8];
-    CTwoDimArrays* m_p2DArrays;                             // 0xb8
-};
+#include "shared/sw_rules.h"
 
 #include "shared/globals.h"
 

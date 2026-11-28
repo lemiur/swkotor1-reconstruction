@@ -19,11 +19,7 @@ public:
     CSWBaseItemData* GetBaseItem(int nBaseItem);    // 0x005B31A0
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0x34];
-    CSWBaseItemArray* m_pBaseItemArray;
-};
+#include "shared/sw_rules.h"
 
 #include "shared/swc_item_property.h"
 

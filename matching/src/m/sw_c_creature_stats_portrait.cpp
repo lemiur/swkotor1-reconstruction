@@ -51,15 +51,15 @@ float CSWCCreatureStats::GetCreatureSize(CExoString* pSize)
 {
     float fSize;
     if (*pSize == "T" || *pSize == "P") {
-        fSize = g_pRules->m_fCreatureSizeTiny;
+        fSize = g_pRules->m_fSecondaryRange[1];
     } else if (*pSize == "S") {
-        fSize = g_pRules->m_fCreatureSizeSmall;
+        fSize = g_pRules->m_fSecondaryRange[2];
     } else if (*pSize == "M") {
-        fSize = g_pRules->m_fCreatureSizeMedium;
+        fSize = g_pRules->m_fSecondaryRange[3];
     } else if (*pSize == "L") {
-        fSize = g_pRules->m_fCreatureSizeLarge;
+        fSize = g_pRules->m_fSecondaryRange[4];
     } else if (*pSize == "W") {
-        fSize = g_pRules->m_fCreatureSizeHuge;
+        fSize = g_pRules->m_fSecondaryRange[5];
     }
     return fSize;
 }

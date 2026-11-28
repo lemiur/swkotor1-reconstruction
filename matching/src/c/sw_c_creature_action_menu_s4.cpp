@@ -6,10 +6,7 @@
 struct CSWFeat;
 #include "shared/sw_base_item_data.h"
 
-class CSWRules {
-public:
-    CSWFeat* GetFeat(unsigned short nFeat);         // 0x00550C00
-};
+#include "shared/sw_rules.h"
 
 #include "shared/globals.h"
 

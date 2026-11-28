@@ -48,23 +48,12 @@ template <class T> void CExoArrayList<T>::Remove(T t)
 
 #include "shared/two_dim_arrays.h"
 
-struct CSWRulesEntry34 {
+struct CSWRace {
     char pad_0x0[0x34];
 };
 
-class CSWRules {
-public:
-    unsigned short RollDice(unsigned char nDice, unsigned char nSides);  // 0x00550B60
-    CSWRulesEntry34* GetEntryB0(unsigned short n) { return &m_pEntriesB0[n]; }
-
-    char pad_0x0[0xaa];
-    unsigned char m_nAA;                        // 0xaa (placeholder name)
-    char pad_0xab[0xb0 - 0xab];
-    CSWRulesEntry34* m_pEntriesB0;              // 0xb0 (placeholder name)
-    char pad_0xb4[0xb8 - 0xb4];
-    CTwoDimArrays* m_p2DArrays;                         // 0xb8
-    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
-};
+#include "shared/sw_rules.h"
+inline CSWRace* CSWRules::GetRace(unsigned short nRace) { return &m_pRaces[nRace]; }
 #include "shared/globals.h"
 
 int IsIgnoredVisualEffect(int nVisual);         // 0x004CA960 (placeholder name)

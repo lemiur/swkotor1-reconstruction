@@ -279,7 +279,7 @@ class CClientAIMaster { public: void* vptr; CClientAIList m_List; CClientAIList*
 class CGameObjectArray { public: unsigned char Delete(unsigned long,CGameObject**); };
 #include "shared/two_da.h"
 #include "shared/two_dim_arrays.h"
-class CSWRules { public: char pad0[0xb8]; CTwoDimArrays* m_p2DArrays; CTwoDimArrays* Get2DArrays() { return m_p2DArrays; } };
+#include "shared/sw_rules.h"
 #include "shared/res_ref.h"
 class CSWCAnimBasePlaceable : public CSWCAnimBase { public: CSWCAnimBasePlaceable(); };
 class CSWCAnimBaseDoor : public CSWCAnimBase { public: CSWCAnimBaseDoor(); };

@@ -61,15 +61,7 @@ public:
     CSWSpell *GetSpell(int nSpell);
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0x8c];
-    CSWSpellArray *m_pSpellArray;    // +0x8c
-    char pad_0x90[0x28];
-    CTwoDimArrays *m_p2DArrays;          // +0xb8
-    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
-    CSWFeat *GetFeat(unsigned short nFeat);
-};
+#include "shared/sw_rules.h"
 
 #include "shared/globals.h"
 

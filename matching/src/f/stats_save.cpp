@@ -251,14 +251,7 @@ public:
     }
 };
 
-class CSWRules {
-public:
-    char pad_0x0[0x34];
-    CSWBaseItemArray *m_pBaseItemArray;  // +0x34
-    char pad_0x38[0x73];
-    unsigned char m_nNumSkills;      // +0xab
-    unsigned char GetNumSkills() { return m_nNumSkills; }
-};
+#include "shared/sw_rules.h"
 
 
 class CSWSCreatureStats {

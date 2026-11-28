@@ -87,13 +87,7 @@ public:
     CResRef m_cIcon;                                // 0x18
 };
 
-class CSWRules {
-public:
-    CSWFeat* GetFeat(unsigned short nFeat);         // 0x00550C00
-    CSWSpellArray* GetSpellArray() { return m_pSpellArray; }
-    char pad_0x0[0x8c];
-    CSWSpellArray* m_pSpellArray;                   // 0x8c
-};
+#include "shared/sw_rules.h"
 
 
 class CSWSCombatRound {
