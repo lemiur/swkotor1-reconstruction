@@ -168,21 +168,7 @@ public:
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    int GetList(CResList* pList, CResStruct* pStruct, char* szLabel);   // 0x004118C0
-    int GetListCount(CResList* pList);              // 0x00411940
-    int GetListElement(CResStruct* pOut, CResList* pList, int n);   // 0x00411990
-    int ReadFieldINT(CResStruct* pStruct, char* szLabel, int& bSuccess, int nDefault);   // 0x00411C90
-    int GetStructFromStruct(CResStruct* pOut, CResStruct* pStruct, char* szLabel);   // 0x00411A10
-    unsigned long ReadFieldDWORD(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                 unsigned long nDefault);   // 0x00411C20
-    float ReadFieldFLOAT(CResStruct* pStruct, char* szLabel, int& bSuccess, float fDefault);   // 0x00411D00
-    CResRef ReadFieldCResRef(CResStruct* pStruct, char* szField, int& bSuccess,
-                             const CResRef& cDefault);   // 0x00411E10
-    Vector ReadFieldVector(CResStruct* pStruct, char* szField, int& bSuccess,
-                           const Vector& vDefault);  // 0x004122A0
-};
+#include "shared/res_gff.h"
 
 class CVirtualMachine {
 public:

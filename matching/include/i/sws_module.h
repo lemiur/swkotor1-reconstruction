@@ -137,43 +137,7 @@ public:
 };
 #include "shared/globals.h"
 
-class CResGFF : public CRes {
-public:
-    CResGFF();                                      // 0x004105A0
-    virtual ~CResGFF();
-    int AddList(CResList* pList, CResStruct* pStruct, char* szLabel);               // 0x00412450
-    int AddListElement(CResStruct* pStruct, CResList* pList, unsigned long nType);  // 0x004124E0
-    int WriteFieldDWORD(CResStruct* pStruct, unsigned long nValue, char* szLabel);  // 0x00412760
-    int GetTopLevelStruct(CResStruct* pStruct);                                     // 0x00411240
-    int WriteFieldVOID(CResStruct* pStruct, void* pData, unsigned long nSize,
-                       char* szLabel);                                              // 0x00412C10
-    int WriteFieldINT(CResStruct* pStruct, int nValue, char* szLabel);              // 0x004127B0
-    int WriteFieldWORD(CResStruct* pStruct, unsigned short nValue, char* szLabel);  // 0x004126C0
-    int WriteFieldDWORD64(CResStruct* pStruct, unsigned __int64 nValue, char* szLabel); // 0x00412800
-    int WriteFieldFLOAT(CResStruct* pStruct, float fValue, char* szLabel);          // 0x00412870
-    int WriteFieldCResRef(CResStruct* pStruct, const CResRef& cValue, char* szLabel); // 0x004128C0
-    int WriteFieldCExoLocString(CResStruct* pStruct, CExoLocString& sValue,
-                                char* szLabel);                                     // 0x00412A10
-    int GetList(CResList* pList, CResStruct* pStruct, char* szLabel);               // 0x004118C0
-    unsigned long GetListCount(CResList* pList);                                    // 0x00411940
-    int GetListElement(CResStruct* pStruct, CResList* pList, unsigned long nIndex); // 0x00411990
-    unsigned long GetStructID(CResStruct* pStruct);                                 // 0x004111C0
-    CExoString ReadFieldCExoString(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                   const CExoString& sDefault);                     // 0x00411EC0
-    unsigned long ReadFieldDWORD(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                 unsigned long nDefault);                           // 0x00411C20
-    float ReadFieldFLOAT(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                         float fDefault);                                           // 0x00411D00
-    int WriteFieldBYTE(CResStruct* pStruct, unsigned char nValue, char* szLabel);   // 0x00412620
-    int WriteFieldCExoString(CResStruct* pStruct, const CExoString& sValue,
-                             char* szLabel);                                        // 0x00412970
-    int CreateGFFFile(CResStruct* pStruct, const CExoString& sType,
-                      const CExoString& sVersion);                                  // 0x00411260
-    int WriteGFFFile(CExoString& sFileName, unsigned short nType);                  // 0x00413030
-    char m_pad28[0x8d - 0x28];
-    char m_pFileType[4];                            // +0x8d
-    char m_pad91[0xa0 - 0x91];
-};
+#include "shared/res_gff.h"
 
 class CResIFO : public CResGFF {
 public:

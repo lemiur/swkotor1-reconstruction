@@ -18,25 +18,7 @@
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    CResGFF(unsigned short nType, char* szFileType, const CResRef& cResRef);   // 0x00410630
-    virtual ~CResGFF();
-    int GetTopLevelStruct(CResStruct* pStruct);     // 0x00411240
-    CResRef ReadFieldCResRef(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                             const CResRef& cDefault);  // 0x00411E10
-    unsigned char ReadFieldBYTE(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                unsigned char nDefault);    // 0x00411A60
-    unsigned short ReadFieldWORD(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                 unsigned short nDefault);  // 0x00411B40
-    unsigned long ReadFieldDWORD(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                 unsigned long nDefault);   // 0x00411C20
-    int ReadFieldINT(CResStruct* pStruct, char* szLabel, int& bSuccess, int nDefault);  // 0x00411C90
-    CExoString ReadFieldCExoString(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                   const CExoString& sDefault); // 0x00411EC0
-    int GetStructFromStruct(CResStruct* pOut, CResStruct* pStruct, char* szLabel);  // 0x00411A10
-    char pad_0x4[0x9c];
-};
+#include "shared/res_gff.h"
 
 // Feedback state saved with a game ("STATUSSUMMARY").
 class CStatusSummary {

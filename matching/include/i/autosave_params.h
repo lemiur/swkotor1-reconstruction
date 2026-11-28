@@ -7,15 +7,7 @@
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    int AddStructToStruct(CResStruct* pOut, CResStruct* pStruct, char* szLabel, unsigned long nType); // 0x004125B0
-    int WriteFieldBYTE(CResStruct* pStruct, unsigned char nValue, char* szLabel);   // 0x00412620
-    int WriteFieldWORD(CResStruct* pStruct, unsigned short nValue, char* szLabel);  // 0x004126C0
-    int WriteFieldDWORD(CResStruct* pStruct, unsigned long nValue, char* szLabel);  // 0x00412760
-    int WriteFieldINT(CResStruct* pStruct, int nValue, char* szLabel);              // 0x004127B0
-    int WriteFieldCExoString(CResStruct* pStruct, const CExoString& sValue, char* szLabel); // 0x00412970
-};
+#include "shared/res_gff.h"
 
 #include "shared/exo_linked_list.h"
 

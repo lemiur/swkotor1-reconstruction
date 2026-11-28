@@ -12,15 +12,8 @@ extern "C" double ceil(double x);
 
 #include "shared/res.h"
 
-class CResGFFStruct;
 
-class CResGFF {
-public:
-    CResRef ReadFieldCResRef(CResGFFStruct *pStruct, char *szLabel, int *bSuccess,
-                             const CResRef &cDefault);
-    unsigned long ReadFieldDWORD(CResGFFStruct *pStruct, char *szLabel, int *bSuccess,
-                                 unsigned long nDefault);
-};
+#include "shared/res_gff.h"
 
 class CSWSCreature;
 class CSWSPlaceable;
@@ -199,7 +192,7 @@ public:
     void ClearAllPlayerHostileActions();
     void RunScript(CSWSObject *pObject, const CResRef &cScript);
     void RunEndConversationScript(CSWSObject *pObject, int bOwnerOnly);
-    void LoadDialogLinkedNode(CDialogLink *pLink, CResGFF *pGFF, CResGFFStruct *pStruct,
+    void LoadDialogLinkedNode(CDialogLink *pLink, CResGFF *pGFF, CResStruct *pStruct,
                                      int *bSuccess, unsigned long nMax);
     int CheckScript(CSWSObject *pObject, const CResRef &cScript);
     CExoString GetExoStringFromLocString(CExoLocString &cLoc, unsigned char nGender);
@@ -327,12 +320,12 @@ void CSWSDialog::SetOwnerAILevel(CSWSObject *pObject)
 }
 
 // FUNCTION: SWKOTOR 0x0059EC10
-void CSWSDialog::LoadDialogLinkedNode(CDialogLink *pLink, CResGFF *pGFF, CResGFFStruct *pStruct,
+void CSWSDialog::LoadDialogLinkedNode(CDialogLink *pLink, CResGFF *pGFF, CResStruct *pStruct,
                                       int *bSuccess, unsigned long nMax)
 {
     CResRef cDefault("");
-    pLink->m_cActive = pGFF->ReadFieldCResRef(pStruct, "Active", bSuccess, cDefault);
-    pLink->m_nIndex = pGFF->ReadFieldDWORD(pStruct, "Index", bSuccess, 0);
+    pLink->m_cActive = pGFF->ReadFieldCResRef(pStruct, "Active", *bSuccess, cDefault);
+    pLink->m_nIndex = pGFF->ReadFieldDWORD(pStruct, "Index", *bSuccess, 0);
     if (pLink->m_nIndex > nMax)
         *bSuccess = 0;
 }

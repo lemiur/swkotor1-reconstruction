@@ -326,7 +326,7 @@ int CERFFile::AddResource(const char* szResRef, unsigned short nResType, void* p
             pGFF->Pack(0, 0);
             pGFF->GetTotalSize();
             unsigned long nSize;
-            pGFF->WriteGFFData(m_pFile, nSize);
+            pGFF->WriteGFFData(*m_pFile, nSize);
             m_pFile->Seek(m_nB8 + m_nCurrentEntry * 8, 0);
             m_pFile->Write(&nOffset, 4, 1);
             m_pFile->Write(&nSize, 4, 1);

@@ -11,25 +11,7 @@
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    int GetList(CResList* pList, CResStruct* pStruct, char* szLabel);               // 0x004118C0
-    unsigned long GetListCount(CResList* pList);                                    // 0x00411940
-    int GetListElement(CResStruct* pStruct, CResList* pList, unsigned long nIndex); // 0x00411990
-    unsigned long ReadFieldDWORD(CResStruct* pStruct, char* szLabel, int& bSuccess, unsigned long nDefault); // 0x00411C20
-    unsigned char ReadFieldBYTE(CResStruct* pStruct, char* szLabel, int& bSuccess, unsigned char nDefault); // 0x00411A60
-    int ReadFieldINT(CResStruct* pStruct, char* szLabel, int& bSuccess, int nDefault);   // 0x00411C90
-    int GetStructFromStruct(CResStruct* pOut, CResStruct* pParent, char* szLabel);    // 0x00411A10
-    float ReadFieldFLOAT(CResStruct* pStruct, char* szLabel, int& bSuccess, float fDefault);  // 0x00411D00
-    int AddList(CResList* pList, CResStruct* pStruct, char* szLabel);               // 0x00412450
-    int AddListElement(CResStruct* pOut, CResList* pList, unsigned long nType);     // 0x004124E0
-    int WriteFieldDWORD(CResStruct* pStruct, unsigned long nValue, char* szLabel);  // 0x00412760
-    int WriteFieldBYTE(CResStruct* pStruct, unsigned char nValue, char* szLabel);   // 0x00412620
-    int WriteFieldINT(CResStruct* pStruct, int nValue, char* szLabel);              // 0x004127B0
-    int AddStructToStruct(CResStruct* pOut, CResStruct* pParent, char* szLabel,
-                          unsigned long nType);                                     // 0x004125B0
-    int WriteFieldFLOAT(CResStruct* pStruct, float fValue, char* szLabel);          // 0x00412870
-};
+#include "shared/res_gff.h"
 
 template <class T>
 class CExoArrayList {

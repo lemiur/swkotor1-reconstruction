@@ -11,22 +11,7 @@
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    CResGFF(unsigned short nType, char *szFileType, const CResRef &cResRef);
-    virtual ~CResGFF();
-    void GetTopLevelStruct(CResStruct *pStruct);
-    CExoString ReadFieldCExoString(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                                   const CExoString &sDefault);
-    CExoLocString ReadFieldCExoLocString(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                                         const CExoLocString &sDefault);
-    float ReadFieldFLOAT(CResStruct *pStruct, char *szLabel, int &bSuccess, float fDefault);
-    unsigned char ReadFieldBYTE(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                                unsigned char nDefault);
-    char pad_0x4[0x90];
-    int m_bLoaded;                   // +0x94 (placeholder name)
-    char pad_0x98[0x8];
-};
+#include "shared/res_gff.h"
 
 class CSWSModule {
 public:

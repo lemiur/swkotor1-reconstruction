@@ -12,19 +12,7 @@
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    int AddList(CResList *pList, CResStruct *pStruct, char *szLabel);
-    int AddListElement(CResStruct *pElement, CResList *pList, unsigned long nType);
-    int WriteFieldCExoString(CResStruct *pStruct, const CExoString &sValue, char *szLabel);
-    int WriteFieldCExoLocString(CResStruct *pStruct, CExoLocString &sValue, char *szLabel);
-    int WriteFieldINT(CResStruct *pStruct, int nValue, char *szLabel);
-    int WriteFieldCResRef(CResStruct *pStruct, const CResRef &cValue, char *szLabel);
-    int WriteFieldBYTE(CResStruct *pStruct, unsigned char nValue, char *szLabel);
-    int WriteFieldWORD(CResStruct *pStruct, unsigned short nValue, char *szLabel);
-    int WriteFieldDWORD(CResStruct *pStruct, unsigned long nValue, char *szLabel);
-    int WriteFieldFLOAT(CResStruct *pStruct, float fValue, char *szLabel);
-};
+#include "shared/res_gff.h"
 
 #include "shared/game_object.h"
 

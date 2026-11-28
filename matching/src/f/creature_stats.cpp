@@ -37,21 +37,9 @@ public:
 
 #include "shared/sws_combat_data.h"
 
-class CResGFFStruct {
-public:
-    unsigned long m_nStructIndex;
-};
-
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    int GetList(CResList *pList, CResGFFStruct *pStruct, char *szLabel);
-    unsigned long GetListCount(CResList *pList);
-    int GetListElement(CResGFFStruct *pStruct, CResList *pList, unsigned long n);
-    unsigned short ReadFieldWORD(CResGFFStruct *pStruct, char *szLabel, int *bSuccess,
-                                 unsigned short nDefault);
-};
+#include "shared/res_gff.h"
 
 class CSWModuleInfo {
 public:
@@ -173,7 +161,7 @@ public:
     ~CSWSCreatureStats();
     void ClearFeats();
     void AddKnownSpell(unsigned char nMultiClass, unsigned long nSpell);
-    void ReadSpellsFromGff(CResGFF *pGFF, CResGFFStruct *pStruct);
+    void ReadSpellsFromGff(CResGFF *pGFF, CResStruct *pStruct);
     unsigned char GetLevel(int bFalse);
     unsigned char ComputeSpellsPerDay(unsigned char nMultiClass, int b);
     unsigned char GetClass(unsigned char nMultiClass)
@@ -318,12 +306,12 @@ CSWSCreatureStats::~CSWSCreatureStats()
 }
 
 // FUNCTION: SWKOTOR 0x005AEB30
-void CSWSCreatureStats::ReadSpellsFromGff(CResGFF *pGFF, CResGFFStruct *pStruct)
+void CSWSCreatureStats::ReadSpellsFromGff(CResGFF *pGFF, CResStruct *pStruct)
 {
     CResList cClassList;
     if (pGFF->GetList(&cClassList, pStruct, "ClassList")) {
         for (int i = 0; i < m_nNumMultiClasses; i++) {
-            CResGFFStruct cClass;
+            CResStruct cClass;
             if (pGFF->GetListElement(&cClass, &cClassList, i)) {
                 CExoString sLabel;
                 unsigned short n = 0;
@@ -331,10 +319,10 @@ void CSWSCreatureStats::ReadSpellsFromGff(CResGFF *pGFF, CResGFFStruct *pStruct)
                 CResList cSpellList;
                 if (pGFF->GetList(&cSpellList, &cClass, sLabel.CStr())) {
                     for (n = 0; n < pGFF->GetListCount(&cSpellList); n++) {
-                        CResGFFStruct cSpell;
+                        CResStruct cSpell;
                         int bSuccess;
                         if (pGFF->GetListElement(&cSpell, &cSpellList, n)) {
-                            int nSpell = pGFF->ReadFieldWORD(&cSpell, "Spell", &bSuccess, 0xffff);
+                            int nSpell = pGFF->ReadFieldWORD(&cSpell, "Spell", bSuccess, 0xffff);
                             if (nSpell != -1)
                                 AddKnownSpell(i, nSpell);
                         }

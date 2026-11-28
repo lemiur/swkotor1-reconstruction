@@ -16,12 +16,7 @@ public:
 };
 #include "shared/globals.h"
 
-class CResGFF : public CRes {
-public:
-    CResGFF();                                      // 0x004105A0
-    virtual ~CResGFF();
-    char pad_0x28[0xa0 - 0x28];
-};
+#include "shared/res_gff.h"
 
 class CResIFO : public CResGFF {
 public:

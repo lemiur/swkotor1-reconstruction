@@ -3,22 +3,7 @@
 // Kept apart from gui_parts.cpp so the callees stay out of line.
 #include "d/gui_parts.h"
 
-class CResGFF {
-public:
-    int GetStructFromStruct(CResStruct* pOut, CResStruct* pStruct, char* szLabel); // 0x00411a10
-    unsigned char ReadFieldBYTE(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                unsigned char nDefault); // 0x00411a60
-    unsigned long ReadFieldDWORD(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                 unsigned long nDefault); // 0x00411c20
-    int ReadFieldINT(CResStruct* pStruct, char* szLabel, int& bSuccess, int nDefault); // 0x00411c90
-    float ReadFieldFLOAT(CResStruct* pStruct, char* szLabel, int& bSuccess, float fDefault); // 0x00411d00
-    CResRef ReadFieldCResRef(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                             const CResRef& cDefault); // 0x00411e10
-    CExoString ReadFieldCExoString(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                   const CExoString& sDefault); // 0x00411ec0
-    Vector ReadFieldVector(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                           const Vector& vDefault); // 0x004122a0
-};
+#include "shared/res_gff.h"
 
 #include "shared/globals.h"
 

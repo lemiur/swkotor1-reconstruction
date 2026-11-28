@@ -16,22 +16,7 @@ Vector operator/(const Vector &v, float f);                 // 0x00437A90
 
 struct CResStruct;
 
-class CResGFF {
-public:
-    CExoString ReadFieldCExoString(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                                   const CExoString &sDefault);     // 0x00411EC0
-    int ReadFieldINT(CResStruct *pStruct, char *szLabel, int &bSuccess, int nDefault);  // 0x00411C90
-    unsigned long ReadFieldDWORD(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                                 unsigned long nDefault);           // 0x00411C20
-    unsigned char ReadFieldBYTE(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                                unsigned char nDefault);            // 0x00411A60
-    float ReadFieldFLOAT(CResStruct *pStruct, char *szLabel, int &bSuccess, float fDefault);  // 0x00411D00
-    int WriteFieldCExoString(CResStruct *pStruct, const CExoString &sValue, char *szLabel);
-    int WriteFieldINT(CResStruct *pStruct, int nValue, char *szLabel);
-    int WriteFieldDWORD(CResStruct *pStruct, unsigned long nValue, char *szLabel);
-    int WriteFieldBYTE(CResStruct *pStruct, unsigned char nValue, char *szLabel);
-    int WriteFieldFLOAT(CResStruct *pStruct, float fValue, char *szLabel);
-};
+#include "shared/res_gff.h"
 
 class C2DA {
 public:

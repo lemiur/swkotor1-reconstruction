@@ -18,30 +18,7 @@ struct CResStruct;
 
 #include "shared/vector_ops.h"
 
-class CResGFF {
-public:
-    int ReadFieldINT(CResStruct* pStruct, char* szLabel, int& bSuccess, int nDefault); // 0x00411C90
-    unsigned long ReadFieldDWORD(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                 unsigned long nDefault);           // 0x00411C20
-    float ReadFieldFLOAT(CResStruct* pStruct, char* szLabel, int& bSuccess, float fDefault); // 0x00411D00
-    CExoString ReadFieldCExoString(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                   const CExoString& sDefault);     // 0x00411EC0
-    // nDefault as int: the BOOL members are pushed as whole dwords.
-    unsigned char ReadFieldBYTE(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                int nDefault);                      // 0x00411A60
-    Vector ReadFieldVector(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                           const Vector& vDefault);                 // 0x004122A0
-    int WriteFieldBYTE(CResStruct* pStruct, unsigned char nValue, char* szLabel);   // 0x00412620
-    int WriteFieldVector(CResStruct* pStruct, const Vector& vValue, char* szLabel); // 0x00412D30
-    int WriteFieldINT(CResStruct* pStruct, int nValue, char* szLabel);              // 0x004127B0
-    int WriteFieldDWORD(CResStruct* pStruct, unsigned long nValue, char* szLabel);  // 0x00412760
-    int WriteFieldFLOAT(CResStruct* pStruct, float fValue, char* szLabel);          // 0x00412870
-    int WriteFieldCExoString(CResStruct* pStruct, const CExoString& sValue, char* szLabel); // 0x00412970
-    int GetStructFromStruct(CResStruct* pOut, CResStruct* pStruct, char* szLabel); // 0x00411A10
-    int GetList(struct CResList* pList, CResStruct* pStruct, char* szLabel);       // 0x004118C0
-    int GetListCount(struct CResList* pList);                                       // 0x00411940
-    int GetListElement(CResStruct* pElement, struct CResList* pList, unsigned long nIndex); // 0x00411990
-};
+#include "shared/res_gff.h"
 
 class C2DA {
 public:

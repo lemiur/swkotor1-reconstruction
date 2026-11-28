@@ -542,6 +542,10 @@ void CSWSCreature::UpdateAppearanceForEquippedItems()
     }
 }
 
+// NONMATCH: the original pushes the BOOL members whole as ReadFieldBYTE's
+// unsigned char default (mov eax, [esi+0x2c]; push eax); we narrow them to a
+// byte first. Declaring the default int (as this unit's CResGFF view once
+// did) costs four matches elsewhere.
 // FUNCTION: SWKOTOR 0x004EB020
 // NONMATCH (29): each read result stays in a register until after the next call's pushes.
 void CSWSCreaturePartyFollowInfo::Load(CResGFF* pGFF, CResStruct* pStruct)

@@ -13,28 +13,7 @@
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    CResGFF();                                      // 0x004105A0
-    virtual ~CResGFF();
-
-    int CreateGFFFile(CResStruct* pTopLevelStruct, const CExoString& sFileType,
-                      const CExoString& sVersion);  // 0x00411260
-    int AddList(CResList* pList, CResStruct* pStruct, char* szLabel); // 0x00412450
-    int AddListElement(CResStruct* pStruct, CResList* pList, unsigned long nType); // 0x004124E0
-    int WriteFieldBYTE(CResStruct* pStruct, unsigned char nValue, char* szLabel); // 0x00412620
-    int WriteFieldCHAR(CResStruct* pStruct, char nValue, char* szLabel); // 0x00412670
-    int WriteFieldWORD(CResStruct* pStruct, unsigned short nValue, char* szLabel); // 0x004126C0
-    int WriteFieldSHORT(CResStruct* pStruct, short nValue, char* szLabel); // 0x00412710
-    int WriteFieldDWORD(CResStruct* pStruct, unsigned long nValue, char* szLabel); // 0x00412760
-    int WriteFieldINT(CResStruct* pStruct, int nValue, char* szLabel); // 0x004127B0
-    int WriteFieldCResRef(CResStruct* pStruct, const CResRef& cValue, char* szLabel); // 0x004128C0
-    int WriteFieldCExoString(CResStruct* pStruct, const CExoString& sValue, char* szLabel); // 0x00412970
-    int WriteFieldCExoLocString(CResStruct* pStruct, CExoLocString& lsValue, char* szLabel); // 0x00412A10
-    int WriteGFFFile(const CExoString& sFileName, unsigned short nType); // 0x00413030
-
-    char pad_0x4[0xa0 - 0x4];
-};
+#include "shared/res_gff.h"
 
 struct CSWRace {
     unsigned char GetSTRAdjust() { return m_nSTRAdjust; }

@@ -394,9 +394,9 @@ void CSWGlobalVariableTable::ReadTableWithoutCatalogue(CResGFF* pRes, CResStruct
     memset(aBooleans, 0, sizeof(aBooleans));
     memset(aNumbers, 0, sizeof(aNumbers));
     nDefault = 0;
-    pRes->ReadFieldVOID(pTopLevel, aBooleans, 0x71, "ValBoolean", bSuccess, nDefault);
-    pRes->ReadFieldVOID(pTopLevel, aNumbers, 500, "ValNumber", bSuccess, nDefault);
-    pRes->ReadFieldVOID(pTopLevel, aLocations, 0x960, "ValLocation", bSuccess, nDefault);
+    pRes->ReadFieldVOID(pTopLevel, aBooleans, 0x71, "ValBoolean", bSuccess, &nDefault);
+    pRes->ReadFieldVOID(pTopLevel, aNumbers, 500, "ValNumber", bSuccess, &nDefault);
+    pRes->ReadFieldVOID(pTopLevel, aLocations, 0x960, "ValLocation", bSuccess, &nDefault);
 
     int nStrings = 0;
     if (pRes->GetList(&cList, pTopLevel, "ValString")) {
@@ -560,7 +560,7 @@ void CSWGlobalVariableTable::ReadTableWithCatalogue(CResGFF* pRes, CResStruct* p
     memset(aNumbers, 0, sizeof(aNumbers));
     nDefault = 0;
 
-    pRes->ReadFieldVOID(pTopLevel, aBooleans, 0x71, "ValBoolean", bSuccess, nDefault);
+    pRes->ReadFieldVOID(pTopLevel, aBooleans, 0x71, "ValBoolean", bSuccess, &nDefault);
     if (bSuccess) {
         pRes->GetList(&cList, pTopLevel, "CatBoolean");
         for (int i = 0; i < (int)pRes->GetListCount(&cList); i++) {
@@ -582,7 +582,7 @@ void CSWGlobalVariableTable::ReadTableWithCatalogue(CResGFF* pRes, CResStruct* p
         }
     }
 
-    pRes->ReadFieldVOID(pTopLevel, aNumbers, 500, "ValNumber", bSuccess, nDefault);
+    pRes->ReadFieldVOID(pTopLevel, aNumbers, 500, "ValNumber", bSuccess, &nDefault);
     if (bSuccess) {
         pRes->GetList(&cList, pTopLevel, "CatNumber");
         for (int i = 0; i < (int)pRes->GetListCount(&cList); i++) {
@@ -602,7 +602,7 @@ void CSWGlobalVariableTable::ReadTableWithCatalogue(CResGFF* pRes, CResStruct* p
         }
     }
 
-    pRes->ReadFieldVOID(pTopLevel, aLocations, 0x960, "ValLocation", bSuccess, nDefault);
+    pRes->ReadFieldVOID(pTopLevel, aLocations, 0x960, "ValLocation", bSuccess, &nDefault);
     if (bSuccess) {
         pRes->GetList(&cList, pTopLevel, "CatLocation");
         CScriptLocation* pLocation = aLocations;

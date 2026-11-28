@@ -69,12 +69,7 @@ public:
     unsigned long GetSize();                        // 0x00644760 (+0x18)
 };
 
-class CResGFF {
-public:
-    void Pack(int a, int b);                        // 0x00412DB0
-    unsigned long GetTotalSize();                   // 0x00411540
-    int WriteGFFData(CExoFile* pFile, unsigned long& nSize);   // 0x004113D0
-};
+#include "shared/res_gff.h"
 
 #include "shared/app_manager.h"
 

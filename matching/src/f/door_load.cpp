@@ -9,16 +9,7 @@
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    CResRef ReadFieldCResRef(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                             const CResRef &cDefault = CResRef(""));
-    CExoLocString ReadFieldCExoLocString(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                                         const CExoLocString &sDefault);
-    CExoString ReadFieldCExoString(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                                   const CExoString &sDefault = CExoString(""));
-    unsigned char ReadFieldBYTE(CResStruct *pStruct, char *szLabel, int &bSuccess, unsigned char nDefault);
-};
+#include "shared/res_gff.h"
 
 class CSWSModule {
 public:

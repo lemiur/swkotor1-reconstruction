@@ -9,25 +9,7 @@
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    int GetStructFromStruct(CResStruct *pOut, CResStruct *pStruct, char *szLabel);
-    int GetList(CResList *pList, CResStruct *pStruct, char *szLabel);
-    unsigned long GetListCount(CResList *pList);
-    int GetListElement(CResStruct *pOut, CResList *pList, unsigned long nIndex);
-    int ReadFieldINT(CResStruct *pStruct, char *szLabel, int &bSuccess, int nDefault);
-    unsigned long ReadFieldDWORD(CResStruct *pStruct, char *szLabel, int &bSuccess, unsigned long nDefault);
-    float ReadFieldFLOAT(CResStruct *pStruct, char *szLabel, int &bSuccess, float fDefault);
-    CExoString ReadFieldCExoString(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                                   const CExoString &sDefault);
-    int AddStructToStruct(CResStruct *pOut, CResStruct *pStruct, char *szLabel, unsigned long nType);
-    int AddList(CResList *pList, CResStruct *pStruct, char *szLabel);
-    int AddListElement(CResStruct *pOut, CResList *pList, unsigned long nType);
-    int WriteFieldINT(CResStruct *pStruct, int nValue, char *szLabel);
-    int WriteFieldDWORD(CResStruct *pStruct, unsigned long nValue, char *szLabel);
-    int WriteFieldFLOAT(CResStruct *pStruct, float fValue, char *szLabel);
-    int WriteFieldCExoString(CResStruct *pStruct, const CExoString &sValue, char *szLabel);
-};
+#include "shared/res_gff.h"
 
 class CScriptLocation {
 public:

@@ -16,16 +16,7 @@
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    int AddList(CResList* pList, CResStruct* pStruct, char* szLabel);               // 0x00412450
-    int AddListElement(CResStruct* pStruct, CResList* pList, unsigned long nType);  // 0x004124E0
-    int WriteFieldBYTE(CResStruct* pStruct, unsigned char nValue, char* szLabel);   // 0x00412620
-    int WriteFieldDWORD(CResStruct* pStruct, unsigned long nValue, char* szLabel);  // 0x00412760
-    int WriteFieldINT(CResStruct* pStruct, int nValue, char* szLabel);              // 0x004127B0
-    int WriteFieldFLOAT(CResStruct* pStruct, float fValue, char* szLabel);          // 0x00412870
-    int WriteFieldCExoString(CResStruct* pStruct, const CExoString& sValue, char* szLabel); // 0x00412970
-};
+#include "shared/res_gff.h"
 
 template <class T> class CExoArrayList {
 public:

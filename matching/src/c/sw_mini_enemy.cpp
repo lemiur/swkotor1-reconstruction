@@ -2,10 +2,7 @@
 
 struct CResStruct;
 
-class CResGFF {
-public:
-    unsigned char ReadFieldBYTE(CResStruct* pStruct, char* szField, int& bSuccess, unsigned char nDefault);   // 0x00411A60
-};
+#include "shared/res_gff.h"
 
 class CSWMiniObject {
 public:

@@ -9,15 +9,7 @@
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    CResGFF(unsigned short nType, char *szFileType, const CResRef &cResRef);
-    virtual ~CResGFF();
-    void GetTopLevelStruct(CResStruct *pStruct);
-    char pad_0x4[0x90];
-    int m_bLoaded;                   // +0x94 (placeholder name)
-    char pad_0x98[0x8];
-};
+#include "shared/res_gff.h"
 
 #include "shared/vector.h"
 

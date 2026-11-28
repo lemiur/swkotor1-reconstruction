@@ -24,18 +24,7 @@ extern "C" int __cdecl strcmp(const char* a, const char* b);
 
 #include "shared/res.h"
 
-class CResGFF : public CRes {
-public:
-    CResGFF(unsigned short nType, char* pFileType, const CResRef& cResRef); // 0x00410630
-    void GetTopLevelStruct(CResStruct* pStruct);    // 0x00411240
-    int GetList(CResList* pList, CResStruct* pStruct, char* szLabel); // 0x004118c0
-    int GetStructFromStruct(CResStruct* pOut, CResStruct* pStruct, char* szLabel); // 0x00411a10
-    int ReadFieldINT(CResStruct* pStruct, char* szLabel, int& bSuccess, int nDefault); // 0x00411c90
-    float ReadFieldFLOAT(CResStruct* pStruct, char* szLabel, int& bSuccess, float fDefault); // 0x00411d00
-    CResRef ReadFieldCResRef(CResStruct* pStruct, char* szLabel, int& bSuccess, const CResRef& cDefault); // 0x00411e10
-    Vector ReadFieldVector(CResStruct* pStruct, char* szLabel, int& bSuccess, const Vector& vDefault); // 0x004122a0
-    char pad_0x28[0x78];
-};
+#include "shared/res_gff.h"
 
 template <class T>
 class CExoArrayList {

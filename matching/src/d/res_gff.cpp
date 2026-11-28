@@ -1013,8 +1013,8 @@ CResGFF::CResGFF()
     m_pListIndicesArray = 0;
     m_nListIndicesArraySize = 0;
     m_nListIndicesWasted = 0;
+    m_b8C = 0;
     m_bLoaded = 0;
-    m_bValidationFailed = 0;
     m_bResourceLoaded = 0;
     m_bOwnsData = 0;
     m_nStructGrowth = 0x6e;
@@ -1050,8 +1050,8 @@ CResGFF::CResGFF(unsigned short nType, char* pFileType, const CResRef& cResRef)
     m_nFieldDataGrowth = 0x72c;
     m_nFieldIndicesGrowth = 0xfd4;
     m_nListIndicesGrowth = 0xfd4;
+    m_b8C = 0;
     m_bLoaded = 0;
-    m_bValidationFailed = 0;
     m_bResourceLoaded = 0;
     m_bOwnsData = 0;
     memset(m_pFileType, 0, 4);
@@ -1116,7 +1116,7 @@ int CResGFF::OnResourceServiced()
         m_pListIndicesArray = (unsigned char*)m_pFileHeader + m_pFileHeader->m_nListIndicesOffset;
     }
     m_bResourceLoaded = 1;
-    m_bValidationFailed = 1;
+    m_bLoaded = 1;
     return 1;
 }
 

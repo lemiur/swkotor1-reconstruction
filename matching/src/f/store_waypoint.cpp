@@ -9,14 +9,7 @@
 
 struct CResStruct;
 
-class CResGFF {
-public:
-    int WriteFieldBYTE(CResStruct *pStruct, unsigned char nValue, const char *szField);
-    int WriteFieldFLOAT(CResStruct *pStruct, float fValue, const char *szField);
-    int WriteFieldCExoString(CResStruct *pStruct, const CExoString &sValue, const char *szField);
-    int WriteFieldCExoLocString(CResStruct *pStruct, const CExoLocString &sValue,
-                                const char *szField);
-};
+#include "shared/res_gff.h"
 
 #include "shared/game_object.h"
 

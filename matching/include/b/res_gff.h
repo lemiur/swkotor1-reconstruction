@@ -27,60 +27,7 @@ public:
 
 #include "shared/res_struct.h"
 
-class CResGFF : public CRes {
-public:
-    CResGFF();                                                          // 0x004105A0
-    CResGFF(unsigned short nType, char* pFileType, const CResRef& cResRef); // 0x00410630
-    virtual ~CResGFF();
-
-    int CreateGFFFile(CResStruct* pTopLevelStruct, const CExoString& sFileType,
-                      const CExoString& sVersion);                      // 0x00411260
-    void GetTopLevelStruct(CResStruct* pStruct);                        // 0x00411240
-    int GetStructFromStruct(CResStruct* pDest, CResStruct* pSource, char* szLabel); // 0x00411A10
-    int AddStructToStruct(CResStruct* pDest, CResStruct* pSource, char* szLabel,
-                          unsigned long nType);                 // 0x004125B0
-    int GetList(CResList* pList, CResStruct* pStruct, char* szLabel);   // 0x004118C0
-    unsigned long GetListCount(CResList* pList);                        // 0x00411940
-    int GetListElement(CResStruct* pStruct, CResList* pList, unsigned long nIndex); // 0x00411990
-    unsigned char ReadFieldBYTE(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                unsigned char nDefault);                // 0x00411A60
-    char ReadFieldCHAR(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                       char nDefault);                                  // 0x00411AD0
-    short ReadFieldSHORT(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                         short nDefault);                               // 0x00411BB0
-    int ReadFieldINT(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                     int nDefault);                                     // 0x00411C90
-    float ReadFieldFLOAT(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                         float fDefault);                               // 0x00411D00
-    unsigned short ReadFieldWORD(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                 unsigned short nDefault);              // 0x00411B40
-    unsigned long ReadFieldDWORD(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                 unsigned long nDefault);               // 0x00411C20
-    CResRef ReadFieldCResRef(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                             const CResRef& cDefault);          // 0x00411E10
-    CExoString ReadFieldCExoString(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                   const CExoString& sDefault);         // 0x00411EC0
-    int ReadFieldVOID(CResStruct* pStruct, void* pData, unsigned long nSize, char* szLabel,
-                      int& bSuccess, const unsigned char& nDefault);    // 0x00412380
-    int AddList(CResList* pList, CResStruct* pStruct, char* szLabel);   // 0x00412450
-    int AddListElement(CResStruct* pStruct, CResList* pList, unsigned long nType); // 0x004124E0
-    int WriteFieldBYTE(CResStruct* pStruct, unsigned char nValue, char* szLabel); // 0x00412620
-    int WriteFieldCHAR(CResStruct* pStruct, char nValue, char* szLabel); // 0x00412670
-    int WriteFieldWORD(CResStruct* pStruct, unsigned short nValue, char* szLabel); // 0x004126C0
-    int WriteFieldFLOAT(CResStruct* pStruct, float fValue, char* szLabel); // 0x00412870
-    int WriteFieldCExoLocString(CResStruct* pStruct, CExoLocString& lsValue, char* szLabel); // 0x00412A10
-    int WriteFieldINT(CResStruct* pStruct, int nValue, char* szLabel);  // 0x004127B0
-    int WriteFieldDWORD(CResStruct* pStruct, unsigned long nValue, char* szLabel); // 0x00412760
-    int WriteFieldCExoString(CResStruct* pStruct, const CExoString& sValue, char* szLabel); // 0x00412970
-    int WriteFieldVOID(CResStruct* pStruct, void* pData, unsigned long nSize, char* szLabel); // 0x00412C10
-    int WriteGFFFile(CExoString& sFileName, unsigned short nType);      // 0x00413030
-
-    char pad_0x28[0x65];
-    char m_pFileType[4];                                                // 0x8d
-    char pad_0x91[0x3];
-    int m_bLoaded;                                                      // 0x94
-    char pad_0x98[0x8];
-};
+#include "shared/res_gff.h"
 
 class C2DA {
 public:

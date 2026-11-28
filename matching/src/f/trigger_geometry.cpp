@@ -6,13 +6,7 @@
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    int GetListCount(CResList *pList);
-    int GetListElement(CResStruct *pOut, CResList *pList, unsigned long nIndex);
-    unsigned long GetStructID(CResStruct *pStruct);
-    float ReadFieldFLOAT(CResStruct *pStruct, char *szLabel, int &bSuccess, float fDefault);
-};
+#include "shared/res_gff.h"
 
 class CSWSTrigger {
 public:

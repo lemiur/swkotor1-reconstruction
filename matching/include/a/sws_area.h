@@ -84,53 +84,7 @@ public:
 class CExoString;
 class CExoLocString;
 
-class CResGFF : public CRes {
-public:
-    CResGFF();                                                              // 0x004105A0
-    CResGFF(unsigned short nType, char* szFileType, const CResRef& cResRef); // 0x00410630
-    int CreateGFFFile(CResStruct* pStruct, const CExoString& sType,
-                      const CExoString& sVersion);                          // 0x00411260
-    int GetTopLevelStruct(CResStruct* pStruct);                             // 0x00411240
-    int GetList(CResList* pList, CResStruct* pStruct, char* szLabel);               // 0x004118C0
-    unsigned long GetListCount(CResList* pList);                                    // 0x00411940
-    int GetListElement(CResStruct* pStruct, CResList* pList, unsigned long nIndex); // 0x00411990
-    int GetStructFromStruct(CResStruct* pOut, CResStruct* pStruct, char* szLabel); // 0x00411A10
-
-    char pad_0x28[0x94 - 0x28];
-    int m_bLoaded94;                                // 0x94 (placeholder name)
-    char pad_0x98[0xa0 - 0x98];
-    int ReadFieldINT(CResStruct* pStruct, char* szLabel, int& bSuccess, int nDefault);         // 0x00411C90
-    float ReadFieldFLOAT(CResStruct* pStruct, char* szLabel, int& bSuccess, float fDefault);   // 0x00411D00
-    CResRef ReadFieldCResRef(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                             const CResRef& cDefault);                  // 0x00411E10
-    unsigned long GetStructID(CResStruct* pStruct);                     // 0x004111C0
-    CExoString ReadFieldCExoString(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                   const CExoString& sDefault);         // 0x00411EC0
-    CExoLocString ReadFieldCExoLocString(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                         const CExoLocString& lsDefault); // 0x00411FD0
-    Quaternion ReadFieldQuaternion(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                   const Quaternion& qDefault);         // 0x004121B0
-    Vector ReadFieldVector(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                           const Vector& vDefault);                     // 0x004122A0
-    void* ReadFieldVOID(CResStruct* pStruct, void* pBuffer, unsigned long nSize, char* szLabel,
-                        int& bSuccess, void* pDefault);                 // 0x00412380
-    int WriteFieldBYTE(CResStruct* pStruct, unsigned char nValue, char* szLabel);   // 0x00412620
-    int WriteFieldFLOAT(CResStruct* pStruct, float fValue, char* szLabel);          // 0x00412870
-    int WriteFieldQuaternion(CResStruct* pStruct, const Quaternion& qValue, char* szLabel); // 0x00412CA0
-    int WriteFieldVector(CResStruct* pStruct, const Vector& vValue, char* szLabel); // 0x00412D30
-    unsigned char ReadFieldBYTE(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                unsigned char nDefault);                // 0x00411A60
-    unsigned long ReadFieldDWORD(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                 unsigned long nDefault);               // 0x00411C20
-    int AddList(CResList* pList, CResStruct* pStruct, char* szLabel);               // 0x00412450
-    int AddListElement(CResStruct* pStruct, CResList* pList, unsigned long nType);  // 0x004124E0
-    int AddStructToStruct(CResStruct* pOut, CResStruct* pStruct, char* szLabel,
-                          unsigned long nType);                         // 0x004125B0
-    int WriteFieldDWORD(CResStruct* pStruct, unsigned long nValue, char* szLabel);  // 0x00412760
-    int WriteFieldINT(CResStruct* pStruct, int nValue, char* szLabel);              // 0x004127B0
-    int WriteFieldVOID(CResStruct* pStruct, void* pData, unsigned long nSize,
-                       char* szLabel);                                    // 0x00412C10
-};
+#include "shared/res_gff.h"
 
 #include "shared/exo_string.h"
 

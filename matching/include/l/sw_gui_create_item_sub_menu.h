@@ -26,18 +26,7 @@ public:
 
 #include "shared/res.h"
 
-class CResGFF : public CRes {
-public:
-    CResGFF();                                      // 0x004105A0
-    void GetTopLevelStruct(CResStruct* pStruct);    // 0x00411240
-    CResRef ReadFieldCResRef(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                             const CResRef& cDefault);  // 0x00411E10
-    int ReadFieldINT(CResStruct* pStruct, char* szLabel, int& bSuccess, int nDefault);  // 0x00411C90
-
-    char pad_0x28[0x65];
-    char m_pFileType[4];                            // 0x8d
-    char pad_0x91[0xf];
-};
+#include "shared/res_gff.h"
 
 class CExoResMan {
 public:

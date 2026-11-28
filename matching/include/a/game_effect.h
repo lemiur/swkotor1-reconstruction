@@ -14,36 +14,7 @@ class CSWSObject;
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    int GetList(CResList* pList, CResStruct* pStruct, char* szLabel);   // 0x004118C0
-    unsigned long GetListCount(CResList* pList);                        // 0x00411940
-    int GetListElement(CResStruct* pStruct, CResList* pList, unsigned long nIndex); // 0x00411990
-    unsigned char ReadFieldBYTE(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                unsigned char nDefault);                // 0x00411A60
-    unsigned short ReadFieldWORD(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                 unsigned short nDefault);              // 0x00411B40
-    unsigned long ReadFieldDWORD(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                 unsigned long nDefault);               // 0x00411C20
-    int ReadFieldINT(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                     int nDefault);                                     // 0x00411C90
-    float ReadFieldFLOAT(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                         float fDefault);                               // 0x00411D00
-    unsigned __int64 ReadFieldDWORD64(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                      unsigned __int64 nDefault);       // 0x00411D70
-    CExoString ReadFieldCExoString(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                   const CExoString& sDefault);         // 0x00411EC0
-
-    int AddList(CResList* pList, CResStruct* pStruct, char* szLabel);               // 0x00412450
-    int AddListElement(CResStruct* pOut, CResList* pList, unsigned long nType);     // 0x004124E0
-    int WriteFieldBYTE(CResStruct* pStruct, unsigned char nValue, char* szLabel);   // 0x00412620
-    int WriteFieldWORD(CResStruct* pStruct, unsigned short nValue, char* szLabel);  // 0x004126C0
-    int WriteFieldDWORD(CResStruct* pStruct, unsigned long nValue, char* szLabel);  // 0x00412760
-    int WriteFieldINT(CResStruct* pStruct, int nValue, char* szLabel);              // 0x004127B0
-    int WriteFieldDWORD64(CResStruct* pStruct, unsigned __int64 nValue, char* szLabel); // 0x00412800
-    int WriteFieldFLOAT(CResStruct* pStruct, float fValue, char* szLabel);          // 0x00412870
-    int WriteFieldCExoString(CResStruct* pStruct, const CExoString& sValue, char* szLabel); // 0x00412970
-};
+#include "shared/res_gff.h"
 
 #include "shared/game_object.h"
 

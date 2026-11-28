@@ -14,29 +14,7 @@
 
 class Vector;
 
-class CResGFF {
-public:
-    CExoLocString ReadFieldCExoLocString(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                                         const CExoLocString &sDefault);
-    CResRef ReadFieldCResRef(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                             const CResRef &cDefault);
-    unsigned char ReadFieldBYTE(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                                unsigned char nDefault);
-    Vector ReadFieldVector(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                           const Vector &vDefault);
-    int GetList(CResList *pList, CResStruct *pStruct, char *szLabel);
-    unsigned long GetListCount(CResList *pList);
-    int GetListElement(CResStruct *pElement, CResList *pList, unsigned long nIndex);
-    void GetTopLevelStruct(CResStruct *pStruct);
-    CExoString ReadFieldCExoString(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                                   const CExoString &sDefault);
-    unsigned short ReadFieldWORD(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                                 unsigned short nDefault);
-    unsigned long ReadFieldDWORD(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                                 unsigned long nDefault);
-    int ReadFieldINT(CResStruct *pStruct, char *szLabel, int &bSuccess, int nDefault);
-    float ReadFieldFLOAT(CResStruct *pStruct, char *szLabel, int &bSuccess, float fDefault);
-};
+#include "shared/res_gff.h"
 
 #include "shared/vector_ops.h"
 

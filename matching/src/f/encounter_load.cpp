@@ -45,19 +45,7 @@ public:
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    CResGFF(unsigned short nType, char *sFileType, const CResRef &cResRef);
-    virtual ~CResGFF();
-    void GetTopLevelStruct(CResStruct *pStruct);
-    int GetListCount(CResList *pList);
-    int GetListElement(CResStruct *pOut, CResList *pList, unsigned long nIndex);
-    float ReadFieldFLOAT(CResStruct *pStruct, char *szLabel, int &bSuccess, float fDefault);
-    CResRef ReadFieldCResRef(CResStruct *pStruct, char *szLabel, int &bSuccess, const CResRef &cDefault);
-    char pad_0x4[0x90];
-    int m_bLoaded;                   // +0x94
-    char pad_0x98[0x8];
-};
+#include "shared/res_gff.h"
 
 class C2DA {
 public:

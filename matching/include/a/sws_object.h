@@ -19,18 +19,7 @@ class CSWSCreature;
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    int GetList(CResList* pList, CResStruct* pStruct, char* szLabel);   // 0x004118C0
-    unsigned long GetListCount(CResList* pList);                        // 0x00411940
-    int GetListElement(CResStruct* pStruct, CResList* pList, unsigned long nIndex); // 0x00411990
-    unsigned char ReadFieldBYTE(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                unsigned char nDefault);                // 0x00411A60
-    int ReadFieldINT(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                     int nDefault);                                     // 0x00411C90
-    CExoString ReadFieldCExoString(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                   const CExoString& sDefault);         // 0x00411EC0
-};
+#include "shared/res_gff.h"
 
 template <class T> class CExoArrayList {
 public:

@@ -8,7 +8,7 @@ int CSWSArea::LoadGIT(int bLoadObjectState)
         return 0;
     }
     CResGFF* pGIT = new CResGFF(0x7e7, "GIT ", m_cResRef);
-    if (!pGIT->m_bLoaded94) {
+    if (!pGIT->m_bLoaded) {
         delete pGIT;
         m_pGIT->Release();
         return 0;
@@ -144,7 +144,7 @@ int CSWSArea::LoadPathPoints(CResStruct* pStruct)
     int bResult = 1;
     if (g_pExoResMan->Exists(m_cResRef, 0xbbb, NULL)) {
         CResGFF* pPath = new CResGFF(0xbbb, "PTH ", m_cResRef);
-        if (!pPath->m_bLoaded94) {
+        if (!pPath->m_bLoaded) {
             delete pPath;
             return 0;
         }

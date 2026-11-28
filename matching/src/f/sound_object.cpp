@@ -61,33 +61,7 @@ class CExoLinkedListNode;
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    CResGFF(unsigned short nType, char *szSignature, const CResRef &cResRef);
-    virtual ~CResGFF();
-    void GetTopLevelStruct(CResStruct *pStruct);
-    int GetList(CResList *pList, CResStruct *pStruct, char *szLabel);
-    unsigned long GetListCount(CResList *pList);
-    int GetListElement(CResStruct *pOut, CResList *pList, unsigned long nIndex);
-    unsigned char ReadFieldBYTE(CResStruct *pStruct, char *szLabel, int &bSuccess, int nDefault);
-    int ReadFieldINT(CResStruct *pStruct, char *szLabel, int &bSuccess, int nDefault);
-    unsigned long ReadFieldDWORD(CResStruct *pStruct, char *szLabel, int &bSuccess, unsigned long nDefault);
-    float ReadFieldFLOAT(CResStruct *pStruct, char *szLabel, int &bSuccess, float fDefault);
-    CExoString ReadFieldCExoString(CResStruct *pStruct, char *szLabel, int &bSuccess,
-                                   const CExoString &sDefault);
-    CResRef ReadFieldCResRef(CResStruct *pStruct, char *szLabel, int &bSuccess, const CResRef &cDefault);
-    int AddList(CResList *pList, CResStruct *pStruct, char *szLabel);
-    int AddListElement(CResStruct *pOut, CResList *pList, unsigned long nType);
-    int WriteFieldBYTE(CResStruct *pStruct, unsigned char nValue, char *szLabel);
-    int WriteFieldINT(CResStruct *pStruct, int nValue, char *szLabel);
-    int WriteFieldDWORD(CResStruct *pStruct, unsigned long nValue, char *szLabel);
-    int WriteFieldFLOAT(CResStruct *pStruct, float fValue, char *szLabel);
-    int WriteFieldCExoString(CResStruct *pStruct, const CExoString &sValue, char *szLabel);
-    int WriteFieldCResRef(CResStruct *pStruct, const CResRef &cValue, char *szLabel);
-    char pad_0x4[0x90];
-    int m_bLoaded;                   // +0x94
-    char pad_0x98[0x8];
-};
+#include "shared/res_gff.h"
 
 #include "shared/nw_message.h"
 

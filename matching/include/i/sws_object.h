@@ -45,41 +45,7 @@ inline float operator*(const Vector& a, const Vector& b)
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    CResGFF(unsigned short nType, char* szFileType, const CResRef& cResRef);  // 0x00410630
-    virtual ~CResGFF();
-    unsigned char ReadFieldBYTE(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                unsigned char nDefault);                // 0x00411A60
-    unsigned short ReadFieldWORD(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                 unsigned short nDefault);              // 0x00411B40
-    CExoString ReadFieldCExoString(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                   const CExoString& sDefault);         // 0x00411EC0
-    int GetList(CResList* pList, CResStruct* pStruct, char* szLabel);   // 0x004118C0
-    unsigned long GetListCount(CResList* pList);                        // 0x00411940
-    int GetListElement(CResStruct* pStruct, CResList* pList, unsigned long nIndex);  // 0x00411990
-    int GetStructFromStruct(CResStruct* pOut, CResStruct* pParent, char* szLabel);   // 0x00411A10
-    unsigned long ReadFieldDWORD(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                                 unsigned long nDefault);               // 0x00411C20
-    int ReadFieldINT(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                     int nDefault);                                     // 0x00411C90
-    float ReadFieldFLOAT(CResStruct* pStruct, char* szLabel, int& bSuccess,
-                         float fDefault);                               // 0x00411D00
-    int AddList(CResList* pList, CResStruct* pStruct, char* szLabel);   // 0x00412450
-    int AddListElement(CResStruct* pNew, CResList* pList, unsigned long nType);  // 0x004124E0
-    int WriteFieldCExoString(CResStruct* pStruct, const CExoString& sValue,
-                             char* szLabel);                        // 0x00412970
-    int AddStructToStruct(CResStruct* pOut, CResStruct* pStruct, char* szLabel,
-                          unsigned long nType);                     // 0x004125B0
-    int WriteFieldBYTE(CResStruct* pStruct, unsigned char nValue, char* szLabel);   // 0x00412620
-    int WriteFieldWORD(CResStruct* pStruct, unsigned short nValue, char* szLabel);  // 0x004126C0
-    int WriteFieldDWORD(CResStruct* pStruct, unsigned long nValue, char* szLabel);  // 0x00412760
-    int WriteFieldINT(CResStruct* pStruct, int nValue, char* szLabel);              // 0x004127B0
-    int WriteFieldFLOAT(CResStruct* pStruct, float fValue, char* szLabel);          // 0x00412870
-    char pad_0x4[0x94 - 0x4];
-    int m_bLoaded;                                  // 0x94 (placeholder name)
-    char pad_0x98[0xa0 - 0x98];
-};
+#include "shared/res_gff.h"
 
 // 0x18 bytes: position then orientation.
 class CScriptLocation {

@@ -13,16 +13,7 @@
 
 class Vector;
 
-class CResGFF {
-public:
-    int GetStructFromStruct(CResStruct* pOut, CResStruct* pStruct, char* szLabel); // 0x00411a10
-    unsigned char ReadFieldBYTE(CResStruct* pStruct, char* szLabel, int& bSuccess, unsigned char nDefault); // 0x00411a60
-    int ReadFieldINT(CResStruct* pStruct, char* szLabel, int& bSuccess, int nDefault); // 0x00411c90
-    unsigned long GetListCount(CResList* pList);    // 0x00411940
-    int GetListElement(CResStruct* pStruct, CResList* pList, unsigned long nIndex); // 0x00411990
-    CExoString ReadFieldCExoString(CResStruct* pStruct, char* szLabel, int& bSuccess, const CExoString& sDefault); // 0x00411ec0
-    Vector ReadFieldVector(CResStruct* pStruct, char* szLabel, int& bSuccess, const Vector& vDefault); // 0x004122a0
-};
+#include "shared/res_gff.h"
 
 template <class T>
 class CExoArrayList {

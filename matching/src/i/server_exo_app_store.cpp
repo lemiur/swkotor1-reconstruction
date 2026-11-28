@@ -8,17 +8,7 @@
 
 #include "shared/res.h"
 
-class CResGFF : public CRes {
-public:
-    CResGFF();                                                      // 0x004105A0
-    virtual ~CResGFF();                                             // 0x00411570
-    int CreateGFFFile(CResStruct* pStruct, const CExoString& sType,
-                      const CExoString& sVersion);                  // 0x00411260
-    int AddList(CResList* pList, CResStruct* pStruct, char* szLabel);               // 0x00412450
-    int AddListElement(CResStruct* pStruct, CResList* pList, unsigned long nType);  // 0x004124E0
-    int WriteGFFFile(const CExoString& sFileName, unsigned short nType);  // 0x00413030
-    char m_pad28[0xa0 - 0x28];
-};
+#include "shared/res_gff.h"
 
 class CExoFile {
 public:

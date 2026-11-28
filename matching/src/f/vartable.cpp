@@ -7,20 +7,7 @@
 
 #include "shared/res_struct.h"
 
-class CResGFF {
-public:
-    int GetStructFromStruct(CResStruct *pOut, CResStruct *pStruct, char *szLabel);
-    int GetList(CResList *pList, CResStruct *pStruct, char *szLabel);
-    unsigned long GetListCount(CResList *pList);
-    int GetListElement(CResStruct *pOut, CResList *pList, unsigned long nIndex);
-    unsigned char ReadFieldBYTE(CResStruct *pStruct, char *szLabel, int &bSuccess, unsigned char nDefault);
-    unsigned long ReadFieldDWORD(CResStruct *pStruct, char *szLabel, int &bSuccess, unsigned long nDefault);
-    int AddStructToStruct(CResStruct *pOut, CResStruct *pStruct, char *szLabel, unsigned long nType);
-    int AddList(CResList *pList, CResStruct *pStruct, char *szLabel);
-    int AddListElement(CResStruct *pOut, CResList *pList, unsigned long nType);
-    int WriteFieldBYTE(CResStruct *pStruct, unsigned char nValue, char *szLabel);
-    int WriteFieldDWORD(CResStruct *pStruct, unsigned long nValue, char *szLabel);
-};
+#include "shared/res_gff.h"
 
 #include "shared/sw_boolean_array.h"
 
