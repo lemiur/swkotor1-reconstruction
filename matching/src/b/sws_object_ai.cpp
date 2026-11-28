@@ -329,6 +329,30 @@ unsigned long CSWSObject::AIActionBarkString(CSWSObjectActionNode* pNode)
     return ACTION_COMPLETE;
 }
 
+// FUNCTION: SWKOTOR 0x0057B5B0
+unsigned long CSWSObject::AIActionWait(CSWSObjectActionNode* pNode)
+{
+    int bDead = 0;
+    if (AsSWSCreature()) {
+        bDead = AsSWSCreature()->GetDeadTemp();
+    }
+    if (GetObjectState94() == 1 || GetIsPaused() == 1 || bDead) {
+        return ACTION_FAILED;
+    }
+
+    unsigned long nCurrentDay, nCurrentTime;
+    unsigned long nElapsedDay, nElapsedTime;
+    float fWaitTime = *(float*)&pNode->m_pParameter[0];
+    g_pAppManager->GetServerExoApp()->GetWorldTimer()->GetWorldTime(&nCurrentDay, &nCurrentTime);
+    g_pAppManager->GetServerExoApp()->GetWorldTimer()->SubtractWorldTimes(
+        nCurrentDay, nCurrentTime, m_nActionStartDay, m_nActionStartTime,
+        &nElapsedDay, &nElapsedTime);
+    if (nElapsedTime < (unsigned long)(fWaitTime * 1000.0f)) {
+        return ACTION_IN_PROGRESS;
+    }
+    return ACTION_COMPLETE;
+}
+
 // FUNCTION: SWKOTOR 0x0057BAE0
 unsigned long CSWSObject::AIActionTakeItem(CSWSObjectActionNode* pNode)
 {

@@ -804,6 +804,13 @@ CAurTexture* AurTextureGet(char* szName, CAurTexture* pTarget, char* szFile,
     return pTexture;
 }
 
+// FUNCTION: SWKOTOR 0x00423a60
+CAurTexture* AurTextureGetReference(char* szName, char* szFile)
+{
+    CAurTexture* pTexture = AurTextureGet(szName, 0, szFile, 0, 0);
+    return AurTextureGet(0, pTexture, 0, 0, 0);
+}
+
 // FUNCTION: SWKOTOR 0x004233e0
 // Name not recorded; the shared normalization cube map texture.
 CAurTextureBasic* AurTextureGetNormalizationCubeMap()

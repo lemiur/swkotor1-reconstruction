@@ -167,6 +167,7 @@ public:
     int GetAverageXP();
     unsigned long GetLeader();
     int TransferLeadership(unsigned long oidNew, unsigned long oidOld);
+    int AttemptRemove(unsigned long oidMember, unsigned long oidRequester);
 
     CExoArrayList<unsigned long> m_listFactionMembers;  // +0x0
     int m_nFactionId;                // +0xc
@@ -743,3 +744,16 @@ unsigned long CSWSFaction::GetLeader()
     }
     return oidLeader;
 }
+
+// FUNCTION: SWKOTOR 0x005BFB20
+int CSWSFaction::AttemptRemove(unsigned long oidMember, unsigned long oidRequester)
+{
+    if (m_listFactionMembers.num > 1) {
+        if (oidMember == oidRequester || GetLeader() == oidRequester) {
+            RemoveMember(oidMember);
+            return 1;
+        }
+    }
+    return 0;
+}
+

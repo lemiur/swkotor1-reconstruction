@@ -157,6 +157,26 @@ int CFactionManager::SaveFactions(CResGFF* pRes, CResList* pList)
     return 1;
 }
 
+// FUNCTION: SWKOTOR 0x0052B830
+int CFactionManager::SaveReputations(CResGFF *pRes, CResList *pList)
+{
+    CResStruct cStruct;
+    int nCount = 0;
+    for (int i = 0; i <= m_nNumFactions; i++) {
+        for (int j = 0; j <= m_nNumFactions; j++) {
+            int nRep = GetNPCReputation(j, i);
+            if (nRep != 100) {
+                pRes->AddListElement(&cStruct, pList, nCount);
+                pRes->WriteFieldDWORD(&cStruct, i, "FactionID1");
+                pRes->WriteFieldDWORD(&cStruct, j, "FactionID2");
+                pRes->WriteFieldDWORD(&cStruct, nRep, "FactionRep");
+                nCount++;
+            }
+        }
+    }
+    return 1;
+}
+
 // FUNCTION: SWKOTOR 0x0052B8E0
 CFactionManager::CFactionManager()
 {

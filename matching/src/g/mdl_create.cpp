@@ -80,6 +80,18 @@ MdlNode* MdlNode::ConJoin()
     return new MdlNode(GetName());
 }
 
+// FUNCTION: SWKOTOR 0x0044a280
+MdlNodeCamera::MdlNodeCamera(char* szName) : MdlNode(szName)
+{
+    m_nType = 9;
+}
+
+// FUNCTION: SWKOTOR 0x0044a2a0
+MdlNode* MdlNode::ConJoinCamera()
+{
+    return new MdlNodeCamera(GetName());
+}
+
 // FUNCTION: SWKOTOR 0x0044a390
 MdlNode* MdlNode::ConJoinEmitter()
 {

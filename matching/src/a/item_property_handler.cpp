@@ -1017,6 +1017,80 @@ int CSWSItemPropertyHandler::RemoveDamagePenalty(CSWSItem* pItem, CSWItemPropert
     return 0;
 }
 
+// FUNCTION: SWKOTOR 0x004E86F0
+int CSWSItemPropertyHandler::RemoveDamageBonus(CSWSItem* pItem, CSWItemProperty* pProperty,
+                                               CSWSCreature* pCreature, unsigned long nSlot)
+{
+    int nDamageType;
+    int nValue = pProperty->m_nCostTableValue;
+    if (pProperty->m_nPropertyName == 0xb) {
+        nDamageType = pProperty->m_nSubType;
+    }
+    else {
+        nDamageType = pProperty->m_nParam1Value;
+    }
+
+    for (int i = pCreature->m_pStats->m_nDamageBonusEffectStart; i < pCreature->m_appliedEffects.num; i++) {
+        CGameEffect* pEffect = pCreature->m_appliedEffects.element[i];
+        if (pEffect->m_nType > EFFECT_TYPE_DAMAGE_INCREASE) {
+            return 0;
+        }
+        if (pEffect->m_nType == EFFECT_TYPE_DAMAGE_INCREASE &&
+            pEffect->m_nSubType == SUBTYPE_EQUIPPED &&
+            pEffect->m_oidCreator == pItem->m_idSelf &&
+            pEffect->GetInteger(0) == nValue) {
+            int bMatch = 0;
+            if (nSlot == 0x10) {
+                bMatch = pEffect->GetInteger(5) == ITEM_SLOT_DAMAGE_TYPE_RIGHT_WEAPON;
+            }
+            else if (nSlot == 0x20) {
+                bMatch = pEffect->GetInteger(5) == ITEM_SLOT_DAMAGE_TYPE_LEFT_WEAPON;
+            }
+            else if (nSlot == 0x4000) {
+                bMatch = pEffect->GetInteger(5) == ITEM_SLOT_DAMAGE_TYPE_CLAW1;
+            }
+            else if (nSlot == 0x8000) {
+                bMatch = pEffect->GetInteger(5) == ITEM_SLOT_DAMAGE_TYPE_CLAW2;
+            }
+            else if (nSlot == 0x10000) {
+                bMatch = pEffect->GetInteger(5) == ITEM_SLOT_DAMAGE_TYPE_CLAW3;
+            }
+            else if (nSlot == 8) {
+                bMatch = pEffect->GetInteger(5) == ITEM_SLOT_DAMAGE_TYPE_ONHAND;
+            }
+            if (bMatch && pEffect->GetInteger(1) == 1 << nDamageType) {
+                int bRemove = 1;
+                if (pProperty->m_nPropertyName == 0xb || pProperty->m_nPropertyName == 0xc) {
+                    if (pEffect->GetInteger(2) != g_pRules->m_nDifficultyRacialType) {
+                        bRemove = 0;
+                    }
+                }
+                if (bRemove) {
+                    if (pProperty->m_nPropertyName == 0xc) {
+                        if (pProperty->m_nSubType == 1) {
+                            if (pEffect->GetInteger(3) != 1) bRemove = 0;
+                        }
+                        else if (pProperty->m_nSubType == 2) {
+                            if (pEffect->GetInteger(4) != 2) bRemove = 0;
+                        }
+                        else if (pProperty->m_nSubType == 3) {
+                            if (pEffect->GetInteger(4) != 3) bRemove = 0;
+                        }
+                    }
+                    else if (pProperty->m_nPropertyName == 0xd) {
+                        if (pEffect->GetInteger(2) != pProperty->m_nSubType) bRemove = 0;
+                    }
+                }
+                if (bRemove) {
+                    pCreature->RemoveEffectById(pEffect->m_nID);
+                    return 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
 // FUNCTION: SWKOTOR 0x004E8950
 int CSWSItemPropertyHandler::RemoveAttackBonus(CSWSItem* pItem, CSWItemProperty* pProperty,
                                                CSWSCreature* pCreature, unsigned long nSlot)

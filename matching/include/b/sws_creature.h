@@ -423,7 +423,10 @@ public:
     unsigned long m_oidArea;                        // 0x8c
     Vector m_vPosition;                             // 0x90
     Vector m_vOrientation;                          // 0x9c
-    char pad_0xa8[0x2c];
+    char pad_0xa8[0x14];
+    unsigned long m_nActionStartDay;                // 0xbc
+    unsigned long m_nActionStartTime;               // 0xc0
+    char pad_0xc4[0x10];
     int m_nD4;                                      // 0xd4
     char pad_0xd8[0x8];
     short m_nE0;                                    // 0xe0
@@ -491,6 +494,7 @@ public:
     unsigned long AIActionResumeDialog(class CSWSObjectActionNode* pNode);
     unsigned long AIActionSpeakStrRef(class CSWSObjectActionNode* pNode);
     unsigned long AIActionSpeak(class CSWSObjectActionNode* pNode);
+    unsigned long AIActionWait(class CSWSObjectActionNode* pNode);         // 0x0057B5B0
     unsigned long AIActionDoCommand(class CSWSObjectActionNode* pNode);
     unsigned long AIActionTakeItem(class CSWSObjectActionNode* pNode);
     unsigned long AIActionCloseDoor(class CSWSObjectActionNode* pNode);

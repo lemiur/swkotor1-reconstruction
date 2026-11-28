@@ -1,8 +1,13 @@
 // Material (0x0047ABD0 .. 0x0047BA6F).
-// Material::Init (0x0047B110) is matched in matching/src/pilot1/material.cpp.
 
 #include <string.h>
 #include <stdio.h>
+
+// Resource line reader (aurconsole.o; names descriptive).
+void* LoadResourceFile(char* szName, char* szExt, int* pSize, int bFlag);   // 0x0044C740
+char* GetResourceData(int nOffset, void* pRes);                             // 0x0044BD10
+char* GetNextResourceLine();                                                // 0x0044BFA0
+void FreeResourceFile(void* pRes, int nSize);                               // 0x0044C8F0
 
 template <class T>
 class CExoArrayList {
@@ -41,9 +46,20 @@ public:
     virtual unsigned char IsLoaded();       // +0x1c
     virtual void v20(); virtual void v24();
     virtual unsigned char IsValid();        // +0x28
-    virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38();
-    virtual void v3c();
+    virtual void v2c(); virtual void v30();
+    virtual unsigned char IsTxiLoaded();    // +0x34
+    virtual void v38(); virtual void v3c();
     virtual char* GetName();                // +0x40
+    virtual void v44(); virtual void v48(); virtual void v4c();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c();
+    virtual int GetTxiDataSize();           // +0x90
+    virtual char* GetTxiData();             // +0x94
+    virtual void v98(); virtual void v9c();
+    virtual void SetTxiData(char* pData, int nSize);    // +0xa0
+    virtual void SetTxiLoaded(unsigned char b);         // +0xa4
 
     unsigned char IsProcedural();           // 0x00420600
     void SetIsEnvironmentMapped(int b);     // 0x00421480
@@ -216,6 +232,68 @@ void Material::ParseField(char* szLine)
             m_lSrcBlend.element[0] = 2;
             m_lDstBlend.element[0] = 3;
         }
+    }
+}
+
+// FUNCTION: SWKOTOR 0x0047B110
+void Material::Init(char* szName)
+{
+    int nSize = 0;
+    char szLine[0x2000];
+
+    if (m_tTexture.m_p && m_tTexture.m_p->IsTxiLoaded()) {
+        char* pData = m_tTexture.m_p->GetTxiData();
+        int nLeft = m_tTexture.m_p->GetTxiDataSize();
+        if (pData && nLeft > 0) {
+            do {
+                int n = 0;
+                do {
+                    szLine[n] = *pData;
+                    n++;
+                    pData++;
+                } while (n < nLeft && szLine[n - 1] != '\n');
+                nLeft -= n;
+                char* p;
+                if (nLeft < 0) {
+                    p = 0;
+                }
+                else {
+                    szLine[n] = 0;
+                    p = szLine;
+                    while (*p == ' ' || *p == '\t') {
+                        p++;
+                    }
+                    ParseField(p);
+                }
+                if (!nLeft || !p) {
+                    return;
+                }
+            } while (nLeft > 0);
+        }
+        return;
+    }
+
+    void* pRes = LoadResourceFile(szName, ".txi", &nSize, 1);
+    if (!pRes) {
+        m_tTexture.m_p->SetTxiLoaded(1);
+        return;
+    }
+    int nLen = nSize < 0 ? -1 - nSize : nSize;
+    if (nLen > 0) {
+        CAurTexture* pTexture = m_tTexture.m_p;
+        pTexture->SetTxiData(GetResourceData(0, pRes), nLen);
+        char* p = GetNextResourceLine();
+        while (p) {
+            while (*p == ' ' || *p == '\t') {
+                p++;
+            }
+            ParseField(p);
+            p = GetNextResourceLine();
+        }
+    }
+    FreeResourceFile(pRes, nSize);
+    if (m_tTexture.m_p) {
+        m_tTexture.m_p->SetTxiLoaded(1);
     }
 }
 

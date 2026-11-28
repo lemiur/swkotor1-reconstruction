@@ -5,7 +5,7 @@
 
 #include "k/sw_c_anim_base_head_wield.h"
 
-// (also matches; annotated in matching/src/pilot3/animbase.cpp) 0x00698EC0
+// FUNCTION: SWKOTOR 0x00698EC0
 CSWCAnimBaseHeadWield::CSWCAnimBaseHeadWield()
 {
     m_nAnimType = 3;

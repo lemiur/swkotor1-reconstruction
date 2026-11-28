@@ -28,6 +28,7 @@ public:
     Part* InternalCreateInstance(Gob* pGob);    // 0x00447b20
     MdlNode* ConJoin();                         // 0x00445350
     MdlNode* ConJoinLight();                    // 0x0044a4a0
+    MdlNode* ConJoinCamera();                   // 0x0044a2a0
     MdlNode* ConJoinEmitter();                  // 0x0044a390
     MdlNode* ConJoinReference();                // 0x0044a5e0
     MdlNode* ConJoinTriMesh();                  // 0x0044a850
@@ -63,6 +64,7 @@ public:
 
 class MdlNodeCamera : public MdlNode {
 public:
+    MdlNodeCamera(char* szName);                // 0x0044a280
     Part* InternalCreateInstance(Gob* pGob);    // 0x00447c80
 };
 

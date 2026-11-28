@@ -17,7 +17,7 @@ public:
     void SetIsEnvironmentMapped(int b);     // 0x00421480
 };
 
-CAurTexture* __cdecl AurTextureGetReference(char* szName, int n);  // 0x00423a60
+CAurTexture* __cdecl AurTextureGetReference(char* szName, char* szFile);  // 0x00423a60
 void __cdecl AurTextureRelease(CAurTexture* p);                    // 0x00420d70
 
 class SafePointerTexture {

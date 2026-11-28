@@ -81,6 +81,12 @@ void CGameEffect::SetFloat(int nIndex, float fValue)
     m_nParamFloat[nIndex] = fValue;
 }
 
+// FUNCTION: SWKOTOR 0x005036E0
+unsigned long CGameEffect::GetObjectID(int nIndex)
+{
+    return m_oidParamObjectID[nIndex];
+}
+
 // FUNCTION: SWKOTOR 0x005036F0
 void CGameEffect::SetObjectID(int nIndex, unsigned long oid)
 {

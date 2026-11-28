@@ -25,6 +25,7 @@ public:
     C2DA *GetRaceTable() { return m_pRaceTable; }
     C2DA *GetCombatAnimations() { return m_pCombatAnimations; }
     C2DA *GetWeaponDischargeTable() { return m_pWeaponDischargeTable; }
+    C2DA *GetDroidDischargeTable() { return m_pDroidDischargeTable; }
 };
 
 class CSWBaseItemArray;
@@ -368,6 +369,26 @@ int CSWSCreature::GetWeaponImpactTime(int nWeapon, int nColumn)
     int nValue = 0;
     g_pRules->Get2DArrays()->GetCombatAnimations()->GetINTEntry(sRow, nColumn + 1, &nValue);
     return nValue;
+}
+
+// FUNCTION: SWKOTOR 0x005B4FB0
+CExoString CSWSCreature::GetWeaponDischargeRow(int nWeapon)
+{
+    CExoString sRow(nWeapon);
+    int bDroid = 0;
+    g_pRules->Get2DArrays()->GetWeaponDischargeTable()->GetINTEntry(sRow, "Droid", &bDroid);
+    if (bDroid) {
+        CExoString sWeapon(nWeapon);
+        CExoString sRace;
+        CExoString sPrefix;
+        g_pRules->Get2DArrays()->GetRaceTable()->GetCExoStringEntry(m_nAppearanceType, "RACE", &sRace);
+        g_pRules->Get2DArrays()->GetDroidDischargeTable()->GetCExoStringEntry(sRace, sWeapon, &sPrefix);
+        sRow = sPrefix + "_" + sRow;
+    }
+    else if (m_nAppearanceType == 3) {
+        sRow = CExoString("3_") + CExoString(nWeapon);
+    }
+    return sRow;
 }
 
 // FUNCTION: SWKOTOR 0x005B5230

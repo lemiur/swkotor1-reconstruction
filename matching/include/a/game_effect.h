@@ -95,7 +95,7 @@ public:
     void SetInteger(int nIndex, int nValue);        // 0x005036A0
     float GetFloat(int nIndex);                     // 0x005036C0
     void SetFloat(int nIndex, float fValue);        // 0x005036D0
-    unsigned long GetObjectID(int nIndex);          // 0x005036E0 (pilot2)
+    unsigned long GetObjectID(int nIndex);          // 0x005036E0
     void SetObjectID(int nIndex, unsigned long oid);    // 0x005036F0
     CExoString GetString(int nIndex);               // 0x00503700
     void SetString(int nIndex, const CExoString& s);    // 0x00503730
