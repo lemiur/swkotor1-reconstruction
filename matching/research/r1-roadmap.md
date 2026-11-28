@@ -236,3 +236,16 @@ the return slot (rep movsd) with no destructor call and no EH frame. An
 inline empty destructor satisfies neither (28 losses), and returning a
 temporary changes the copy. Left unmerged until the objects' builds are
 understood.
+
+## CExoArrayList: one member, two expansions in one object
+
+Of 218 copies, 150 define member bodies in the class and 104 declare
+Allocate only. Several copies carry two names for one member, one defined
+inline and one declared (AddInline/AddOutOfLine, SetSizeInline,
+AllocateInline, DelIndexInline, RemoveInline): within a single original
+object some call sites expanded the member and others called it. A single
+declaration, with the bodies in the class or in per-unit definition
+headers, gives the compiler one choice per unit, so it cannot reproduce
+that. The next step is to classify those call sites (wall-identifier):
+which callers kept the call, and whether their size or the inline budget
+explains it.
