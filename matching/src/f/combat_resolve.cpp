@@ -82,20 +82,7 @@ public:
     CExoArrayList<unsigned long> m_aCreatures;   // +0x190
 };
 
-class CGameEffect {
-public:
-    CGameEffect(int bCreateNewID);
-    void SetCreator(unsigned long oidCreator);
-    void SetInteger(int nIndex, int nValue);
-    void SetFloat(int nIndex, float fValue);
-    void SetLinked(CGameEffect *pChild1, CGameEffect *pChild2);
-    void SetSubType(unsigned short nSubType) { m_nSubType = (m_nSubType & 0xfff8) | nSubType; }
-    unsigned long m_nIDLow;     // 0x0
-    unsigned long m_nIDHigh;    // 0x4
-    unsigned short m_nType;     // 0x8
-    unsigned short m_nSubType;  // 0xa
-    char pad_0xc[0x80];
-};
+#include "shared/game_effect.h"
 
 
 class CServerAIMaster {
@@ -345,7 +332,7 @@ void CSWSCreature::ResolveProjectileMissImpact(Vector *pPosition, unsigned long 
 {
     CGameEffect *pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_VISUAL_EFFECT;
-    pEffect->SetSubType(SUBTYPE_MAGICAL);
+    pEffect->SetDurationType(SUBTYPE_MAGICAL);
     pEffect->SetCreator(m_idSelf);
     pEffect->SetInteger(0, 0xfc0);
     pEffect->SetFloat(0, pPosition->x);
@@ -522,7 +509,7 @@ void CSWSCreature::ResolvePostMeleeDamage(CGameObject *pTarget)
         if (pAttack->m_bCoupDeGrace) {
             CGameEffect *pEffect = new CGameEffect(1);
             pEffect->m_nType = EFFECT_TYPE_DEATH;
-            pEffect->SetSubType(SUBTYPE_MAGICAL);
+            pEffect->SetDurationType(SUBTYPE_MAGICAL);
             pEffect->SetCreator(m_idSelf);
             pEffect->SetInteger(0, 0);
             pEffect->SetInteger(1, 1);
@@ -538,7 +525,7 @@ void CSWSCreature::ApplyOnHitInstantDeath(int nUnused1, int nUnused2)
     if (!pEffect)
         return;
     pEffect->m_nType = EFFECT_TYPE_DEATH;
-    pEffect->SetSubType(SUBTYPE_MAGICAL);
+    pEffect->SetDurationType(SUBTYPE_MAGICAL);
     pEffect->SetCreator(m_idSelf);
     pEffect->SetInteger(0, 0);
     pEffect->SetInteger(1, 1);

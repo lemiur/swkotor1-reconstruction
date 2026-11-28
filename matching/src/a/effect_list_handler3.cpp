@@ -85,7 +85,7 @@ int CSWSEffectListHandler::OnApplyLink(CSWSObject* pObject, CGameEffect* pEffect
     if (pEffect->m_pLinkRight) {
         pObject->ApplyEffect(pEffect->m_pLinkRight, bLoadingGame, 0);
     }
-    pEffect->ClearLinked(0, 0);
+    pEffect->SetLinked(0, 0);
     return 1;
 }
 

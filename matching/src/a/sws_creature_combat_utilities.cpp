@@ -37,17 +37,7 @@ public:
 #include "shared/app_manager.h"
 const unsigned long OBJECT_INVALID = 0x7f000000;
 #pragma pack(push, 4)
-class CGameEffect {
-public:
-    CGameEffect(int bInitialize); // 0x00503E40
-    void SetCreator(unsigned long oid); // 0x00503A00
-    unsigned __int64 m_nId;
-    unsigned short m_nType;
-    union { unsigned short m_nSubType; struct { unsigned short m_nDuration : 3; unsigned short m_nMagicType : 2; unsigned short m_nFlags : 11; }; };
-    char pad_c[0x1c-0xc];
-    int m_nSpellId;
-    char pad_20[0x8c-0x20];
-};
+#include "shared/game_effect.h"
 #pragma pack(pop)
 class CSWSCreature {
 public:

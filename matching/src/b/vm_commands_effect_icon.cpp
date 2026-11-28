@@ -19,14 +19,14 @@ int CSWVirtualMachineCommands::ExecuteCommandSetEffectIcon(int nCommandId, int n
     CGameEffect* pIcon = new CGameEffect(pResult);
     if (pIcon) {
         pIcon->m_nType = EFFECT_TYPE_ICON;
-        pIcon->m_n20 = 1;
+        pIcon->m_bExpose = 1;
         pIcon->SetCreator(m_oidObjectRunScript);
-        pIcon->m_n20 = 1;
+        pIcon->m_bExpose = 1;
         pIcon->SetInteger(0, nIcon);
         CGameEffect* pLink = new CGameEffect(pResult);
         if (pLink) {
             pLink->m_nType = EFFECT_TYPE_LINK;
-            pLink->m_n20 = 1;
+            pLink->m_bExpose = 1;
             pLink->SetCreator(m_oidObjectRunScript);
             pLink->SetLinked(pIcon, pResult);
             pResult = pLink;

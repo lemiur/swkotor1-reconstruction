@@ -315,7 +315,7 @@ int CSWSEffectListHandler::IsEffectToIgnoreOnDeath(CGameEffect* pEffect)
             bFound = p2DA->GetINTEntry(nRow, sColumn, &nType);
         }
         if (bFound) {
-            if (pEffect->GetSaveType() == nType) {
+            if (pEffect->GetScriptEffectType() == nType) {
                 return 1;
             }
             if (nType == 0x15 && pEffect->m_nType == 0x1e &&

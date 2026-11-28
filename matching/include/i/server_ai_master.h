@@ -163,13 +163,7 @@ struct CSWCCMessageData {
     char m_pad0[0x34];
 };
 #include "shared/sws_action_target.h"
-class CGameEffect {
-public:
-    CGameEffect(int bCreateNewID);                  // 0x00503E40
-    void SaveGameEffect(CResGFF* pGFF, CResStruct* pStruct);    // 0x00503790
-    int LoadGameEffect(CResGFF* pGFF, CResStruct* pStruct);     // 0x005043A0
-    char m_pad0[0x8c];
-};
+#include "shared/game_effect.h"
 struct CScriptEvent {
     CScriptEvent();                                 // 0x004D7540
     ~CScriptEvent();                                // 0x004D7590

@@ -50,26 +50,7 @@ public:
 };
 
 #pragma pack(push, 4)
-class CGameEffect {
-public:
-    CGameEffect(int bCreate);
-    ~CGameEffect();                 // 0x00503590
-    void SetCreator(unsigned long oidCreator);
-    void CopyEffect(CGameEffect* pSource, int bIgnoreArrays);
-    void SetInteger(int nIndex, int nValue);
-    int GetInteger(int nIndex);
-    void SetEffectType(unsigned short nType) { m_nType = nType; }
-    void SetSubType(unsigned short nSubType) { m_nSubType = (m_nSubType & 0xfff8) | nSubType; }
-    unsigned short GetSubType() { return m_nSubType & 7; }
-    void SetSubTypeCategory(unsigned short n) { m_nSubType = (m_nSubType & 0xffe7) | n; }
-
-    unsigned __int64 m_nID;         // 0x0
-    unsigned short m_nType;         // 0x8
-    unsigned short m_nSubType;      // 0xa: low 3 bits duration subtype
-    char pad_0xc[0xc];
-    unsigned long m_oidCreator;     // 0x18
-    char pad_0x1c[0x8c - 0x1c];
-};
+#include "shared/game_effect.h"
 #pragma pack(pop)
 
 struct CSWItemProperty {

@@ -81,46 +81,7 @@ public:
 int IsIgnoredVisualEffect(int nVisual);         // 0x004CA960 (placeholder name)
 
 #pragma pack(push, 4)
-class CGameEffect {
-public:
-    CGameEffect(int bCreateNewID);              // 0x00503E40
-    CGameEffect(CGameEffect* pCopy);            // 0x00503F70
-    ~CGameEffect();                             // 0x00503590
-    void UpdateLinked();                        // 0x00504240 (placeholder name)
-    void ClearLinked(int a, int b);             // 0x00504810 (placeholder name)
-    int GetInteger(int nIndex);                 // 0x00503690
-    void SetInteger(int nIndex, int nValue);    // 0x005036A0
-    unsigned long GetObjectID(int nIndex);      // 0x005036E0
-    void SetObjectID(int nIndex, unsigned long oid);  // 0x005036F0
-    float GetFloat(int nIndex);                 // 0x005036C0
-    CExoString GetString(int nIndex);           // 0x00503700
-    void SetFloat(int nIndex, float fValue);    // 0x005036D0
-    void SetCreator(unsigned long oid);         // 0x00503A00
-    void CopyEffect(CGameEffect* pFrom, int bArg);  // 0x00504090
-    void SetExpiryTime(unsigned long nDay, unsigned long nTime);  // 0x00503750
-    void GetExpiryTime(unsigned long* pDay, unsigned long* pTime);  // 0x00503770
-    int GetSaveType();                          // 0x00503A70 (placeholder name)
-    void SetDurationType(unsigned short nType) { m_nSubType = (m_nSubType & 0xfff8) | nType; }
-    unsigned short GetDurationType() { return m_nSubType & 7; }
-    unsigned short GetType() { return m_nType; }
-    unsigned __int64 GetID() { return m_nID; }
-    float GetDuration() { return m_fDuration; }
-    unsigned long GetCreator() { return m_oidCreator; }
-    unsigned long GetSpellId() { return m_nSpellId; }
-
-    unsigned __int64 m_nID;                     // 0x00
-    unsigned short m_nType;                     // 0x08
-    unsigned short m_nSubType;                  // 0x0a
-    float m_fDuration;                          // 0x0c
-    char pad_0x10[0x18 - 0x10];
-    unsigned long m_oidCreator;                 // 0x18
-    unsigned long m_nSpellId;                   // 0x1c
-    int m_bExpose;                              // 0x20
-    char pad_0x24[0x28 - 0x24];
-    CGameEffect* m_pLinkLeft;                   // 0x28
-    CGameEffect* m_pLinkRight;                  // 0x2c
-    char pad_0x30[0x8c - 0x30];
-};
+#include "shared/game_effect.h"
 #pragma pack(pop)
 
 #include "shared/vector.h"

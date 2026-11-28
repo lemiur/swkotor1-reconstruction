@@ -273,7 +273,7 @@ void CSWSObject::ApplyEffect(CGameEffect* pEffect, int bLoadingGame, int bFlag)
     unsigned long nCurrentDay;
     unsigned long nCurrentTime;
     GetServerExoApp()->GetWorldTimer()->GetWorldTime(&nCurrentDay, &nCurrentTime);
-    pEffect->m_bShowIcon = (m_b1EC || !pEffect->m_bExpose) ? 1 : 0;
+    pEffect->m_bSkipOnLoad = (m_b1EC || !pEffect->m_bExpose) ? 1 : 0;
     if (GetServerExoApp()->GetServerAIMaster()->OnEffectApplied(this, pEffect, bLoadingGame) != g_nTRUE) {
         int nType = pEffect->m_nType;
         if (nType == g_nEffectType7466F4 || nType == g_nEffectType746788) {
@@ -333,7 +333,7 @@ void CSWSObject::LoadEffectList(CResGFF* pRes, CResStruct* pStruct)
             pRes->GetListElement(&cElement, &cList, i);
             CGameEffect* pEffect = new CGameEffect(0);
             pEffect->LoadGameEffect(pRes, &cElement);
-            if (pEffect->m_bShowIcon == 1 || pEffect->GetDurationType() == g_nDurationInnate) {
+            if (pEffect->m_bSkipOnLoad == 1 || pEffect->GetDurationType() == g_nDurationInnate) {
                 delete pEffect;
             }
             else {

@@ -30,34 +30,7 @@ Vector operator-(const Vector &a, const Vector &b);         // 0x00423BC0
 
 #include "shared/vector.h"
 
-class CGameEffect {
-public:
-    CGameEffect(int bCreateNewID);                          // 0x00503E40
-    ~CGameEffect();                                         // 0x00503590
-    int GetInteger(int nIndex);                             // 0x00503690
-    void SetInteger(int nIndex, int nValue);                // 0x005036A0
-    void SetCreator(unsigned long oid);                     // 0x00503A00
-    void SetNumIntegers(int nNum);                          // 0x00503630
-    void SetObjectID(int nIndex, unsigned long oid);        // 0x005036F0
-    void UpdateLinked();                                    // 0x00504240
-    void SetDurationType(unsigned short nType) { m_nSubType = (m_nSubType & 0xfff8) | nType; }
-    void SetSubType(unsigned short nSubType)
-    {
-        if (nSubType == 0x08)
-            m_nSubType = (m_nSubType & 0xffef) | 0x08;
-        else if (nSubType == 0x10)
-            m_nSubType = (m_nSubType & 0xfff7) | 0x10;
-        else if (nSubType == 0x18)
-            m_nSubType |= 0x18;
-    }
-
-    unsigned long m_nIDLow;             // 0x0
-    unsigned long m_nIDHigh;            // 0x4
-    unsigned short m_nType;             // 0x8
-    unsigned short m_nSubType;          // 0xa
-    float m_fDuration;                  // 0xc
-    char pad_0x10[0x8c - 0x10];
-};
+#include "shared/game_effect.h"
 
 class CSWCCMessageData {
 public:

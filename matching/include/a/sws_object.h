@@ -68,26 +68,7 @@ template <class T> void CExoArrayList<T>::SetSize(int nSize)
 
 
 #pragma pack(push, 4)
-class CGameEffect {
-public:
-    CGameEffect(int bCreateNewID);                  // 0x00503E40
-    ~CGameEffect();                                 // 0x00503590
-    int GetInteger(int nIndex);                     // 0x00503690
-    void SetExpiryTime(unsigned long nDay, unsigned long nTime);  // 0x00503750
-    int LoadGameEffect(CResGFF* pRes, CResStruct* pStruct);       // 0x005043A0
-    unsigned short GetDurationType() { return m_nSubType & 7; }
-
-    unsigned __int64 m_nID;                         // 0x00
-    unsigned short m_nType;                         // 0x08
-    unsigned short m_nSubType;                      // 0x0a
-    float m_fDuration;                              // 0x0c
-    char pad_0x10[0x18 - 0x10];
-    unsigned long m_oidCreator;                     // 0x18
-    unsigned long m_nSpellId;                       // 0x1c
-    int m_bExpose;                                  // 0x20 (placeholder name)
-    char pad_0x24[0x88 - 0x24];
-    int m_bShowIcon;                                // 0x88 (placeholder name)
-};
+#include "shared/game_effect.h"
 #pragma pack(pop)
 
 class CSWSExpression {

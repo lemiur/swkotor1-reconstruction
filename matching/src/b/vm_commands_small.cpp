@@ -852,7 +852,7 @@ int CSWVirtualMachineCommands::ExecuteCommandRemoveEffect(int nCommandId, int nP
             for (unsigned long i = 0; i < (unsigned long)pList->num; i++) {
                 CGameEffect* pApplied = pList->element[i];
                 if (pApplied->m_nID == pEffect->m_nID) {
-                    pApplied->m_n20 = 0;
+                    pApplied->m_bExpose = 0;
                     pMatch = pApplied;
                 }
             }

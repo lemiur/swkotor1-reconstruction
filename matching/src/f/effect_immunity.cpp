@@ -27,27 +27,22 @@ public:
 
 #include "shared/globals.h"
 
-class CGameEffect {
+#include "shared/game_effect.h"
+
+class CSWCCMessageData {
 public:
-    CGameEffect();
-    int GetInteger(int nIndex);
-    void SetObjectID(int nIndex, unsigned long oid);
-    void CopyEffect(CGameEffect *pEffect);
-    char pad_0x0[0x8];
-    unsigned short m_nType;          // +0x8
-    char pad_0xa[0xe];
-    unsigned long m_oidCreator;      // +0x18
-    char pad_0x1c[0xc];
-    CGameEffect *m_pLinkLeft;        // +0x28
-    CGameEffect *m_pLinkRight;       // +0x2c
-    char pad_0x30[0x4];
+    CSWCCMessageData();                             // 0x004D69F0
+    ~CSWCCMessageData();                            // 0x004D6A40
+    void SetObjectID(int nIndex, unsigned long oid);    // 0x004D7780
+    void CopyTo(CSWCCMessageData* pTo);             // 0x004D6EE0
+    char pad_0x0[0x34];
 };
 
 class CSWSCreatureStats;
 
 class CSWSCreature {
 public:
-    void SendFeedbackMessage(int nMessage, CGameEffect *pEffect);
+    void SendFeedbackMessage(int nMessage, CSWCCMessageData *pData);
     char pad_0x0[0x4];
     unsigned long m_idSelf;          // +0x4
     char pad_0x8[0x124 - 0x8];
@@ -179,12 +174,12 @@ int CSWSCreatureStats::GetEffectLinkImmunity(CGameEffect *pEffect)
                             return bImmune;
                         CSWSCreature *pCreator =
                             g_pAppManager->m_pServerExoApp->GetCreatureByGameObjectID(pEffect->m_oidCreator);
-                        CGameEffect *pFeedback = new CGameEffect;
+                        CSWCCMessageData *pFeedback = new CSWCCMessageData;
                         CSWSCreature *pSelf = m_pBaseCreature;
                         pFeedback->SetObjectID(0, pSelf->m_idSelf);
                         if (pCreator) {
-                            CGameEffect *pCopy = new CGameEffect;
-                            pFeedback->CopyEffect(pCopy);
+                            CSWCCMessageData *pCopy = new CSWCCMessageData;
+                            pFeedback->CopyTo(pCopy);
                             pCreator->SendFeedbackMessage(nMessage, pCopy);
                         }
                         m_pBaseCreature->SendFeedbackMessage(nMessage, pFeedback);

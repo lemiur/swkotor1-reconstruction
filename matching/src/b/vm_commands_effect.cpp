@@ -28,7 +28,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectDamageImmunity(int nCommandId
     if (nDamageType < 0 || nDamageType > DAMAGE_TYPE_MAX) {
         nDamageType = DAMAGE_TYPE_DEFAULT;
     }
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetCreator(m_oidObjectRunScript);
     pEffect->SetInteger(0, nDamageType);
     pEffect->SetInteger(1, nPercent);
@@ -44,7 +44,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectResurrection(int nCommandId, 
 {
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_RESURRECTION;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     CGameObject* pObject;
     if (g_pAppManager->GetServerExoApp()->GetObjectArray()->GetGameObject(m_oidObjectRunScript, &pObject) == GAME_OBJECT_VALID &&
         pObject) {
@@ -76,7 +76,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectTrueSeeing(int nCommandId, in
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_TRUESEEING;
     pEffect->SetCreator(m_oidObjectRunScript);
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     if (!g_pVirtualMachine->StackPushEngineStructure(ENGINE_STRUCTURE_EFFECT, pEffect)) {
         return VIRTUAL_MACHINE_ERROR_STACK_OVERFLOW;
     }
@@ -99,7 +99,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectVisualEffect(int nCommandId, 
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_VISUALEFFECT;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nVisualEffect);
     pEffect->SetInteger(2, bMissEffect);
     CGameObject* pObject;
@@ -337,7 +337,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectBeam(int nCommandId, int nPar
         pEffect->SetInteger(1, nBodyPart);
         pEffect->SetInteger(2, bMissEffect);
         pEffect->SetObjectID(0, oidEffector);
-        pEffect->SetSubType_Supernatural();
+        pEffect->SetSubTypeCategory(0x8);
     }
     if (!g_pVirtualMachine->StackPushEngineStructure(ENGINE_STRUCTURE_EFFECT, pEffect)) {
         return VIRTUAL_MACHINE_ERROR_STACK_OVERFLOW;
@@ -369,7 +369,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectSavingThrowDecrease(int nComm
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_SAVING_THROW_DECREASE;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nValue);
     pEffect->SetInteger(1, nSave);
     pEffect->SetInteger(2, nSaveType);
@@ -408,7 +408,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectSavingThrowIncrease(int nComm
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_SAVING_THROW_INCREASE;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nValue);
     pEffect->SetInteger(1, nSave);
     pEffect->SetInteger(2, nSaveType);
@@ -780,7 +780,7 @@ int CSWVirtualMachineCommands::ExecuteCommandGetIsEffectValid(int nCommandId, in
         return VIRTUAL_MACHINE_ERROR_STACK_UNDERFLOW;
     }
     int bValid = 1;
-    if (pEffect == NULL || pEffect->m_nType == EFFECT_TYPE_INVALIDEFFECT_DWORD || pEffect->m_n20 == 0) {
+    if (pEffect == NULL || pEffect->m_nType == EFFECT_TYPE_INVALIDEFFECT_DWORD || pEffect->m_bExpose == 0) {
         bValid = 0;
     }
         if (pEffect->m_nDurationType != DURATION_TYPE_7473B8 && pEffect->m_nDurationType != DURATION_TYPE_7473C0 &&
@@ -812,7 +812,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectAbilityDecrease(int nCommandI
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_ABILITY_DECREASE;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nAbility);
     pEffect->SetInteger(1, nModifyBy);
     CGameObject* pObject;
@@ -843,7 +843,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectAbilityIncrease(int nCommandI
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_ABILITY_INCREASE;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nAbility);
     pEffect->SetInteger(1, nModifyBy);
     CGameObject* pObject;
@@ -880,7 +880,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectACDecrease(int nCommandId, in
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_AC_DECREASE;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nModifyType);
     pEffect->SetInteger(1, nValue);
     pEffect->SetInteger(2, g_pRules->m_nAA);
@@ -918,7 +918,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectACIncrease(int nCommandId, in
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_AC_INCREASE;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nModifyType);
     pEffect->SetInteger(1, nValue);
     pEffect->SetInteger(2, g_pRules->m_nAA);
@@ -951,7 +951,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectAttackDecrease(int nCommandId
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_ATTACK_DECREASE;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nBonus);
     pEffect->SetInteger(1, nModifierType);
     pEffect->SetInteger(2, g_pRules->m_nAA);
@@ -983,7 +983,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectAttackIncrease(int nCommandId
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_ATTACK_INCREASE;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nBonus);
     pEffect->SetInteger(1, nModifierType);
     pEffect->SetInteger(2, g_pRules->m_nAA);
@@ -1010,7 +1010,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectConcealment(int nCommandId, i
     CGameEffect* pEffect = new CGameEffect(1);
     if (nPercentage >= 1 && nPercentage <= 100) {
         pEffect->SetCreator(m_oidObjectRunScript);
-        pEffect->SetSubType_Supernatural();
+        pEffect->SetSubTypeCategory(0x8);
         pEffect->m_nType = EFFECT_TYPE_CONCEALMENT;
         pEffect->SetInteger(0, nPercentage);
         pEffect->SetInteger(1, g_pRules->m_nAA);
@@ -1043,7 +1043,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectDamageDecrease(int nCommandId
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_DAMAGE_DECREASE;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nPenalty);
     pEffect->SetInteger(1, nDamageType);
     pEffect->SetInteger(2, g_pRules->m_nAA);
@@ -1083,7 +1083,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectDamageImmunityIncrease(int nC
     if (nDamageType < 0 || nDamageType > DAMAGE_TYPE_MAX) {
         nDamageType = DAMAGE_TYPE_DEFAULT;
     }
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetCreator(m_oidObjectRunScript);
     pEffect->SetInteger(0, nDamageType);
     pEffect->SetInteger(1, nPercent);
@@ -1113,7 +1113,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectDamageIncrease(int nCommandId
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_DAMAGE_INCREASE;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nBonus);
     pEffect->SetInteger(1, nDamageType);
     pEffect->SetInteger(2, g_pRules->m_nAA);
@@ -1151,7 +1151,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectDamageReduction(int nCommandI
     nLimit = nLimit < 0 ? 0 : nLimit;
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_DAMAGE_REDUCTION;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nAmount);
     pEffect->SetInteger(1, nDamagePower);
     pEffect->SetInteger(2, nLimit);
@@ -1187,7 +1187,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectDamageResistance(int nCommand
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_DAMAGE_RESISTANCE;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nDamageType);
     pEffect->SetInteger(1, nAmount);
     pEffect->SetInteger(2, nLimit);
@@ -1249,7 +1249,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectDamageShield(int nCommandId, 
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_DAMAGE_SHIELD;
     pEffect->SetCreator(m_oidObjectRunScript);
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nDamageAmount);
     pEffect->SetInteger(1, nRandomAmount);
     pEffect->SetInteger(2, nDamageType);
@@ -1269,7 +1269,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectForceDrain(int nCommandId, in
         return VIRTUAL_MACHINE_ERROR_STACK_UNDERFLOW;
     }
     CGameEffect* pEffect = new CGameEffect(1);
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     if (nDamage > 0) {
         pEffect->m_nType = EFFECT_TYPE_FORCE_DRAIN;
         pEffect->SetNumIntegers(1);
@@ -1300,7 +1300,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectHeal(int nCommandId, int nPar
         return VIRTUAL_MACHINE_ERROR_STACK_UNDERFLOW;
     }
     CGameEffect* pEffect = new CGameEffect(1);
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     if (nDamageToHeal > 0) {
         pEffect->m_nType = EFFECT_TYPE_HEAL;
         pEffect->SetInteger(0, nDamageToHeal);
@@ -1358,7 +1358,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectLinkEffects(int nCommandId, i
         return VIRTUAL_MACHINE_ERROR_STACK_OVERFLOW;
     }
     pEffect->SetLinked(pChildEffect, pParentEffect);
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetCreator(m_oidObjectRunScript);
     pEffect->UpdateLinked();
     if (!g_pVirtualMachine->StackPushEngineStructure(ENGINE_STRUCTURE_EFFECT, pEffect)) {
@@ -1377,7 +1377,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectMissChance(int nCommandId, in
     }
     CGameEffect* pEffect = new CGameEffect(1);
     if (nPercentage >= 1 && nPercentage <= 100) {
-        pEffect->SetSubType_Supernatural();
+        pEffect->SetSubTypeCategory(0x8);
         pEffect->SetCreator(m_oidObjectRunScript);
         pEffect->m_nType = EFFECT_TYPE_CONCEALMENT;
         pEffect->SetInteger(0, nPercentage);
@@ -1406,7 +1406,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectModifyAttacks(int nCommandId,
     } else {
         pEffect->m_nType = EFFECT_TYPE_MODIFYNUMATTACKS;
         pEffect->SetCreator(m_oidObjectRunScript);
-        pEffect->SetSubType_Supernatural();
+        pEffect->SetSubTypeCategory(0x8);
         pEffect->SetInteger(0, nAttacks);
     }
     if (!g_pVirtualMachine->StackPushEngineStructure(ENGINE_STRUCTURE_EFFECT, pEffect)) {
@@ -1428,7 +1428,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectMovementSpeedDecrease(int nCo
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_MOVEMENT_SPEED_DECREASE;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nPercentChange);
     CGameObject* pObject;
     if (g_pAppManager->GetServerExoApp()->GetObjectArray()->GetGameObject(m_oidObjectRunScript, &pObject) == GAME_OBJECT_VALID &&
@@ -1454,7 +1454,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectMovementSpeedIncrease(int nCo
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_MOVEMENT_SPEED_INCREASE;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetInteger(0, nPercentChange);
     CGameObject* pObject;
     if (g_pAppManager->GetServerExoApp()->GetObjectArray()->GetGameObject(m_oidObjectRunScript, &pObject) == GAME_OBJECT_VALID &&
@@ -1477,7 +1477,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectPoison(int nCommandId, int nP
         return VIRTUAL_MACHINE_ERROR_STACK_UNDERFLOW;
     }
     CGameEffect* pEffect = new CGameEffect(1);
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     pEffect->SetCreator(m_oidObjectRunScript);
     pEffect->m_nType = EFFECT_TYPE_POISON;
     pEffect->SetInteger(0, nPoisonType);
@@ -1494,7 +1494,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectSeeInvisible(int nCommandId, 
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_SEEINVISIBLE;
     pEffect->SetCreator(m_oidObjectRunScript);
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     if (!g_pVirtualMachine->StackPushEngineStructure(ENGINE_STRUCTURE_EFFECT, pEffect)) {
         return VIRTUAL_MACHINE_ERROR_STACK_OVERFLOW;
     }
@@ -1516,7 +1516,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectSkillDecrease(int nCommandId,
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_SKILL_DECREASE;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     if ((nSkill > 0 && nSkill < g_pRules->m_nNumSkills) || nSkill == 0xff) {
         pEffect->SetInteger(0, nSkill);
         pEffect->SetInteger(1, nValue);
@@ -1550,7 +1550,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectSkillIncrease(int nCommandId,
     }
     CGameEffect* pEffect = new CGameEffect(1);
     pEffect->m_nType = EFFECT_TYPE_SKILL_INCREASE;
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     if ((nSkill > 0 && nSkill < g_pRules->m_nNumSkills) || nSkill == 0xff) {
         pEffect->SetInteger(0, nSkill);
         pEffect->SetInteger(1, nValue);
@@ -1580,7 +1580,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectSpellImmunity(int nCommandId,
     CGameEffect* pEffect = new CGameEffect(1);
     if (nImmunityToSpell >= -1 && nImmunityToSpell <= g_pRules->m_pSpellArray->m_nNumSpells) {
         pEffect->m_nType = EFFECT_TYPE_SPELL_IMMUNITY;
-        pEffect->SetSubType_Supernatural();
+        pEffect->SetSubTypeCategory(0x8);
         pEffect->SetCreator(m_oidObjectRunScript);
         pEffect->SetInteger(0, nImmunityToSpell);
     } else {
@@ -1611,7 +1611,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectSpellLevelAbsorption(int nCom
     CGameEffect* pEffect = new CGameEffect(1);
     if (nMaxSpellLevelAbsorbed <= 9 && nMaxSpellLevelAbsorbed >= -1) {
         pEffect->m_nType = EFFECT_TYPE_SPELLLEVELABSORPTION;
-        pEffect->SetSubType_Supernatural();
+        pEffect->SetSubTypeCategory(0x8);
         pEffect->SetCreator(m_oidObjectRunScript);
         pEffect->SetInteger(0, nMaxSpellLevelAbsorbed);
         pEffect->SetInteger(1, nTotalSpellLevelsAbsorbed);

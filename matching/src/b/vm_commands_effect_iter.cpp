@@ -35,7 +35,7 @@ int CSWVirtualMachineCommands::ExecuteCommandGetFirstEffect(int nCommandId, int 
         int nCount = pTarget->m_appliedEffects.num;
         for (; i < nCount; i++) {
             CGameEffect* pApplied = pTarget->m_appliedEffects.element[i];
-            if (pApplied->m_n20 && pApplied->m_nType != EFFECT_TYPE_ICON &&
+            if (pApplied->m_bExpose && pApplied->m_nType != EFFECT_TYPE_ICON &&
                 (pApplied->GetDurationType() == 2 || pApplied->GetDurationType() == 1)) {
                 break;
             }

@@ -145,7 +145,7 @@ int CSWVirtualMachineCommands::ExecuteCommandEffectAssuredHit(int nCommandId, in
         pEffect->SetInteger(1, 1);
         break;
     }
-    pEffect->SetSubType_Supernatural();
+    pEffect->SetSubTypeCategory(0x8);
     CGameObject* pObject;
     if (g_pAppManager->GetServerExoApp()->GetObjectArray()->GetGameObject(m_oidObjectRunScript, &pObject) == GAME_OBJECT_VALID &&
         pObject) {

@@ -16,23 +16,7 @@ public:
     void AddOutOfLine(T t);
 };
 
-class CGameEffect {
-public:
-    CGameEffect(int bCreateNewID);                          // 0x00503E40
-    ~CGameEffect();                                         // 0x00503590
-    void SetInteger(int nIndex, int nValue);                // 0x005036A0
-    void SetCreator(unsigned long oid);                     // 0x00503A00
-    void SetDurationType(unsigned short nType) { m_nSubType = (m_nSubType & 0xfff8) | nType; }
-    void SetEffectType(unsigned short nType) { m_nType = nType; }
-    void SetDuration(float fDuration) { m_fDuration = fDuration; }
-
-    unsigned long m_nIDLow;             // 0x0
-    unsigned long m_nIDHigh;            // 0x4
-    unsigned short m_nType;             // 0x8
-    unsigned short m_nSubType;          // 0xa
-    float m_fDuration;                  // 0xc
-    char pad_0x10[0x8c - 0x10];
-};
+#include "shared/game_effect.h"
 
 #include "shared/globals.h"
 
@@ -140,7 +124,7 @@ void CSWSCreature::ResolveRangedSpecialAttack(CSWSObject *pTarget, int nAttack)
             break;
         }
         CGameEffect *pEffect = new CGameEffect(1);
-        pEffect->SetEffectType(EFFECT_TYPE_AC_DECREASE);
+        pEffect->SetType(EFFECT_TYPE_AC_DECREASE);
         pEffect->SetDurationType(DURATION_TYPE_TEMPORARY);
         pEffect->SetDuration(3.0f);
         pEffect->SetCreator(m_idSelf);
@@ -155,7 +139,7 @@ void CSWSCreature::ResolveRangedSpecialAttack(CSWSObject *pTarget, int nAttack)
     case 0x1f:
     case 0x4d: {
         CGameEffect *pEffect = new CGameEffect(1);
-        pEffect->SetEffectType(EFFECT_TYPE_AC_DECREASE);
+        pEffect->SetType(EFFECT_TYPE_AC_DECREASE);
         pEffect->SetDurationType(DURATION_TYPE_TEMPORARY);
         pEffect->SetDuration(3.0f);
         pEffect->SetCreator(m_idSelf);
@@ -169,7 +153,7 @@ void CSWSCreature::ResolveRangedSpecialAttack(CSWSObject *pTarget, int nAttack)
         if (!pTarget->AsSWSCreature())
             break;
         CGameEffect *pStun = new CGameEffect(1);
-        pStun->SetEffectType(EFFECT_TYPE_SETSTATE);
+        pStun->SetType(EFFECT_TYPE_SETSTATE);
         pStun->SetInteger(0, 4);
         pStun->SetDurationType(DURATION_TYPE_TEMPORARY);
         pStun->SetDuration(6.0f);
@@ -206,7 +190,7 @@ void CSWSCreature::ResolveMeleeSpecialAttack(int nAttack, int a2, CSWSObject *pT
     case 0x13:
     case 0x51: {
         CGameEffect *pEffect = new CGameEffect(1);
-        pEffect->SetEffectType(EFFECT_TYPE_AC_DECREASE);
+        pEffect->SetType(EFFECT_TYPE_AC_DECREASE);
         pEffect->SetDurationType(DURATION_TYPE_TEMPORARY);
         pEffect->SetDuration(3.0f);
         pEffect->SetCreator(m_idSelf);
@@ -220,7 +204,7 @@ void CSWSCreature::ResolveMeleeSpecialAttack(int nAttack, int a2, CSWSObject *pT
         if (!pTarget->AsSWSCreature())
             break;
         CGameEffect *pStun = new CGameEffect(1);
-        pStun->SetEffectType(EFFECT_TYPE_SETSTATE);
+        pStun->SetType(EFFECT_TYPE_SETSTATE);
         pStun->SetInteger(0, 4);
         pStun->SetDurationType(DURATION_TYPE_TEMPORARY);
         pStun->SetDuration(6.0f);
@@ -254,7 +238,7 @@ void CSWSCreature::ResolveMeleeSpecialAttack(int nAttack, int a2, CSWSObject *pT
             break;
         }
         CGameEffect *pEffect = new CGameEffect(1);
-        pEffect->SetEffectType(EFFECT_TYPE_AC_DECREASE);
+        pEffect->SetType(EFFECT_TYPE_AC_DECREASE);
         pEffect->SetDurationType(DURATION_TYPE_TEMPORARY);
         pEffect->SetDuration(3.0f);
         pEffect->SetCreator(m_idSelf);

@@ -359,7 +359,9 @@ public:
     int GetCanUseSkill(unsigned char nSkill);       // 0x006477E0
 };
 
-class CGameEffect {
+// The client's view of a visual effect on an object (the Mac map names
+// 0x006A0920 CSWCVisualEffectOnObject::GetHardCodedEffectClass).
+class CSWCVisualEffectOnObject {
 public:
     unsigned char GetHardCodedEffectClass();        // 0x006A0920
 
@@ -415,7 +417,7 @@ public:
     }
 
     char pad_0x3c[0x30];
-    CExoLinkedList<CGameEffect> m_lstEffects;       // 0x6c
+    CExoLinkedList<CSWCVisualEffectOnObject> m_lstEffects;       // 0x6c
     char pad_0x70[0x20];
     unsigned char m_bDrawWeapon;                    // 0x90
     char pad_0x91[0xbb];
@@ -670,7 +672,7 @@ void CSWCCreature::UpdateRelativePerception(unsigned long oid)
 unsigned long CSWCCreature::GetCreatureLight(int bDynamic)
 {
     CExoLinkedListPosition pos = m_lstEffects.GetHeadPos();
-    CGameEffect* pEffect = m_lstEffects.GetHead();
+    CSWCVisualEffectOnObject* pEffect = m_lstEffects.GetHead();
     while (pos) {
         if (pEffect && pEffect->GetHardCodedEffectClass() == 4 && !pEffect->m_bExpired &&
             pEffect->m_bActive && (!bDynamic || pEffect->m_bDynamic)) {

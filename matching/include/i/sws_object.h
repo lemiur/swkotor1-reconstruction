@@ -389,16 +389,7 @@ public:
     CSWS2DArrays* m_p2DArrays;                      // 0xb8 (placeholder name)
 };
 
-class CGameEffect {
-public:
-    int GetInteger(int nIndex);                     // 0x00503690
-    void SaveGameEffect(CResGFF* pRes, CResStruct* pStruct);   // 0x00503790
-    char pad_0x0[0x8];
-    unsigned short m_nType;                         // 0x08
-    char pad_0xa[0x18 - 0xa];
-    unsigned long m_oidCreator;                     // 0x18
-    int m_nSpellId;                                 // 0x1c
-};
+#include "shared/game_effect.h"
 
 class CSWSArea;
 

@@ -10,20 +10,7 @@ public:
 };
 
 #pragma pack(push, 4)
-class CGameEffect {
-public:
-    CGameEffect(int bCreateNewID);                      // 0x00503E40
-    void SetCreator(unsigned long oid);                 // 0x00503A00
-    void SetNumIntegers(int nNum);                      // 0x00503630
-    void SetInteger(int nIndex, int nValue);            // 0x005036A0
-
-    void SetDurationType(unsigned short nType) { m_nSubType = (m_nSubType & 0xfff8) | nType; }
-
-    unsigned __int64 m_nID;                             // 0x00
-    unsigned short m_nType;                             // 0x08
-    unsigned short m_nSubType;                          // 0x0a
-    char pad_0xc[0x8c - 0xc];
-};
+#include "shared/game_effect.h"
 #pragma pack(pop)
 
 #include "shared/globals.h"

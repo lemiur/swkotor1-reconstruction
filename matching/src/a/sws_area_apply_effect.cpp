@@ -2,34 +2,7 @@
 // effect and link effects applied at a location in the area.
 #include "a/sws_area.h"
 
-class CGameEffect {
-public:
-    ~CGameEffect();                                 // 0x00503590
-    int GetInteger(int nIndex);                     // 0x00503690
-    void SetFloat(int nIndex, float fValue);        // 0x005036D0
-    void SetObjectID(int nIndex, unsigned long oid); // 0x005036F0
-    CExoString GetString(int nIndex);               // 0x00503700
-    void UpdateLinked();                            // 0x00504240
-    void SetLinked(CGameEffect* pLeft, CGameEffect* pRight); // 0x00504810
-
-    unsigned short GetType() { return m_nType; }
-    unsigned short GetSubType() { return m_nSubType; }
-    unsigned short GetDurationType() { return m_nSubType & 7; }
-    float GetDuration() { return m_fDuration; }
-    unsigned long GetCreator() { return m_oidCreator; }
-    unsigned long GetSpellId() { return m_nSpellId; }
-
-    char pad_0x0[0x8];
-    unsigned short m_nType;                         // 0x08
-    unsigned short m_nSubType;                      // 0x0a
-    float m_fDuration;                              // 0x0c
-    char pad_0x10[0x18 - 0x10];
-    unsigned long m_oidCreator;                     // 0x18
-    unsigned long m_nSpellId;                       // 0x1c
-    char pad_0x20[0x28 - 0x20];
-    CGameEffect* m_pLinkLeft;                       // 0x28
-    CGameEffect* m_pLinkRight;                      // 0x2c
-};
+#include "shared/game_effect.h"
 
 #include "shared/exo_array_list_object_id.h"
 

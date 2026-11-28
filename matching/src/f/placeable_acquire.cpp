@@ -169,18 +169,7 @@ public:
 };
 
 
-class CGameEffect {
-public:
-    CGameEffect(int bCreate);
-    void SetInteger(int nIndex, int nValue);
-    void SetSubType_Magical() { m_nSubType = (m_nSubType & 0xfff8) | g_nEffectSubTypeMagical; }
-    char pad_0x0[0x8];
-    unsigned short m_nType;          // +0x8
-    unsigned short m_nSubType;       // +0xa
-    char pad_0xc[0x14];
-    unsigned long m_oidCreator;      // +0x20
-    char pad_0x24[0x68];
-};
+#include "shared/game_effect.h"
 
 class CSWCollisionMesh {
 public:

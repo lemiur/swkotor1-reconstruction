@@ -6,22 +6,7 @@
 // after the GetMaxForcePoints call. Everything else lines up.
 
 #pragma pack(push, 4)
-class CGameEffect {
-public:
-    CGameEffect(int bCreateNewID);              // 0x00503E40
-    int GetInteger(int nIndex);                 // 0x00503690
-    void SetInteger(int nIndex, int nValue);    // 0x005036A0
-    void SetCreator(unsigned long oid);         // 0x00503A00
-    void SetDurationType(unsigned short nType) { m_nSubType = (m_nSubType & 0xfff8) | nType; }
-
-    unsigned __int64 m_nID;                     // 0x00
-    unsigned short m_nType;                     // 0x08
-    unsigned short m_nSubType;                  // 0x0a
-    float m_fDuration;                          // 0x0c
-    char pad_0x10[0x8];
-    unsigned long m_oidCreator;                 // 0x18
-    char pad_0x1c[0x8c - 0x1c];
-};
+#include "shared/game_effect.h"
 #pragma pack(pop)
 
 class CServerAIMaster {

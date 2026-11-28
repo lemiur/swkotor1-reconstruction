@@ -343,11 +343,7 @@ public:
     CSWSObject* GetLinkedObject();                  // 0x00589580
 };
 
-class CGameEffect {
-public:
-    char m_pad0[8];
-    unsigned short m_nType;                         // +0x08
-};
+#include "shared/game_effect.h"
 
 class CSWSCreatureStats {
 public:
