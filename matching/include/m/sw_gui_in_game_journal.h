@@ -36,7 +36,7 @@ public:
         element = 0;
     }
     void AddUnique(T t);                            // 0x006449D0 (unsigned long)
-    __forceinline void AddInline(T t)
+    __forceinline void Add(T t)
     {
         if (num == array_size) {
             array_size = array_size ? array_size * 2 : 16;

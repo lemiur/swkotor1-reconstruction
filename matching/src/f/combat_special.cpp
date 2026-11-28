@@ -13,7 +13,7 @@ public:
     int num;
     int array_size;
 
-    void AddOutOfLine(T t);
+    void Add(T t);
 };
 
 #include "shared/game_effect.h"
@@ -159,7 +159,7 @@ void CSWSCreature::ResolveRangedSpecialAttack(CSWSObject *pTarget, int nAttack)
         CSWSCreature *pCreature = pTarget->AsSWSCreature();
         if (!pCreature->GetStats()->GetEffectLinkImmunity(pStun) &&
             !pCreature->SavingThrowRoll(1, (unsigned short)nDC, 0, m_idSelf, 1, 0, 1)) {
-            pAttack->m_alstOnHitEffects.AddOutOfLine(pStun);
+            pAttack->m_alstOnHitEffects.Add(pStun);
             pAttack->m_nSaveRoll = 4;
         } else {
             delete pStun;
@@ -210,7 +210,7 @@ void CSWSCreature::ResolveMeleeSpecialAttack(int nAttack, int a2, CSWSObject *pT
         int nDC = nBonus + GetStats()->GetLevel(0);
         if (!pCreature->GetStats()->GetEffectLinkImmunity(pStun) &&
             !pCreature->SavingThrowRoll(1, (unsigned short)nDC, 0, m_idSelf, 1, 0, 1)) {
-            pAttack->m_alstOnHitEffects.AddOutOfLine(pStun);
+            pAttack->m_alstOnHitEffects.Add(pStun);
             pAttack->m_nSaveRoll = 4;
         } else {
             delete pStun;

@@ -15,14 +15,14 @@ public:
     int array_size;                                 // 0x08
 
     void Allocate(int n);                           // 0x005E03C0 family
-    void Add(T t);                                  // 0x00444FE0 (out of line)
-    void AddInline(T t)
+    void Add(T t)
     {
         if (num == array_size) {
             Allocate(array_size ? array_size * 2 : 16);
         }
         element[num++] = t;
-    }
+    }                                  // 0x00444FE0 (out of line)
+    
 };
 
 class CGob;
@@ -139,7 +139,7 @@ void CClientExoAppInternal::SetHitcheckIgnoreList(CExoArrayList<CGob*>* pList)
                     CSWCCreature* pCreature = pObject->AsSWCCreature();
                     pObject->AsSWCItem();
                     if (pObject->FindPart(0xff, 1)) {
-                        pList->AddInline(pObject->FindPart(0xff, 1));
+                        pList->Add(pObject->FindPart(0xff, 1));
                     }
                     if (pCreature) {
                         if (pCreature->m_p21C) {
@@ -176,7 +176,7 @@ void CClientExoAppInternal::SetHitcheckIgnoreList(CExoArrayList<CGob*>* pList)
         CGob* pGob = lstModels.GetHead();
         while (posModel) {
             if (pGob) {
-                pList->AddInline(pGob);
+                pList->Add(pGob);
             }
             pGob = lstModels.GetNext(posModel);
         }

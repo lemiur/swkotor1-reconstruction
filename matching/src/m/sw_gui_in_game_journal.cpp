@@ -167,7 +167,7 @@ void CSWGuiInGameJournal::PopulateItemListBox()
             if (pEntry->m_bUpdated) {
                 pItem->SetEncouraged(1);
             }
-            lstItems.AddInline(pItem);
+            lstItems.Add(pItem);
         }
         nIndex++;
         pEntry = GetQuestEntryAt(nIndex);

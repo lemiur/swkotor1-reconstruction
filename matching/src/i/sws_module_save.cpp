@@ -389,7 +389,7 @@ int CSWSModule::SavePlayers(CResGFF* pRes, CResStruct* pStruct, const CExoString
         pPlayer->SaveServerCharacter();
         int nIndex = GetPlayerIndexInPlayerList(pPlayer);
         if (nIndex != -1) {
-            aFound.AddInline(nIndex);
+            aFound.Add(nIndex);
         }
         pRes->AddListElement(&cElement, &cList, 0xbead);
         pRes->WriteFieldCExoString(&cElement, pPlayer->GetPlayerName(), "Mod_CommntyName");

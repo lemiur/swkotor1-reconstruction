@@ -178,13 +178,7 @@ public:
         element[num] = t;
         num++;
     }
-    void AddInline(T t)
-    {
-        if (num == array_size) {
-            Allocate(array_size ? array_size * 2 : 16);
-        }
-        element[num++] = t;
-    }
+    
     void Insert(T t, int nIndex)
     {
         int i = num;

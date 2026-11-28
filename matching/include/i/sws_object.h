@@ -102,7 +102,7 @@ public:
     T& operator[](int i) { return element[i]; }
     void Allocate(int nSize);                       // 0x005E03C0
     void Remove(T t);                               // <unsigned long>: 0x0066DCC0
-    void AddOutOfLine(T t);                         // folded Add: 0x00671C00
+                             // folded Add: 0x00671C00
     int Count(T t)
     {
         int n = 0;

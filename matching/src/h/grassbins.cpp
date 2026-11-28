@@ -16,8 +16,7 @@ public:
     int array_size;
 
     void Allocate(int n);                   // 0x005E03C0 (pointer lists)
-    void SetSize(int n);                    // 0x00456A00 (list of lists)
-    void SetSizeInline(int n)
+    void SetSize(int n)
     {
         if (n == 0) {
             if (element) {
@@ -29,7 +28,8 @@ public:
         else
             Allocate(n);
         num = n;
-    }
+    }                    // 0x00456A00 (list of lists)
+    
 };
 
 typedef CExoArrayList<CAurTriangleBin*> TriangleBinList;
@@ -49,7 +49,7 @@ void InitGrassBins(Vector vMin, Vector vMax, CExoArrayList<TriangleBinList>* pBi
     pBins->SetSize(nX);
     for (int i = 0; i < nX; i++) {
         pBins->element[i].num = 0;
-        pBins->element[i].SetSizeInline(nY);
+        pBins->element[i].SetSize(nY);
         for (int j = 0; j < nY; j++)
             pBins->element[i].element[j] = 0;
     }

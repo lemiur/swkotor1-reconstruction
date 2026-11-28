@@ -26,7 +26,7 @@ int CSWSObject::DoDamageImmunity(CSWSCreature* pAttacker, int nDamage, unsigned 
             pData->SetObjectID(0, m_idSelf);
             CSWSCombatRound* pRound = pAttacker->m_pcCombatRound;
             CSWSCombatAttackData* pAttack = pRound->GetAttack(pRound->m_nCurrentAttack);
-            pAttack->m_alstPendingFeedback.AddOutOfLine(pData);
+            pAttack->m_alstPendingFeedback.Add(pData);
         }
         else {
             CSWCCMessageData* pData = new CSWCCMessageData();

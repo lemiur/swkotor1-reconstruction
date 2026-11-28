@@ -40,7 +40,7 @@ public:
         }
         element[num++] = value;
     }
-    __forceinline void RemoveInline(T value)
+    __forceinline void Remove(T value)
     {
         int i;
         for (i = num - 1; i >= 0; i--) {
@@ -257,7 +257,7 @@ void CollapsePartTree(Gob* pGob, Part* pTree, CExoArrayList<Part*>* pParts, Vect
         pPart->m_pGob = 0;
     }
     if (pGob) {
-        pParts->RemoveInline(pTree);
+        pParts->Remove(pTree);
         pTree->m_lChildren.Add(pSpecial);
         pTree->m_pGob = pGob;
         pGob->m_pRootPart = pTree;

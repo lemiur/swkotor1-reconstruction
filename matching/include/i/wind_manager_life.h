@@ -38,7 +38,7 @@ public:
         for (; nIndex < num; nIndex++)
             element[nIndex] = element[nIndex + 1];
     }
-    __forceinline void RemoveInline(T value)
+    void Remove(T value)
     {
         int i;
         for (i = num - 1; i >= 0; i--) {
@@ -98,7 +98,7 @@ public:
         for (int i = num - 1; i >= 0; i--) {
             SafePointer<T>* p = element[i];
             if (p->m_p)
-                p->m_p->m_lSafePointers.RemoveInline(p);
+                p->m_p->m_lSafePointers.Remove(p);
             p->m_p = 0;
         }
         if (element) {

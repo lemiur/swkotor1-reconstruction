@@ -34,7 +34,7 @@ public:
         element = 0;
     }
     void Allocate(int s);
-    void AddOutOfLine(T t);
+    
     void Add(T t)
     {
         if (num == array_size)
@@ -491,7 +491,7 @@ void CSWSCreature::ResolvePostMeleeDamage(CGameObject *pTarget)
             pEffect->SetCreator(m_idSelf);
             pEffect->SetInteger(0, 0);
             pEffect->SetInteger(1, 1);
-            pAttack->m_alstOnHitEffects.AddOutOfLine(pEffect);
+            pAttack->m_alstOnHitEffects.Add(pEffect);
         }
     }
 }
