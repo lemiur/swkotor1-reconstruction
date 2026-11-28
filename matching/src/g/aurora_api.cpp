@@ -303,7 +303,8 @@ CAurora* AurCreateInstance()
     return g_pAurora;
 }
 
-CAurora* AurCreateInstanceThunk()
+// FUNCTION: SWKOTOR 0x0044ed60
+CAurora* CAurInternal::NewCAuroraInstance()
 {
     return AurCreateInstance();
 }
@@ -314,7 +315,7 @@ CAurora* AurCreateInstanceThunk()
 // FUNCTION: SWKOTOR 0x0044ed70
 CAurora* NewCAurora()
 {
-    return AurCreateInstanceThunk();
+    return CAurInternal::NewCAuroraInstance();
 }
 
 // FUNCTION: SWKOTOR 0x0044ed80

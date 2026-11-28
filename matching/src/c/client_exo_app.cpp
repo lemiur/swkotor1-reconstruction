@@ -1,5 +1,4 @@
 // CClientExoApp facade accessors and forwarders (b005e_client_exo_app_accessors).
-// 0x005ED480 GetCaptureEventPlayBack is matched in pilot1/tiny.cpp.
 
 #include "c/client_exo_app.h"
 
@@ -930,6 +929,12 @@ int CClientExoApp::IsValidResolution(int a, int b)
 void CClientExoApp::DontUseThisSetPlayerCreature(unsigned long oid)
 {
     m_pcInternal->DontUseThisSetPlayerCreature(oid);
+}
+
+// FUNCTION: SWKOTOR 0x005ED480
+int CClientExoApp::GetCaptureEventPlayBack()
+{
+    return m_pcInternal->m_bCaptureEventPlayBack;
 }
 
 // FUNCTION: SWKOTOR 0x005ED490

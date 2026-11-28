@@ -284,7 +284,21 @@ void CExoResMan::Dump(CRes* pRes, int bRemove)
     }
 }
 
-// FUNCTION: SWKOTOR 0x00408c00
+// The value stored through pSize is the key table's +0x1c, not a field of
+// the entry: the original zeroes and reads the third argument's variable.
+// FUNCTION: SWKOTOR 0x00408bc0 SYMBOL: ?Exists@CExoResMan@@QAEHABVCResRef@@GPAK@Z
+int CExoResMan::Exists(const CResRef& cResRef, unsigned short nType, unsigned long* pSize)
+{
+    CExoKeyTable* pTable = 0;
+    CExoKeyEntry* pEntry;
+    int bFound = GetKeyEntry(cResRef, nType, pTable, pEntry);
+    if (bFound && pSize) {
+        *pSize = pTable->m_nKind;
+    }
+    return bFound;
+}
+
+// FUNCTION: SWKOTOR 0x00408c00 SYMBOL: ?Exists@CExoResMan@@QAEHABVCResRef@@GK@Z
 int CExoResMan::Exists(const CResRef& cResRef, unsigned short nType, unsigned long nTableKind)
 {
     CExoLinkedList<CExoKeyTable>* pList;

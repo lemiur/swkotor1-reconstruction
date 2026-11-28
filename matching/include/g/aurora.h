@@ -65,7 +65,8 @@ public:
     CAurInternal();
     void RestoreDesktopDisplayMode();
     void RestoreAuroraDisplayMode();
-    static void DestroyCAuroraInstance();
+    static CAurora* NewCAuroraInstance();             // 0x0044ED60
+    static void DestroyCAuroraInstance();             // 0x0044ED80
 
     _devicemodeA m_devMode;      // +0x04
     int m_nWidth;                // +0xa0

@@ -114,6 +114,7 @@ public:
 class Gob {
 public:
     Gob(char* szName);                                  // 0x00449440
+    unsigned char IsInCutscene();                       // 0x0043E8A0
     virtual ~Gob();                                     // +0x000
     virtual void v004();
     virtual char* GetName();                            // +0x008
@@ -208,7 +209,7 @@ public:
     unsigned char m_b11;                                // +0x11
     unsigned char m_b12;                                // +0x12
     unsigned char m_b13;                                // +0x13
-    unsigned char m_b14;                                // +0x14
+    unsigned char m_bInCutscene;                                // +0x14
     char pad15[0x30 - 0x15];
     int m_n30;                                          // +0x30
     int m_n34;                                          // +0x34

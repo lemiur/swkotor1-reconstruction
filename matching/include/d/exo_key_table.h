@@ -427,6 +427,7 @@ public:
     int Release(CRes* pRes);                                    // 0x00408c90
     void Dump(CRes* pRes, int bRemove);                         // 0x00408b90
     unsigned long ReleaseResObject(CRes* pRes);                 // 0x00409cf0
+    int Exists(const CResRef& cResRef, unsigned short nType, unsigned long* pSize); // 0x00408bc0
     int Exists(const CResRef& cResRef, unsigned short nType, unsigned long nTableKind); // 0x00408c00
     int IsSpecialResType(unsigned short nType);                 // 0x00406720
     int CreateSignatureFile(const CExoString& sA, const CExoString& sB, unsigned long nA, unsigned long nB); // 0x00406c60

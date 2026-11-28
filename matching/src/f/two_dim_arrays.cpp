@@ -1,5 +1,4 @@
 // CTwoDimArrays 2DA loaders (b005c_f2_2da_loaders).
-// Load2DArrays_DifficultyOptions (0x005C2680) is matched in pilot1.
 
 #include "shared/res_ref.h"
 
@@ -105,6 +104,7 @@ public:
     C2DA *m_pTexPacks;  // 0x128
 
     int Load2DArrays_AreaTransition();
+    int Load2DArrays_DifficultyOptions();
     int Load2DArrays_IPRPMelee();
     int Load2DArrays_ItemPropDef();
     int Load2DArrays_Portrait();
@@ -328,6 +328,16 @@ int CTwoDimArrays::Load2DArrays_Tutorial()
 {
     m_pTutorial = new C2DA("tutorial", 0);
     if (m_pTutorial && m_pTutorial->Load2DArray()) {
+        return 1;
+    }
+    return 0;
+}
+
+// FUNCTION: SWKOTOR 0x005C2680
+int CTwoDimArrays::Load2DArrays_DifficultyOptions()
+{
+    m_pDifficultyOptions = new C2DA("difficultyopt", 0);
+    if (m_pDifficultyOptions && m_pDifficultyOptions->Load2DArray()) {
         return 1;
     }
     return 0;

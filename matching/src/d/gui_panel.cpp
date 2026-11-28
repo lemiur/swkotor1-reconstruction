@@ -150,6 +150,29 @@ void CSWGuiPanel::SetBackground(const CResRef& cResRef)
     m_pBorder->m_cParams.SetFillImage(cResRef, 0);
 }
 
+// FUNCTION: SWKOTOR 0x0040a890
+void CSWGuiPanel::SetupNavigation()
+{
+    int nControls = m_lstControls.num;
+    for (int i = 0; i < nControls; i++) {
+        CSWGuiControl* pControl = m_lstControls.element[i];
+        if (pControl) {
+            CSWGuiNavigation* pNav = pControl->GetNavigation();
+            if (pNav) {
+                for (int nDir = 0; nDir < 4; nDir++) {
+                    int nIndex = pNav->GetNavigation(nDir);
+                    if (nIndex >= 0 && nIndex < nControls) {
+                        pNav->SetNavigation(nDir, m_lstControls.element[nIndex]);
+                    }
+                    else {
+                        pNav->SetNavigation(nDir, 0);
+                    }
+                }
+            }
+        }
+    }
+}
+
 // FUNCTION: SWKOTOR 0x0040a900
 CExoString CSWGuiPanel::GetFullScreenBG()
 {
@@ -387,6 +410,24 @@ CSWGuiControl* CSWGuiPanel::GetControl(int nIndex)
         return m_lstControls[nIndex];
     }
     return 0;
+}
+
+// FUNCTION: SWKOTOR 0x0040ba20
+void CSWGuiPanel::GetLocalMouseCoords(int* x, int* y)
+{
+    *x = g_pGuiManager->m_nMouseX;
+    *y = g_pGuiManager->m_nMouseY;
+    CSWGuiExtent ext = m_extent;
+    if (!(m_nFlags & 1)) {
+        *x -= (g_nScreenWidth - 640) / 2;
+        *y -= (g_nScreenHeight - 480) / 2;
+        *x -= ext.left;
+        *y -= ext.top;
+    } else {
+        GetAbsoluteExtent(&ext);
+        *x -= ext.left;
+        *y -= ext.top;
+    }
 }
 
 // FUNCTION: SWKOTOR 0x0040c170

@@ -238,6 +238,7 @@ public:
     void SetupNavigation();                         // 0x0040a890
     void SetVisible(int bVisible);                  // 0x0040b9d0
     void GetAbsoluteExtent(CSWGuiExtent* pExtent);
+    void GetLocalMouseCoords(int* x, int* y);       // 0x0040ba20
     void CenterPanel();
     void SetAlpha(float fAlpha);                    // 0x00404b00
     void UnloadResource();

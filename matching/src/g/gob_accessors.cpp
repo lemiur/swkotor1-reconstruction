@@ -18,10 +18,13 @@ void Gob::SetFlag12() { m_b12 = 1; }
 void Gob::ClearFlag12() { m_b12 = 0; }
 
 // FUNCTION: SWKOTOR 0x0043e880
-void Gob::SetFlag14() { m_b14 = 1; }
+void Gob::SetFlag14() { m_bInCutscene = 1; }
 
 // FUNCTION: SWKOTOR 0x0043e890
-void Gob::ClearFlag14() { m_b14 = 0; }
+void Gob::ClearFlag14() { m_bInCutscene = 0; }
+
+// FUNCTION: SWKOTOR 0x0043E8A0
+unsigned char Gob::IsInCutscene() { return m_bInCutscene; }
 
 // FUNCTION: SWKOTOR 0x0043e8b0
 unsigned char Gob::GetFlag12() { return m_b12; }

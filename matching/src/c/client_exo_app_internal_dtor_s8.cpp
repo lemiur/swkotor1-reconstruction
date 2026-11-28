@@ -185,7 +185,7 @@ public:
 
 #include "shared/aurora_interface.h"
 
-#include "shared/aur_internal.h"
+#include "g/aurora.h"
 
 class CResRefName {
 public:

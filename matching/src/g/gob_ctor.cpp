@@ -144,7 +144,7 @@ public:
     unsigned char m_b11;                        // +0x11
     unsigned char m_b12;                        // +0x12
     unsigned char m_b13;                        // +0x13
-    unsigned char m_b14;                        // +0x14
+    unsigned char m_bInCutscene;                        // +0x14
     unsigned char m_bRenderBumped;              // +0x15
     unsigned char m_b16;                        // +0x16
     unsigned char m_b17;                        // +0x17
@@ -317,7 +317,7 @@ Gob::Gob(char* szName)
     m_fBaseScale = 1.0f;
     m_n34 = 0;
     m_b12 = 0;
-    m_b14 = 0;
+    m_bInCutscene = 0;
     m_b16 = 0;
     m_pLights = new CAurObjectLightContainer;
     m_n1c8 = 1;

@@ -670,6 +670,12 @@ void CServerExoApp::SetIgnoreConversationStartRange(int b)
     m_pcExoAppInternal->m_bIgnoreConversationStartRange = b;
 }
 
+// FUNCTION: SWKOTOR 0x004AF050
+int CServerExoApp::GetLoadFromSaveGame()
+{
+    return m_pcExoAppInternal->m_bLoadFromSaveGame;
+}
+
 // FUNCTION: SWKOTOR 0x004AF060
 void CServerExoApp::SetLoadFromSaveGame(int b)
 {
