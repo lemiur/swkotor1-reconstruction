@@ -262,3 +262,11 @@ free inline helper would reproduce it, but the original has no such
 helper (CODE_RULES.md R17), so this stays a wall: the original source,
 the build flags, or the compiler's state for those objects differs from
 ours.
+
+In AddCreatureModelToIgnoreList the one out-of-line call (0x005F98F0)
+goes to 0x00444FE0, an instance that grows to 8 (the renderer's
+template, the CExoArrayList<void*> body the linker kept), while the five
+expanded calls on the same list (esi) grow to 16 (the game's). The call
+is the lone single-part block between the creature's parts and the two
+part loops. No source spelling found so far gives one member that the
+compiler expands five times and calls once there.
