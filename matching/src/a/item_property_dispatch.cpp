@@ -3,7 +3,7 @@
 #include "a/item_property_handler.h"
 
 // FUNCTION: SWKOTOR 0x004E5410
-int CSWSItemPropertyHandler::ApplyItemProperty(CSWSItem* pItem, CSWItemProperty* pProperty,
+int CSWSItemPropertyHandler::OnApplyItemProperty(CSWSItem* pItem, CSWItemProperty* pProperty,
                                                CSWSCreature* pCreature, unsigned long nSlot, int bLoadingGame)
 {
     unsigned short nProperty = pProperty->m_nPropertyName;
@@ -14,7 +14,7 @@ int CSWSItemPropertyHandler::ApplyItemProperty(CSWSItem* pItem, CSWItemProperty*
 }
 
 // FUNCTION: SWKOTOR 0x004E5450
-int CSWSItemPropertyHandler::RemoveItemProperty(CSWSItem* pItem, CSWItemProperty* pProperty,
+int CSWSItemPropertyHandler::OnRemoveItemProperty(CSWSItem* pItem, CSWItemProperty* pProperty,
                                                 CSWSCreature* pCreature, unsigned long nSlot)
 {
     unsigned short nProperty = pProperty->m_nPropertyName;

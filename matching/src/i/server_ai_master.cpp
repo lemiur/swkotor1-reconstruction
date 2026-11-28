@@ -67,17 +67,11 @@ template int CExoArrayList<unsigned long>::count(unsigned long t);
 // FUNCTION: SWKOTOR 0x004AF260 SYMBOL: ??0?$CExoLinkedList@UCServerAIEventNode@@@@QAE@XZ
 template class CExoLinkedList<CServerAIEventNode>;
 
-// FUNCTION: SWKOTOR 0x004AF2D0
-CGameEffectApplierRemover::~CGameEffectApplierRemover()
-{
-}
+// FUNCTION: SWKOTOR 0x004AF2D0 SYMBOL: ??1CGameEffectApplierRemover@@UAE@XZ
 
 // FUNCTION: SWKOTOR 0x004AF2E0 SYMBOL: ??_GCGameEffectApplierRemover@@UAEPAXI@Z
 
-// FUNCTION: SWKOTOR 0x004AF300
-CItemPropertyApplierRemover::~CItemPropertyApplierRemover()
-{
-}
+// FUNCTION: SWKOTOR 0x004AF300 SYMBOL: ??1CItemPropertyApplierRemover@@UAE@XZ
 
 // FUNCTION: SWKOTOR 0x004AF310 SYMBOL: ??_GCItemPropertyApplierRemover@@UAEPAXI@Z
 

@@ -62,45 +62,9 @@ class CSWItemProperty;
 class CSWSCreature;
 class CGameEffect;
 
-class CGameEffectApplierRemover {
-public:
-    virtual ~CGameEffectApplierRemover();           // 0x004AF2D0
-    virtual void InitializeEffects() = 0;
-    virtual int OnApplyEffect(CSWSObject* pObject, CGameEffect* pEffect, int bLoadingGame) = 0;
-    virtual int OnRemoveEffect(CSWSObject* pObject, CGameEffect* pEffect) = 0;
-};
+#include "shared/sws_effect_list_handler.h"
 
-class CItemPropertyApplierRemover {
-public:
-    virtual ~CItemPropertyApplierRemover();         // 0x004AF300
-    virtual void InitializeItemProperties() = 0;
-    virtual int OnApplyItemProperty(CSWSItem* pItem, CSWItemProperty* pProperty,
-                                    CSWSCreature* pCreature, unsigned long nSlot, int bArg) = 0;
-    virtual int OnRemoveItemProperty(CSWSItem* pItem, CSWItemProperty* pProperty,
-                                     CSWSCreature* pCreature, unsigned long nSlot) = 0;
-};
-
-class CSWSEffectListHandler : public CGameEffectApplierRemover {
-public:
-    virtual ~CSWSEffectListHandler();               // 0x004D82B0
-    virtual void InitializeEffects();               // 0x004E4A10
-    virtual int OnApplyEffect(CSWSObject* pObject, CGameEffect* pEffect, int bLoadingGame);   // 0x004D8320
-    virtual int OnRemoveEffect(CSWSObject* pObject, CGameEffect* pEffect);  // 0x004D8360
-    void* m_p4;
-    void* m_p8;
-};
-
-class CSWSItemPropertyHandler : public CItemPropertyApplierRemover {
-public:
-    virtual ~CSWSItemPropertyHandler();             // 0x004E53A0
-    virtual void InitializeItemProperties();        // 0x004EA9F0
-    virtual int OnApplyItemProperty(CSWSItem* pItem, CSWItemProperty* pProperty,
-                                    CSWSCreature* pCreature, unsigned long nSlot, int bArg);  // 0x004E5410
-    virtual int OnRemoveItemProperty(CSWSItem* pItem, CSWItemProperty* pProperty,
-                                     CSWSCreature* pCreature, unsigned long nSlot);
-    void* m_p4;
-    void* m_p8;
-};
+#include "shared/sws_item_property_handler.h"
 
 struct CSWSSpellScriptData {
     CSWSSpellScriptData();                          // 0x004AF130
