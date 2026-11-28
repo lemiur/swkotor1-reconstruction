@@ -129,7 +129,20 @@ both resolutions lose matches is a unit-boundary case.
    each tuned to its units. Merging the fullest copy compiles everywhere but
    loses 88 matches (`CResGFF::ReadFieldQuaternion` among them), so
    which units used which class (or whether there were two) needs evidence.
-3. **The GUI hierarchy** (`CSWGuiControl`, `CSWGuiLabel`, `CSWGuiButton`,
+3. **The GUI hierarchy**. `CSWGuiObject` is 20 bytes in 11 of its 12 copies,
+   none with a base. `CSWGuiControl` is 92 bytes in 19 of 28 copies; 18
+   copies flatten `CSWGuiObject` into it, 10 derive from it. Its constructor
+   (0x0041AA80) expands `CSWGuiObject`'s (zeroing +0x04 to +0x10) and stores
+   only its own vtable, 0x0073E488: 38 slots, most named by the Mac map
+   (`SetExtent` +0x04, `HandleMouseOver` +0x0C, `HandleLMouseDown` +0x18,
+   `HandleLMouseUp` +0x1C, `HandleRMouseUp` +0x24, `HandleInputEvent` +0x3C,
+   `HitCheckMouse` +0x44, `Load` +0x48, `HandleFocusChange` +0x7C,
+   `IsSelectable` +0x80, `HandleRMouseDown` +0x84, `SetEnabled` +0x88,
+   `DisplayToolTip` +0x90). Which of those slots `CSWGuiObject` declares
+   needs its own vtable (from a class that does not override it).
+   The same order as `CSWSObject` applies: rebase the flattened copies onto
+   a shared `CSWGuiObject`, then merge `CSWGuiControl` with the slots read
+   from the original. Originally listed as: (`CSWGuiControl`, `CSWGuiLabel`, `CSWGuiButton`,
    `CSWGuiListBox`, `CSWGuiPanel`, `CSWGuiManager`): 20 to 40 copies each,
    including views that reach members through padding
    (`*(CSWGuiBorder*)pad_0x5c`) and vtable views with placeholder slots
