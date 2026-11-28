@@ -224,3 +224,15 @@ stop the merge.
 `mtools/automerge.py` (driven by `drive.py`) merges the types whose fullest
 copy covers the others; the ones it skips are listed with the reason in the
 driver log, and most wait on a type in the list above.
+
+## CScriptLocation: the destructor differs by object
+
+Six copies, all two Vectors. b/'s VM-command units (the
+CSWVirtualMachineCommands location commands, CSWGlobalVariableTable) match
+only with an out-of-line ~CScriptLocation (they call the folded empty
+function 0x004015A0); CSWSObject::GetScriptLocation (0x004CB7B0,
+nwsobject.o) matches only without one: the original copies its local into
+the return slot (rep movsd) with no destructor call and no EH frame. An
+inline empty destructor satisfies neither (28 losses), and returning a
+temporary changes the copy. Left unmerged until the objects' builds are
+understood.
