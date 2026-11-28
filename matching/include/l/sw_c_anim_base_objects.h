@@ -48,10 +48,7 @@ public:
 
 CAurObject* NewCAurObject(const char* szModel, const char* szName, int a, int b);  // 0x00449CC0
 
-class C2DA {
-public:
-    int GetCExoStringEntry(int nRow, int nColumn, CExoString* pValue);  // 0x00413190
-};
+#include "shared/two_da.h"
 
 class C2DArrays {
 public:

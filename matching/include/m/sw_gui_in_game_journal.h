@@ -67,10 +67,7 @@ public:
 
 #include "shared/exo_loc_string.h"
 
-class C2DA {
-public:
-    int GetINTEntry(int nRow, const CExoString& sColumn, int* pValue);  // 0x00413660
-};
+#include "shared/two_da.h"
 
 class C2DAs {
 public:

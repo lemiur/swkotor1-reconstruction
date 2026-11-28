@@ -1,9 +1,6 @@
 #include "c/exo_base.h"
 
-class C2DA {
-public:
-    int GetINTEntry(const CExoString& sRow, const CExoString& sColumn, int* pValue); // 0x00414110
-};
+#include "shared/two_da.h"
 class C2DAs { public: char pad_0x0[0x78]; C2DA* m_pReactionTable; };
 class CSWRules { public: char pad_0x0[0xb8]; C2DAs* m_p2DArrays; };
 #include "shared/globals.h"

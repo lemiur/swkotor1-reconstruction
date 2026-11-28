@@ -15,11 +15,7 @@ struct CResStruct;
 
 #include "shared/res_gff.h"
 
-class C2DA {
-public:
-    int GetCExoStringEntry(int nRow, const CExoString &sColumn, CExoString *pValue);  // 0x00413270
-    int GetFLOATEntry(int nRow, const CExoString &sColumn, float *pValue);            // 0x00413430
-};
+#include "shared/two_da.h"
 
 class C2DArrays {
 public:

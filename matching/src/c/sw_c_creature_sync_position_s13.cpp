@@ -4,10 +4,7 @@
 
 #include "shared/vector.h"
 
-class C2DA {
-public:
-    int GetFLOATEntry(int nRow, int nColumn, float* pValue);    // 0x00413350
-};
+#include "shared/two_da.h"
 
 struct CTwoDimArrays {
     char pad_0x0[0xc];

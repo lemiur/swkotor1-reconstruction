@@ -117,10 +117,7 @@ public:
 };
 
 
-class C2DA {
-public:
-    int GetINTEntry(const CExoString& sRow, const CExoString& sColumn, int* pValue);  // 0x00414110
-};
+#include "shared/two_da.h"
 
 class CTwoDimArrays {
 public:

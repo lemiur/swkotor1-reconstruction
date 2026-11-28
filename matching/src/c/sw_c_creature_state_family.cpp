@@ -91,13 +91,7 @@ public:
     char pad_0x4[0xab0];
     float m_fRate; // +ab4; semantic name unresolved.
 };
-class C2DA {
-public:
-    int GetCExoStringEntry(int, const CExoString&, CExoString*);
-    int GetCExoStringEntry(int, int, CExoString*);
-    int GetINTEntry(int, int, int*);
-    int GetFLOATEntry(int, int, float*);
-};
+#include "shared/two_da.h"
 class C2DAs {
 public:
     char pad_0x0[0xc]; C2DA* m_pAppearanceTable;

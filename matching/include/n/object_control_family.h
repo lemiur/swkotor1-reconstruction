@@ -137,7 +137,7 @@ public: CExoSoundSource(const CResRef&); virtual ~CExoSoundSource(); void* m_pIn
 class CSWPortrait {
 public: char data[16]; CSWPortrait(); ~CSWPortrait(); int SetPortraitId(unsigned short); CResRef GetPortrait(unsigned char);
 };
-class C2DA { public: int GetINTEntry(int,int,int*); };
+#include "shared/two_da.h"
 class CTwoDimArrays { public: char pad_0x0[0x3c]; C2DA* m_pAnimations; };
 class CSWRules { public: char pad_0x0[0xb8]; CTwoDimArrays* m_p2DArrays; };
 #include "shared/globals.h"

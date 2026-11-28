@@ -102,16 +102,7 @@ public:
 };
 
 
-class C2DA {
-public:
-    C2DA(CResRef cResRef, int bPrivate);            // 0x00413CC0
-    virtual ~C2DA();
-    int Load2DArray();                              // 0x004143B0
-    int GetINTEntry(int nRow, const CExoString& sColumn, int* pValue);  // 0x00413660
-    char pad_0x4[0x20];
-    int m_nNumRows;                                 // 0x24
-    char pad_0x28[0x54 - 0x28];
-};
+#include "shared/two_da.h"
 
 class CGuiInGame {
 public:

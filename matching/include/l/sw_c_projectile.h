@@ -134,10 +134,7 @@ public:
     CSWSpell* GetSpell(int nSpell);                 // 0x0059B6D0
 };
 
-class C2DA {
-public:
-    int GetCExoStringEntry(int nRow, const CExoString& sColumn, CExoString* pValue);  // 0x00413270
-};
+#include "shared/two_da.h"
 
 class C2DAs {
 public:

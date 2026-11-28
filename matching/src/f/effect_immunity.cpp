@@ -1,9 +1,6 @@
 // CSWSCreatureStats::GetEffectLinkImmunity (b005b_f2_faction).
 
-class C2DA {
-public:
-    int GetINTEntry(int nColumn, int nRow, int *pValue);
-};
+#include "shared/two_da.h"
 
 template <class T>
 class CExoArrayList {

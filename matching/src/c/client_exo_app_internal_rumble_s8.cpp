@@ -5,13 +5,7 @@
 
 #include "shared/vector_ops.h"
 
-class C2DA {
-public:
-    int GetFLOATEntry(int nRow, const CExoString& sColumn, float* pValue);                   // 0x00413430
-    int GetINTEntry(int nRow, const CExoString& sColumn, int* pValue);                       // 0x00413660
-    int GetFLOATEntry(const CExoString& sRow, const CExoString& sColumn, float* pValue);     // 0x00413FA0
-    int GetINTEntry(const CExoString& sRow, const CExoString& sColumn, int* pValue);         // 0x00414110
-};
+#include "shared/two_da.h"
 
 class CTwoDimArrays {
 public:

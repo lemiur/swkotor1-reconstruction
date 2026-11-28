@@ -43,16 +43,7 @@ public:
     T& operator[](int i) { return element[i]; }
 };
 
-class C2DA {
-public:
-    C2DA(CResRef cResRef, int bAutoRequest);        // 0x00413cc0
-    virtual ~C2DA();
-    int Load2DArray();                              // 0x004143b0
-    int GetCExoStringEntry(int nRow, const CExoString& sColumn, CExoString* pValue); // 0x00413270
-    char pad_0x04[0x20];
-    int m_nNumRows;                                 // 0x24
-    char pad_0x28[0x2c];
-};
+#include "shared/two_da.h"
 
 class CExoSound {
 public:

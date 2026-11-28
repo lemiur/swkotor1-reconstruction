@@ -11,10 +11,7 @@
 
 #include "shared/exo_string.h"
 
-class C2DA {
-public:
-    int GetINTEntry(int nRow, const CExoString& sColumn, int* pValue);
-};
+#include "shared/two_da.h"
 
 class CTwoDimArrays {
 public:

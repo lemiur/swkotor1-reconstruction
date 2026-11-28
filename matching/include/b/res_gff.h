@@ -29,21 +29,6 @@ public:
 
 #include "shared/res_gff.h"
 
-class C2DA {
-public:
-    C2DA(CResRef cResRef, int bPrivate);                                // 0x00413CC0
-    virtual ~C2DA();                                                    // 0x00413D80
-    int Load2DArray();                                                  // 0x004143B0
-    int GetCExoStringEntry(int nRow, const CExoString& sColumn, CExoString* pValue); // 0x00413270
-    int GetINTEntry(int nRow, int nColumn, int* pValue);                // 0x00413510
-    int GetFLOATEntry(int nRow, const CExoString& sColumn, float* pValue); // 0x00413430
-    int GetINTEntry(int nRow, const CExoString& sColumn, int* pValue);  // 0x00413660
-    int GetINTEntry(const CExoString& sRow, const CExoString& sColumn, int* pValue); // 0x00414110
-
-    char pad_0x4[0x24 - 0x4];
-    int m_nNumRows;                                                     // 0x24
-    int m_nNumColumns;                                                  // 0x28
-    char pad_0x2c[0x28];
-};
+#include "shared/two_da.h"
 
 #endif

@@ -151,11 +151,7 @@ public:
     CSWGuiScene m_cScene;                           // 0x5c
 };
 
-class C2DA {
-public:
-    int GetCExoStringEntry(int nRow, const CExoString& sColumn, CExoString* pValue);  // 0x00413270
-    int GetINTEntry(int nRow, const CExoString& sColumn, int* pValue);  // 0x00413660
-};
+#include "shared/two_da.h"
 
 class C2DAs {
 public:

@@ -14,11 +14,7 @@ public:
 
 float GetFacing(const Vector &vOrientation);
 
-class C2DA {
-public:
-    int GetINTEntry(int nRow, const CExoString &sColumn, int *pValue);
-    int GetCExoStringEntry(int nRow, const CExoString &sColumn, CExoString *pValue);
-};
+#include "shared/two_da.h"
 
 class C2DArrays {
 public:

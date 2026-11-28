@@ -9,10 +9,7 @@
 
 #include "shared/globals.h"
 
-class C2DA {
-public:
-    int GetRowIndex(const CExoString& sRow);       // 0x004138B0
-};
+#include "shared/two_da.h"
 
 class CTwoDimArrays {
 public:

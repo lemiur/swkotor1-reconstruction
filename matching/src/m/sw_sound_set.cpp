@@ -105,20 +105,7 @@ public:
     int GetStrres(unsigned short nIndex, STR_RES& strRes);
 };
 
-class C2DA {
-public:
-    C2DA(CResRef cResRef, int bPrivate);            // 0x00413CC0
-    virtual ~C2DA();
-    int Load2DArray();                              // 0x004143B0
-    int GetNumRows() { return m_nNumRows; }
-    int GetINTEntry(int nRow, const CExoString& sColumn, int* pValue);      // 0x00413660
-    int GetCExoStringEntry(int nRow, const CExoString& sColumn,
-                           CExoString* pValue);     // 0x00413270
-
-    char pad_0x4[0x20];
-    int m_nNumRows;                                 // 0x24
-    char pad_0x28[0x2c];
-};
+#include "shared/two_da.h"
 
 #include "shared/sound_set_list.h"
 

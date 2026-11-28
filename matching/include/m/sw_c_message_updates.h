@@ -4,10 +4,7 @@
 #include "shared/vector.h"
 #include "shared/exo_string.h"
 #include "shared/res_ref.h"
-class C2DA { public:
- int GetINTEntry(int, const CExoString&, int*);
- int GetCExoStringEntry(int, const CExoString&, CExoString*);
-};
+#include "shared/two_da.h"
 class CTwoDimArrays { public: char pad_000[0xc]; C2DA* m_pAppearance;
  char pad_010[0x8c-0x10]; C2DA* m_pTraps;
  char pad_090[0xd4-0x90]; C2DA* m_pBodyBag;

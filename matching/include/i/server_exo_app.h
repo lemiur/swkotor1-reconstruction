@@ -14,21 +14,7 @@
 
 #include "shared/globals.h"
 
-class C2DA {
-public:
-    C2DA(CResRef cResRef, int bPrivate);            // 0x00413CC0
-    virtual ~C2DA();                                // 0x00413D80
-    int Load2DArray();                              // 0x004143B0
-    int GetINTEntry(const CExoString& sRow, const CExoString& sColumn, int* pValue); // 0x00414110
-    int GetCExoStringEntry(const CExoString& sRow, const CExoString& sColumn,
-                           CExoString* pValue);     // 0x00413DE0
-    int GetINTEntry(int nRow, const CExoString& sColumn, int* pValue);      // 0x00413660
-    int GetCExoStringEntry(int nRow, const CExoString& sColumn,
-                           CExoString* pValue);     // 0x00413270
-    char m_pad4[0x24 - 4];
-    int m_nNumRows;                                 // +0x24
-    char m_pad28[0x54 - 0x28];
-};
+#include "shared/two_da.h"
 
 class CExoLocString;
 class CSWSItem {

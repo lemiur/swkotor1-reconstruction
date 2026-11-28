@@ -4,21 +4,7 @@
 
 #include "shared/exo_string.h"
 
-class C2DA {
-public:
-    virtual ~C2DA();
-    char pad_0x4[0x20];
-    int m_nNumRows;               // 0x24
-    char pad_0x28[0x2c];
-    C2DA(CResRef cResRef, int bPrivate);
-    int Load2DArray();
-    void Unload2DArray();
-    int GetINTEntry(int nRow, const CExoString &sColumn, int *pValue);
-    int GetCExoStringEntry(int nRow, const CExoString &sColumn, CExoString *pValue);
-    int GetColumnIndex(const CExoString &sColumn);
-    int GetColumn(const CExoString &sColumn) { return GetColumnIndex(sColumn); }
-    int GetNumRows() { return m_nNumRows; }
-};
+#include "shared/two_da.h"
 
 // Column indices cached by the column-aware loaders.
 #include "shared/globals.h"

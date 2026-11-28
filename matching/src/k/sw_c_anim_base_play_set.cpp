@@ -3,10 +3,7 @@
 #include "k/sw_c_anim_base.h"
 #include <stdio.h>
 
-class C2DA {
-public:
-    int GetCExoStringEntry(int nRow, int nColumn, CExoString* pValue);  // 0x00413190
-};
+#include "shared/two_da.h"
 
 class C2DArrays {
 public:

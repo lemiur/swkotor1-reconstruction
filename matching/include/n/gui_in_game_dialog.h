@@ -13,13 +13,7 @@
 
 
 
-class C2DA {
-public:
-    char pad_0x0[0x24];
-    int m_nNumRows;                                 // +0x24
-
-    int GetINTEntry(int nRow, int nColumn, int* pValue);   // 0x00413510
-};
+#include "shared/two_da.h"
 
 class CTwoDimArrays {
 public:

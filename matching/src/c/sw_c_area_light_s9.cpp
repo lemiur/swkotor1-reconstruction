@@ -11,11 +11,7 @@ struct Quaternion {
     float w, x, y, z;
 };
 
-class C2DA {
-public:
-    int GetFLOATEntry(int nRow, const CExoString& sColumn, float* pValue);  // 0x00413430
-    int GetINTEntry(int nRow, const CExoString& sColumn, int* pValue);      // 0x00413660
-};
+#include "shared/two_da.h"
 
 class CTwoDimArrays {
 public:

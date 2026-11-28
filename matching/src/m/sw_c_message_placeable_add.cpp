@@ -7,10 +7,7 @@
 void* operator new(unsigned int nSize);
 void operator delete(void* p);
 
-class C2DA {
-public:
-    int GetCExoStringEntry(int nRow, const CExoString& sColumn, CExoString* pValue);  // 0x00413270
-};
+#include "shared/two_da.h"
 
 class CTwoDimArrays {
 public:

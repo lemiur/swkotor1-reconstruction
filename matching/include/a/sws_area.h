@@ -490,11 +490,7 @@ struct CSWSAreaDoorBox {
 int BoxIntersect(Vector* pStart, Vector* pEnd, Vector* pMin, Vector* pMax); // 0x004AA610
 
 // CSWArea at 0x0, CGameObject sub-object at 0x11c (only data placed here).
-class C2DA {
-public:
-    int GetINTEntry(int nRow, const CExoString& sColumn, int* pValue);    // 0x00413660
-    int GetFLOATEntry(int nRow, const CExoString& sColumn, float* pValue); // 0x00413430
-};
+#include "shared/two_da.h"
 
 class C2DAs {
 public:

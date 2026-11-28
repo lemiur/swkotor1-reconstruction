@@ -24,13 +24,7 @@ public:
 };
 
 
-class C2DA {
-public:
-    int GetCExoStringEntry(const CExoString&, const CExoString&, CExoString*); // 0x00413DE0
-    int GetCExoStringEntry(const CExoString&, int, CExoString*);     // 0x00413EC0
-    int GetFLOATEntry(const CExoString&, int, float*);               // 0x00414080
-    int GetINTEntry(const CExoString&, int, int*);                   // 0x00414260
-};
+#include "shared/two_da.h"
 
 class C2DAs {
 public:

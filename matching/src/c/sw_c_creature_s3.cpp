@@ -8,16 +8,7 @@
 
 #include "shared/exo_string.h"
 
-class C2DA {
-public:
-    int GetFLOATEntry(int nRow, const CExoString& sColumn, float* pValue);   // 0x00413430
-    int GetINTEntry(int nRow, const CExoString& sColumn, int* pValue);   // 0x00413660
-    int GetCExoStringEntry(const CExoString& sRow, const CExoString& sColumn, CExoString* pValue);   // 0x00413DE0
-    int GetCExoStringEntry(int nRow, int nColumn, CExoString* pValue);   // 0x00413190
-    int GetCExoStringEntry(int nRow, const CExoString& sColumn, CExoString* pValue);   // 0x00413270
-    int GetFLOATEntry(int nRow, int nColumn, float* pValue);   // 0x00413350
-    int GetINTEntry(int nRow, int nColumn, int* pValue);   // 0x00413510
-};
+#include "shared/two_da.h"
 
 class C2DAs {
 public:

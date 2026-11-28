@@ -21,10 +21,7 @@ public:
     }
 };
 
-class C2DA {
-public:
-    int GetCExoStringEntry(int nRow, const CExoString &sColumn, CExoString *pValue);
-};
+#include "shared/two_da.h"
 
 class C2DArrays {
 public:

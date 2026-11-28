@@ -5,17 +5,7 @@
 
 #include "shared/res_ref.h"
 
-class C2DA {
-public:
-    virtual ~C2DA();
-    char pad_0x4[0x20];
-    int m_nNumRows;               // 0x24
-    char pad_0x28[0x2c];
-    C2DA(CResRef cResRef, int bPrivate);
-    int Load2DArray();
-    int GetINTEntry(int nRow, const CExoString &sColumn, int *pValue);
-    int GetNumRows() { return m_nNumRows; }
-};
+#include "shared/two_da.h"
 
 #include "shared/vector.h"
 

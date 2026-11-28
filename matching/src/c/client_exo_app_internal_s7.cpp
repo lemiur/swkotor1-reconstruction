@@ -20,10 +20,7 @@ public:
 
 #include "shared/globals.h"
 
-class C2DA {
-public:
-    int GetINTEntry(int nRow, int nColumn, int* pValue);   // 0x00413510
-};
+#include "shared/two_da.h"
 
 class CTwoDimArrays {
 public:

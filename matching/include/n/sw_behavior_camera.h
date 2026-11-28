@@ -315,13 +315,7 @@ public:
 
 #include "shared/exo_string.h"
 
-class C2DA {
-public:
-    char pad_0x00[0x24];
-    int m_nNumRows;                             // +0x24
-
-    int GetFLOATEntry(int nRow, const CExoString& sColumn, float* pValue);    // 0x00413430
-};
+#include "shared/two_da.h"
 class CTwoDimArrays {
 public:
     char pad_0x00[0x74];

@@ -17,10 +17,7 @@ public:
     Quaternion() { z = 0.0f; y = 0.0f; x = 0.0f; w = 1.0f; }
 };
 
-class C2DA {
-public:
-    int GetINTEntry(int nRow, const CExoString& sColumn, int* pValue);  // 0x00413660
-};
+#include "shared/two_da.h"
 
 struct CTwoDimArrays {
     char pad_0x0[0xc];

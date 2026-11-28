@@ -20,10 +20,7 @@ public:
 
 #include "shared/vector.h"
 
-class C2DA {
-public:
-    int GetFLOATEntry(int nRow, const CExoString &sColumn, float *pValue);
-};
+#include "shared/two_da.h"
 
 class C2DArrays {
 public:

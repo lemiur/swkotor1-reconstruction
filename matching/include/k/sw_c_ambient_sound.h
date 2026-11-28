@@ -66,10 +66,7 @@ public:
 #include "shared/app_manager.h"
 
 
-class C2DA {
-public:
-    int GetCExoStringEntry(int nRow, const CExoString& sColumn, CExoString* pValue);  // 0x00413270
-};
+#include "shared/two_da.h"
 
 class C2DArrays {
 public:

@@ -8,10 +8,7 @@
 
 #include "shared/exo_string.h"
 
-class C2DA {
-public:
-    int GetFLOATEntry(int nRow, const CExoString& sColumn, float* pValue);    // 0x00413430
-};
+#include "shared/two_da.h"
 class CTwoDimArrays {
 public:
     char pad_0x00[0x74];

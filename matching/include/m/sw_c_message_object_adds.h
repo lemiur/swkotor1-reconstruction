@@ -3,7 +3,7 @@
 #include "shared/vector.h"
 #include "shared/exo_string.h"
 #include "shared/res_ref.h"
-class C2DA { public: int GetCExoStringEntry(int,const CExoString&,CExoString*); int GetINTEntry(int,const CExoString&,int*); };
+#include "shared/two_da.h"
 class CTwoDimArrays { public:
  char pad_000[0x24]; C2DA *m_pGenericDoors,*m_pDoors,*m_pPlaceables;
  char pad_030[0x8c-0x30]; C2DA* m_pTraps;

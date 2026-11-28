@@ -12,10 +12,7 @@ struct Quaternion {
 float GetFacing(const Vector& v);                   // 0x004AA0F0
 Quaternion EulerToQuaternion(float fYaw, float fPitch, float fRoll);  // 0x004ACAC0
 
-class C2DA {
-public:
-    int GetCExoStringEntry(int nRow, const CExoString& sColumn, CExoString* pValue);  // 0x00413270
-};
+#include "shared/two_da.h"
 
 class CTwoDimArrays {
 public:

@@ -93,11 +93,7 @@ Vector NormalizeVector(const Vector &v);                    // 0x004AB180 (cdecl
 
 #include "shared/exo_string.h"
 
-class C2DA {
-public:
-    int GetINTEntry(int nRow, const CExoString &sColumn, int *pValue);  // 0x00413660
-    int GetFLOATEntry(int nRow, const CExoString &sColumn, float *pValue);  // 0x00413430
-};
+#include "shared/two_da.h"
 
 class C2DArrays {
 public:

@@ -47,12 +47,7 @@ public:
 
 #include "shared/res_gff.h"
 
-class C2DA {
-public:
-    int GetFLOATEntry(int nRow, const CExoString &sColumn, float *pValue);
-    char pad_0x0[0x24];
-    int m_nNumRows;                  // +0x24
-};
+#include "shared/two_da.h"
 
 class C2DArrays {
 public:

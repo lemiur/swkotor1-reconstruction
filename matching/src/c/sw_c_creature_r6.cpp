@@ -287,11 +287,7 @@ public:
     unsigned char* m_pSkills;                       // 0x88
 };
 
-class C2DA {
-public:
-    int GetFLOATEntry(int nRow, int nColumn, float* pResult);  // 0x00413350
-    int GetINTEntry(int nRow, int nColumn, int* pResult);     // 0x00413510
-};
+#include "shared/two_da.h"
 
 class C2DAs {
 public:

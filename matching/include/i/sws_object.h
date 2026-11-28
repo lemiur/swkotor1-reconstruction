@@ -21,11 +21,7 @@ class CSWSArea;
 // 8 bytes.
 #include "shared/exo_loc_string.h"
 
-class C2DA {
-public:
-    int GetCExoStringEntry(int nRow, const CExoString& sColumn,
-                           CExoString* pValue);     // 0x00413270
-};
+#include "shared/two_da.h"
 
 #include "shared/vector.h"
 

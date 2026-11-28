@@ -44,14 +44,7 @@ template <class T> void CExoArrayList<T>::Remove(T t)
 
 #include "shared/exo_string.h"
 
-class C2DA {
-public:
-    int GetINTEntry(int nRow, const CExoString& sColumn, int* pValue);  // 0x00413660
-    int GetCExoStringEntry(int nRow, const CExoString& sColumn, CExoString* pValue);  // 0x00413270
-
-    char pad_0x0[0x24];
-    int m_nNumRows;                             // 0x24
-};
+#include "shared/two_da.h"
 
 class C2DAs {
 public:

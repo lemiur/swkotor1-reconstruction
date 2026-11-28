@@ -62,17 +62,7 @@ struct STR_TOKEN {
     unsigned long nNumStrRefs;              // 0x20 (column 2)
 };
 
-class C2DA {
-public:
-    C2DA(CResRef cResRef, int bAutoRequest);    // 0x00413cc0
-    virtual ~C2DA();                            // 0x00413d80
-    int Load2DArray();                          // 0x004143b0
-    int GetCExoStringEntry(int nRow, int nColumn, CExoString* pValue); // 0x00413190
-    int GetINTEntry(int nRow, int nColumn, int* pValue);               // 0x00413510
-    char pad_0x04[0x20];
-    int m_nNumRows;                             // 0x24
-    char pad_0x28[0x2c];
-};
+#include "shared/two_da.h"
 
 unsigned long __cdecl ComputeCRC(const char* pData, unsigned long nLength); // 0x00410560
 

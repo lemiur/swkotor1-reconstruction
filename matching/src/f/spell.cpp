@@ -18,10 +18,7 @@ public:
 
 #include "shared/globals.h"
 
-class C2DA {
-public:
-    int GetFLOATEntry(int nRow, int nColumn, float *pValue);
-};
+#include "shared/two_da.h"
 
 class CTwoDimArrays {
 public:

@@ -88,17 +88,7 @@ public:
 };
 
 
-class C2DA {
-public:
-    int GetINTEntry(const CExoString& sRow, const CExoString& sColumn, int* pValue);  // 0x00414110
-    int GetINTEntry(int nRow, int nColumn, int* pValue);    // 0x00413510
-    int GetCExoStringEntry(int nRow, const CExoString& sColumn, CExoString* pValue);  // 0x00413270
-    int GetINTEntry(const CExoString& sRow, int nColumn, int* pValue);      // 0x00414260
-    int GetFLOATEntry(const CExoString& sRow, int nColumn, float* pValue);  // 0x00414080
-    int GetCExoStringEntry(const CExoString& sRow, int nColumn, CExoString* pValue);  // 0x00413EC0
-    int GetCExoStringEntry(const CExoString& sRow, const CExoString& sColumn,
-                           CExoString* pValue);     // 0x00413DE0
-};
+#include "shared/two_da.h"
 
 #include "shared/globals.h"
 

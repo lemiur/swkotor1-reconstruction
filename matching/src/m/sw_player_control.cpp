@@ -9,10 +9,7 @@ extern "C" double __cdecl fabs(double);
 
 #include "shared/vector.h"
 
-class C2DA {
-public:
-    int GetFLOATEntry(int nRow, const CExoString& sColumn, float* pValue);  // 0x00413430
-};
+#include "shared/two_da.h"
 
 class C2DAs {
 public:
