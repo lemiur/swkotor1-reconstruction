@@ -222,23 +222,7 @@ class CResGFF;
 struct CResStruct;
 
 // vtable 0x0073df20 (slots 0x00-0x30).
-class CSWGuiObject {
-public:
-    virtual ~CSWGuiObject();                                    // 0x00
-    virtual void SetExtent(const CSWGuiExtent& extent);         // 0x04
-    virtual void SetActiveControl(CSWGuiControl* pControl, int bSound); // 0x08
-    virtual void HandleMouseOver(int n);                        // 0x0c
-    virtual int HandleMouseCapturedMovement(int x, int y);      // 0x10
-    virtual void OnCaptureLost();                               // 0x14
-    virtual void HandleLMouseDown();                            // 0x18
-    virtual void HandleLMouseUp();                              // 0x1c
-    virtual void v20();
-    virtual void HandleRMouseUp();                              // 0x24
-    virtual CSWGuiPanel* GetPanel();                            // 0x28
-    virtual void* GetListBox();                                 // 0x2c
-    virtual void v30();
-    CSWGuiExtent m_extent;                          // 0x04
-};
+#include "shared/sw_gui_object.h"
 
 class CSWGuiManager {
 public:

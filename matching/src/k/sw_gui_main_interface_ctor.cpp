@@ -10,11 +10,6 @@
 
 #include "shared/sw_gui_extent.h"
 
-// Zero-initialised extent (control and map rectangles).
-struct CSWGuiRect : public CSWGuiExtent {
-    CSWGuiRect() { left = top = width = height = 0; }
-};
-
 template <class T>
 class CExoArrayList {
 public:
@@ -52,12 +47,7 @@ class CSWGuiControl;
 class CSWGuiPanel;
 class CSWGuiMainInterface;
 
-class CSWGuiObject {
-public:
-    virtual ~CSWGuiObject();
-    virtual void SetExtent(const CSWGuiExtent& extent);  // 0x04
-    CSWGuiRect m_extent;                            // 0x04
-};
+#include "shared/sw_gui_object.h"
 
 class CSWGuiControl : public CSWGuiObject {
 public:
@@ -123,10 +113,7 @@ class CSWGuiLabel : public CSWGuiControl {
 public:
     CSWGuiLabel();                                  // 0x0041ACD0
     __forceinline virtual ~CSWGuiLabel() {}
-    virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v34(); virtual void v38(); virtual void v3C();
     virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
     virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
@@ -255,7 +242,7 @@ public:
     CSWGuiLabel m_lblMap;                           // 0x5cc0
     CSWGuiLabel m_lblMapBorder;                     // 0x5e00
     CSWGuiLabel m_lblMapOverlay;                    // 0x5f40
-    CSWGuiRect m_rectMap;                           // 0x6080
+    CSWGuiExtent m_rectMap;                         // 0x6080
     int m_n6090;                                    // 0x6090
     int m_n6094;                                    // 0x6094
     CSWGuiButton m_btnMapArrow;                     // 0x6098

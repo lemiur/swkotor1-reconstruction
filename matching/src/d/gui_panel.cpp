@@ -28,10 +28,7 @@ void CSWGuiPanel::HandleInputEvent(int nEvent, int bDown)
     }
 }
 
-// FUNCTION: SWKOTOR 0x00409e80
-CSWGuiObject::~CSWGuiObject()
-{
-}
+// FUNCTION: SWKOTOR 0x00409e80 SYMBOL: ??1CSWGuiObject@@UAE@XZ
 
 // FUNCTION: SWKOTOR 0x00409e90
 void CSWGuiObject::SetExtent(const CSWGuiExtent& extent)
@@ -40,7 +37,7 @@ void CSWGuiObject::SetExtent(const CSWGuiExtent& extent)
 }
 
 // FUNCTION: SWKOTOR 0x00409eb0
-int CSWGuiObject::v10(int a, int b)
+int CSWGuiObject::HandleMouseCapturedMovement(int x, int y)
 {
     return 0;
 }

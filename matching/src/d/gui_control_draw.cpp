@@ -301,7 +301,7 @@ void CSWGuiSlider::HandleLMouseDown()
 }
 
 // FUNCTION: SWKOTOR 0x00419250
-int CSWGuiSlider::v10(int a, int b)
+int CSWGuiSlider::HandleMouseCapturedMovement(int a, int b)
 {
     if (g_pGuiManager->m_bMouseDown && m_nHitPart == 1) {
         int x;

@@ -554,9 +554,6 @@ public:
 
 // The main interface's target action menu (+0xbc), unnamed in the binary.
 // Zero-initialised extent (target menu rectangles).
-struct CSWGuiRect : public CSWGuiExtent {
-    CSWGuiRect() { left = top = width = height = 0; }
-};
 
 class CSWGuiTargetActionMenu {
 public:
@@ -580,8 +577,8 @@ public:
     int m_anSelected[4][3];                         // 0x24
     CSWGuiMainInterfaceAction m_aActions[3];        // 0x54
     CSWGuiPanel* m_pPanel;                          // 0x15a8
-    CSWGuiRect m_extent;                            // 0x15ac
-    CSWGuiRect m_rectBounds;                        // 0x15bc
+    CSWGuiExtent m_extent;                            // 0x15ac
+    CSWGuiExtent m_rectBounds;                        // 0x15bc
     CSWGuiLabel m_lblName;                          // 0x15cc
     CSWGuiLabel m_lblNameBG;                        // 0x170c
     CSWGuiLabel m_lblBarBG;                         // 0x184c

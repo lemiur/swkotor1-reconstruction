@@ -94,19 +94,7 @@ class CSWGuiManager;
 class CSWGuiPanel;
 
 // vtable 0x0073df20 (slots 0x00-0x30).
-class CSWGuiObject {
-public:
-    CSWGuiObject() {}
-    virtual ~CSWGuiObject();                                    // 0x00 (0x00409e80)
-    virtual void SetExtent(const CSWGuiExtent& extent);         // 0x04 (0x00409e90)
-    virtual void SetActiveControl(CSWGuiControl* pControl, int bSound); // 0x08 (0x005b5e90)
-    virtual void v0c(int n);                                    // 0x0c (0x0060e760)
-    virtual int v10(int a, int b);                              // 0x10 (0x00409eb0)
-    virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24();                     // 0x14-0x24 (0x004015a0)
-    virtual void v28(); virtual void v2c(); virtual void v30(); // 0x28-0x30 (0x0063e7f0)
-    CSWGuiExtent m_extent;          // 0x04
-};
+#include "shared/sw_gui_object.h"
 
 class CSWGuiNavigation {
 public:
@@ -204,7 +192,7 @@ public:
     virtual ~CSWGuiPanel();                                     // 0x00
     virtual void SetExtent(const CSWGuiExtent& extent);         // 0x04
     virtual void SetActiveControl(CSWGuiControl* pControl, int bSound); // 0x08
-    virtual void v28(); virtual void v2c(); virtual void v30(); // 0x28-0x30
+    virtual CSWGuiPanel* GetPanel();                            // 0x28 (0x00641DB0)
     virtual void Draw(float fDelta);                            // 0x34
     virtual void Update(float fDelta);                          // 0x38
     virtual void HandleInputEvent(int nEvent, int bDown);       // 0x3c

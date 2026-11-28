@@ -42,18 +42,11 @@ public:
     unsigned long m_nId;                            // 0x58 (placeholder name)
 };
 
-class CSWGuiObject {
-public:
-    virtual ~CSWGuiObject();
-};
+#include "shared/sw_gui_object.h"
 
 class CSWGuiPanel : public CSWGuiObject {
 public:
     virtual ~CSWGuiPanel();                         // 0x0040CF70
-    virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30();
     virtual void Draw(float fDelta);                // 0x34 (0x0040B760)
     virtual void v38();
     virtual void HandleInputEvent(int nEvent, int bDown);   // 0x3c (0x00409E60)
@@ -61,7 +54,7 @@ public:
     virtual void OnPanelRemoved();                  // 0x4c (0x0040C170)
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
     virtual void v60(); virtual void v64(); virtual void v68();
-    char pad_0x4[0x18 - 0x4];
+    char pad_0x14[0x18 - 0x14];
     class CSWGuiManager* m_pManager;                // 0x18
     char pad_0x1c[0x64 - 0x1c];
 };
