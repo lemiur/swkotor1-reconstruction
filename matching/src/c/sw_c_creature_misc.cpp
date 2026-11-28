@@ -357,19 +357,7 @@ public:
 
 // The client's view of a visual effect on an object (the Mac map names
 // 0x006A0920 CSWCVisualEffectOnObject::GetHardCodedEffectClass).
-class CSWCVisualEffectOnObject {
-public:
-    unsigned char GetHardCodedEffectClass();        // 0x006A0920
-
-    char pad_0x0[0x8c];
-    unsigned long m_nLightColor;                    // 0x8c
-    char pad_0x90[0x30];
-    int m_bExpired;                                 // 0xc0
-    char pad_0xc4[0x10];
-    int m_bDynamic;                                 // 0xd4
-    char pad_0xd8[0x8];
-    int m_bActive;                                  // 0xe0
-};
+#include "shared/swc_visual_effect_on_object.h"
 
 struct CPerceptionRecord {
     unsigned long m_oidCreature;                    // 0x00
@@ -392,7 +380,7 @@ public:
     void BlurWeapon(int bBlur);
     void UpdateVisibleWeapons(unsigned long nSlot, CSWCItem* pItem, int bFlag);
     void SetStealthState(int nState, int bQuiet);
-    unsigned long GetCreatureLight(int bDynamic);
+    CAurObject* GetCreatureLight(int bDynamic);
     void ComputeZValue(char* pArea, Vector* pPosition, int a, int b);
     void SetItemUnEquippedByMe(unsigned long oid);
     int PerformUseItem(unsigned long a, long b, int c, int d);
@@ -665,14 +653,14 @@ void CSWCCreature::UpdateRelativePerception(unsigned long oid)
 }
 
 // FUNCTION: SWKOTOR 0x00614AA0
-unsigned long CSWCCreature::GetCreatureLight(int bDynamic)
+CAurObject* CSWCCreature::GetCreatureLight(int bDynamic)
 {
     CExoLinkedListPosition pos = m_lstEffects.GetHeadPos();
     CSWCVisualEffectOnObject* pEffect = m_lstEffects.GetHead();
     while (pos) {
-        if (pEffect && pEffect->GetHardCodedEffectClass() == 4 && !pEffect->m_bExpired &&
-            pEffect->m_bActive && (!bDynamic || pEffect->m_bDynamic)) {
-            return pEffect->m_nLightColor;
+        if (pEffect && pEffect->GetType() == 4 && !pEffect->m_bC0 &&
+            pEffect->m_nE0 && (!bDynamic || pEffect->m_nD4)) {
+            return pEffect->m_pModel;
         }
         pEffect = m_lstEffects.GetNext(pos);
     }

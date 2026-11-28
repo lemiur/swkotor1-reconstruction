@@ -14,6 +14,7 @@ class CExoSoundSource;
 
 class CSWCVisualEffectOnObject {
 public:
+
     CSWCVisualEffectOnObject();                             // 0x006A09E0
     ~CSWCVisualEffectOnObject();                            // 0x006A1810
 
