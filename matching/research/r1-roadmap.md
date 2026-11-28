@@ -249,3 +249,16 @@ headers, gives the compiler one choice per unit, so it cannot reproduce
 that. The next step is to classify those call sites (wall-identifier):
 which callers kept the call, and whether their size or the inline budget
 explains it.
+
+Tested (mtools/untwin.py): collapsing each copy's twins into one member
+holds the gate in eleven copies, so those twins only forced what the
+compiler does anyway. It loses ten functions in the others. Example:
+CClientExoAppInternal::AddCreatureModelToIgnoreList (0x005F97E0) expands
+five of its six Add calls and calls the third (0x00444FE0) out of line.
+With one in-class Add, MSVC 7.0 expands fewer (416 bytes against 528);
+with __forceinline, it expands all six. So within one function the
+original's choice is not reproduced by a single member either way. A
+free inline helper would reproduce it, but the original has no such
+helper (CODE_RULES.md R17), so this stays a wall: the original source,
+the build flags, or the compiler's state for those objects differs from
+ours.
