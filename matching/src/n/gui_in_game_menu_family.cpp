@@ -1,6 +1,6 @@
 // CSWGuiInGameMenu callbacks and CSWGuiInGameMessages input/view switching
 // (swguiingame.o). Standalone minimal layouts; the panel base is 0x64 bytes.
-struct CSWGuiExtent { int left,top,width,height; CSWGuiExtent() {} CSWGuiExtent(int l,int t,int w,int h) { left=l; top=t; width=w; height=h; } };
+#include "shared/sw_gui_extent.h"
 class CSWGuiControl;
 class CSWGuiPanel;
 class CSWGuiManager { public: void PlayGuiSound(char nSound); }; // 0x0040A140

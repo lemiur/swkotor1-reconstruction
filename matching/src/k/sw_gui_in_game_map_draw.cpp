@@ -4,12 +4,7 @@
 
 #include "shared/vector.h"
 
-struct CSWGuiExtent {
-    int left;
-    int top;
-    int width;
-    int height;
-};
+#include "shared/sw_gui_extent.h"
 
 void AurGUIStartLayer();                            // 0x004591B0
 int AurGUISetupViewport(int x, int y, int w, int h, Vector* pColor, int n, float fAlpha); // 0x004592F0

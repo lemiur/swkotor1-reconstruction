@@ -6776,7 +6776,7 @@ address,name,status,diff_insns,file
 0x006252A0,CSWGuiMessageBox::ResetButtonMessage,MATCH,0,matching/src/n/gui_message_lifecycle_family.cpp
 0x006252F0,CSWGuiMessageBox::AddMessageLabel,MATCH,0,matching/src/n/gui_message_lifecycle_family.cpp
 0x006253A0,CSWGuiMessageBox::FixMessageLabel,MATCH,0,matching/src/n/gui_message_box_ctor.cpp
-0x006258F0,CSWGuiMessageBox::OnPanelAdded,NONMATCH,13,matching/src/n/gui_message_lifecycle_family.cpp
+0x006258F0,CSWGuiMessageBox::OnPanelAdded,NONMATCH,6,matching/src/n/gui_message_lifecycle_family.cpp
 0x00625A00,CSWGuiMessageBox::OnPanelRemoved,MATCH,0,matching/src/n/gui_message_lifecycle_family.cpp
 0x00625A40,CSWGuiControllerLossBox::OnAccept,MATCH,0,matching/src/n/gui_message_lifecycle_family.cpp
 0x00625A60,CSWGuiModalWarningBox::OnAccept,MATCH,0,matching/src/n/gui_message_lifecycle_family.cpp
@@ -8380,7 +8380,7 @@ address,name,status,diff_insns,file
 0x006A75E0,CSWGuiLetterbox::ResetFade,MATCH,0,matching/src/l/sw_gui_dialog.cpp
 0x006A7620,CSWGuiLetterbox::StartFade,MATCH,0,matching/src/l/sw_gui_dialog.cpp
 0x006A7680,CSWGuiLetterbox::Draw,MATCH,0,matching/src/l/sw_gui_dialog.cpp
-0x006A78C0,CSWGuiDialogTop::CSWGuiDialogTop,NONMATCH,22,matching/src/l/sw_gui_dialog_computer.cpp
+0x006A78C0,CSWGuiDialogTop::CSWGuiDialogTop,NONMATCH,17,matching/src/l/sw_gui_dialog_computer.cpp
 0x006A7AE0,CSWGuiDialogTop::SetReply,NONMATCH,6,matching/src/l/sw_gui_dialog.cpp
 0x006A7C20,CSWGuiDialogCinematic::~CSWGuiDialogCinematic,MATCH,0,matching/src/l/sw_gui_dialog.cpp
 0x006A7C90,CSWGuiDialog::SetSpeaker,MATCH,0,matching/src/l/sw_gui_dialog.cpp
@@ -8407,7 +8407,7 @@ address,name,status,diff_insns,file
 0x006A8B40,CSWGuiDialogCinematic::CSWGuiDialogCinematic,MATCH,0,matching/src/l/sw_gui_dialog_cinematic.cpp
 0x006A8DC0,??_GCSWGuiDialogCinematic@@UAEPAXI@Z,MATCH,0,matching/src/l/sw_gui_dialog.cpp
 0x006A8DE0,CSWGuiDialogCinematic::SetReplies,MATCH,0,matching/src/l/sw_gui_dialog.cpp
-0x006A8EB0,CSWGuiDialogComputer::CSWGuiDialogComputer,NONMATCH,44,matching/src/l/sw_gui_dialog_computer_ctor.cpp
+0x006A8EB0,CSWGuiDialogComputer::CSWGuiDialogComputer,NONMATCH,56,matching/src/l/sw_gui_dialog_computer_ctor.cpp
 0x006A94C0,??_GCSWGuiDialogComputer@@UAEPAXI@Z,MATCH,0,matching/src/l/sw_gui_dialog.cpp
 0x006A94E0,CSWGuiDialogComputer::SetReplies,MATCH,0,matching/src/l/sw_gui_dialog.cpp
 0x006A9520,CSWGuiDialogComputer::SetDialogMessage,MATCH,0,matching/src/l/sw_gui_dialog.cpp

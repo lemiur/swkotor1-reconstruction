@@ -17,20 +17,7 @@ struct CResStruct {
 
 class CResGFF;
 
-struct CSWGuiExtent {
-    int left;
-    int top;
-    int width;
-    int height;
-    CSWGuiExtent() { left = top = width = height = 0; }
-    CSWGuiExtent(int nLeft, int nTop, int nWidth, int nHeight)
-    {
-        left = nLeft;
-        top = nTop;
-        width = nWidth;
-        height = nHeight;
-    }
-};
+#include "shared/sw_gui_extent.h"
 
 template <class T>
 class CExoArrayList {

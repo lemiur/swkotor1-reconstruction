@@ -1,6 +1,6 @@
 // CSWGuiToolTipPanel (swguiingame.o, vtable 0x00750030): layout selection and
 // mouse-relative positioning. Standalone layout; label at +0x64.
-struct CSWGuiExtent { int left,top,width,height; };
+#include "shared/sw_gui_extent.h"
 class CSWGuiControl;
 #include "shared/exo_string.h"
 #include "shared/res_ref.h"

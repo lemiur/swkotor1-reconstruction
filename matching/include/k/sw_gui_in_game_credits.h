@@ -10,12 +10,7 @@
 
 #include "shared/vector.h"
 
-struct CSWGuiExtent {
-    int left;
-    int top;
-    int width;
-    int height;
-};
+#include "shared/sw_gui_extent.h"
 
 struct CSWGuiZeroExtent : public CSWGuiExtent {
     CSWGuiZeroExtent() { left = top = width = height = 0; }

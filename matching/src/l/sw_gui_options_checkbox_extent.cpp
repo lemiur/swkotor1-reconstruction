@@ -5,7 +5,7 @@
 // FUNCTION: SWKOTOR 0x006DE000
 void CSWGuiOptionsCheckbox::SetExtent(const CSWGuiExtent& extent)
 {
-    CSWGuiExtent box = {extent.left, extent.top + (extent.height - 25) / 2 + 2, 25, 25};
+    CSWGuiExtent box(extent.left, extent.top + (extent.height - 25) / 2 + 2, 25, 25);
     GetBorder().SetExtent(box);
     GetHilight().SetExtent(box);
     GetSelectedHilight().SetExtent(box);

@@ -1,11 +1,6 @@
 // CSWGuiPanel::GetLocalMouseCoords (pilot group 2).
 
-struct CSWGuiExtent {
-    int left;
-    int top;
-    int width;
-    int height;
-};
+#include "shared/sw_gui_extent.h"
 
 class CSWGuiManager {
 public:

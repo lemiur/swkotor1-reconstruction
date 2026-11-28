@@ -111,7 +111,7 @@ CSWGuiDialogTop::CSWGuiDialogTop(CSWGuiManager* pManager, const CResRef& cFont, 
     {
         CExoString sEmpty("");
         CSWGuiTextParams cText(sEmpty, cFont, vColor, 0x22, 1.0f);
-        CSWGuiExtent cStyle = {0, 0, m_extent.width, m_extent.height};
+        CSWGuiExtent cStyle(0, 0, m_extent.width, m_extent.height);
         pLabel->SetStyle(cStyle, &cText,
                          &CSWGuiBorderParams(CResRef(), CResRef(), CResRef(), 0, 0, 1.0f,
                                              Vector(1.0f, 1.0f, 1.0f), 0),

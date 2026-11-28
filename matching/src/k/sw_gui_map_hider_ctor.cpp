@@ -8,19 +8,7 @@
 
 #include "shared/vector.h"
 
-struct CSWGuiExtent {
-    CSWGuiExtent(int nLeft, int nTop, int nWidth, int nHeight)
-    {
-        left = nLeft;
-        top = nTop;
-        width = nWidth;
-        height = nHeight;
-    }
-    int left;
-    int top;
-    int width;
-    int height;
-};
+#include "shared/sw_gui_extent.h"
 
 
 #include "shared/exo_linked_list.h"

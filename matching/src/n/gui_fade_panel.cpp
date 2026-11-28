@@ -2,7 +2,7 @@
 // fade panel. Standalone layout; +0x4C alpha and +0x50 colour belong to the
 // CSWGuiPanel base (SetAlpha 0x00404B00).
 #include "shared/vector.h"
-struct CSWGuiExtent { int left,top,width,height; };
+#include "shared/sw_gui_extent.h"
 class CSWGuiControl;
 #include "shared/exo_string.h"
 #include "shared/res_ref.h"

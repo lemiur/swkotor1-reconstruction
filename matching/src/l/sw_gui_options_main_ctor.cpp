@@ -5,7 +5,6 @@
 CSWGuiOptionsMain::CSWGuiOptionsMain(CSWGuiManager* pManager)
     : CSWGuiPanel(pManager)
 {
-    CSWGuiExtent extent;
     int i;
     StartLoadFromLayout("optionsmain");
     InitControl(&m_control_C3C, "LBL_TITLE", 1);
@@ -21,6 +20,7 @@ CSWGuiOptionsMain::CSWGuiOptionsMain(CSWGuiManager* pManager)
     m_control_64[3].m_n58 = 0xbb8a;
     m_control_64[4].m_n58 = 0xbb8c;
     InitControl(&m_control_D7C, "BTN_BACK", 1);
+    CSWGuiExtent extent;
     for (i = 0; i < 6; i++) {
         extent = m_control_64[i].m_extent;
         extent.top += 0x14;

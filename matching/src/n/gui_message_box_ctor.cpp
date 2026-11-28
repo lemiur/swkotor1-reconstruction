@@ -1,9 +1,6 @@
 // CSWGuiMessageBox constructor (swguiingame.o, vtable 0x0074FDB0, 0x984
 // bytes). Standalone layout matching gui_message_lifecycle_family.cpp.
-struct CSWGuiExtent {
-    int left,top,width,height;
-    CSWGuiExtent() { left = top = width = height = 0; }
-};
+#include "shared/sw_gui_extent.h"
 class CSWGuiControl;
 class CSWGuiPanel;
 class CSWGuiManager;

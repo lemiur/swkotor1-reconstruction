@@ -28,7 +28,7 @@ CSWGuiDialogCinematic::CSWGuiDialogCinematic(CSWGuiManager* pManager)
     CSWGuiListBox* pReplies = &m_lbReplies;
     for (int i = 0; i < 20; i++) {
         int nWidth = pReplies->m_nAreaWidth - 2 * pReplies->m_nPadding;
-        CSWGuiExtent cReply = {0, 0, nWidth, 20};
+        CSWGuiExtent cReply(0, 0, nWidth, 20);
         m_aReplies[i].CopyStyle(cReply, pProto, 1.0f);
         m_aReplies[i].AddEvent(0, this, (void (CSWGuiPanel::*)(CSWGuiControl*))&CSWGuiDialog::ResetReplyColor);
         m_aReplies[i].AddEvent(1, this, (void (CSWGuiPanel::*)(CSWGuiControl*))&CSWGuiDialog::SetReplyColor);

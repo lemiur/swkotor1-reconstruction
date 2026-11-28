@@ -121,12 +121,7 @@ public:
 CAurObject* NewCAurObject(const char* szModel, const char* szName, int a, int b);  // 0x00449CC0
 
 // Screen extent (same layout as worker D's CSWGuiExtent).
-struct CSWGuiExtent {
-    int left;
-    int top;
-    int width;
-    int height;
-};
+#include "shared/sw_gui_extent.h"
 
 CSWGuiExtent UnionExtents(const CSWGuiExtent& a, const CSWGuiExtent& b);   // 0x0040A520
 

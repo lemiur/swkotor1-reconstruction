@@ -1,5 +1,5 @@
 // Native message-box controls, text, and panel lifetime. Standalone layout.
-struct CSWGuiExtent { int left,top,width,height; };
+#include "shared/sw_gui_extent.h"
 class CSWGuiControl;
 #include "shared/exo_string.h"
 class CSWGuiManager;

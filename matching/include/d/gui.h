@@ -87,13 +87,7 @@ public:
     int pad_0x04;
 };
 
-struct CSWGuiExtent {
-    int left;
-    int top;
-    int width;
-    int height;
-    void Load(CResGFF* pGFF, CResStruct* pStruct);
-};
+#include "shared/sw_gui_extent.h"
 
 class CSWGuiControl;
 class CSWGuiManager;
@@ -102,7 +96,7 @@ class CSWGuiPanel;
 // vtable 0x0073df20 (slots 0x00-0x30).
 class CSWGuiObject {
 public:
-    CSWGuiObject() { m_extent.left = m_extent.top = m_extent.width = m_extent.height = 0; }
+    CSWGuiObject() {}
     virtual ~CSWGuiObject();                                    // 0x00 (0x00409e80)
     virtual void SetExtent(const CSWGuiExtent& extent);         // 0x04 (0x00409e90)
     virtual void SetActiveControl(CSWGuiControl* pControl, int bSound); // 0x08 (0x005b5e90)

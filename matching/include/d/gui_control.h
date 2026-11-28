@@ -44,14 +44,7 @@ public:
     T& operator[](int i) { return element[i]; }
 };
 
-struct CSWGuiExtent {
-    int left;
-    int top;
-    int width;
-    int height;
-    CSWGuiExtent() { left = top = width = height = 0; }
-    void Load(CResGFF* pGFF, CResStruct* pStruct);  // 0x00409dc0
-};
+#include "shared/sw_gui_extent.h"
 
 class CSWGuiControl;
 class CSWGuiListBox;

@@ -12,12 +12,7 @@
 
 #include "shared/vector.h"
 
-struct CSWGuiExtent {
-    int left;
-    int top;
-    int width;
-    int height;
-};
+#include "shared/sw_gui_extent.h"
 
 // AurGUI layer helpers (cdecl).
 void AurGUIStartLayer();                            // 0x004591B0

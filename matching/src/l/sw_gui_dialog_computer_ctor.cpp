@@ -54,7 +54,7 @@ CSWGuiDialogComputer::CSWGuiDialogComputer(CSWGuiManager* pManager)
     m_aEntries[1].m_lblA.m_cBorder.SetFillImage(pSkill->m_sIcon, 0);
     CSWGuiControl* pProto = m_lbReplies.m_pProtoItem;
     for (int j = 0; j < 20; j++) {
-        CSWGuiExtent cReply = {0, 0, m_lbReplies.m_nAreaWidth - 2 * m_lbReplies.m_nPadding, 20};
+        CSWGuiExtent cReply(0, 0, m_lbReplies.m_nAreaWidth - 2 * m_lbReplies.m_nPadding, 20);
         m_aReplies[j].CopyStyle(cReply, pProto, 1.0f);
         m_aReplies[j].AddEvent(0, this, (void (CSWGuiPanel::*)(CSWGuiControl*))&CSWGuiDialog::ResetReplyColor);
         m_aReplies[j].AddEvent(1, this, (void (CSWGuiPanel::*)(CSWGuiControl*))&CSWGuiDialog::SetReplyColor);

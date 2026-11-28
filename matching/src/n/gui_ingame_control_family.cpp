@@ -3,7 +3,7 @@
 class CExoString;
 #include "shared/vector.h"
 struct CSWPlaceableCamera { char m_data[0x30]; };
-struct CSWGuiExtent { int left,top,width,height; };
+#include "shared/sw_gui_extent.h"
 class CSWGuiPanel {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();

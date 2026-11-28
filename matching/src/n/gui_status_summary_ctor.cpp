@@ -1,7 +1,7 @@
 // CSWGuiStatusSummary constructor (swguiingame.o, vtable 0x0074FF68,
 // 0x1B44 bytes). Standalone layout: summary record +0x64, nine icon labels
 // +0x300, nine description labels +0xE40, OK button +0x1980.
-struct CSWGuiExtent { int left,top,width,height; };
+#include "shared/sw_gui_extent.h"
 class CSWGuiControl;
 class CSWGuiPanel;
 class CSWGuiManager;
