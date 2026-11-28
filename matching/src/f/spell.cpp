@@ -20,11 +20,7 @@ public:
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0xd8];
-    C2DA *m_pForceAdjust;            // +0xd8
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:

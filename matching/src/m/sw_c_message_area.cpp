@@ -11,11 +11,7 @@
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0x18];
-    C2DA* m_pLoadScreens;                           // 0x18 (descriptive)
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
@@ -161,11 +157,11 @@ int CSWCMessage::HandleServerToPlayerArea(unsigned char nMinor)
         {
             CExoString sResRef;
             if (!nLoadScreen) {
-                nLoadScreen = rand() % (g_pRules->m_p2DArrays->m_pLoadScreens->m_nNumRows - 2) + 2;
+                nLoadScreen = rand() % (g_pRules->m_p2DArrays->m_pAreaTransition->m_nNumRows - 2) + 2;
             }
             if (nLoadScreen != 1) {
                 CExoString sColumn("BMPResRef");
-                g_pRules->m_p2DArrays->m_pLoadScreens->GetCExoStringEntry(nLoadScreen, sColumn, &sResRef);
+                g_pRules->m_p2DArrays->m_pAreaTransition->GetCExoStringEntry(nLoadScreen, sColumn, &sResRef);
             }
             pLoadScreen = g_pAppManager->m_pClientExoApp->m_pInternal->ShowLoadScreen(
                 2, (nLoadScreen == 1 ? sImage : sResRef).CStr(), 1);

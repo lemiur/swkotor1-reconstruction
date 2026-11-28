@@ -4,32 +4,7 @@
 
 #include "b/res_gff.h"
 
-class CTwoDimArrays {
-public:
-    C2DA* GetIPRPCostTable(unsigned char nTable);           // 0x005C49A0
-    C2DA* GetIPRPDamageCost() { return m_pIPRPDamageCost; }
-    C2DA* GetIPRPOnHit() { return m_pIPRPOnHit; }
-    C2DA* GetItemValue() { return m_pItemValue; }
-
-    C2DA* GetDifficultyOptions() { return m_pDifficultyOptions; }
-    C2DA* GetAppearanceTable() { return m_pAppearanceTable; }
-
-    char pad_0x0[0xc];
-    C2DA* m_pAppearanceTable;   // 0xc (appearance.2da)
-    char pad_0x10[0x7c - 0x10];
-    C2DA* m_pDifficultyOptions; // 0x7c (MULTIPLIER; name guessed)
-    char pad_0x80[0xb0 - 0x80];
-    C2DA* m_pIPRPDamageCost;    // 0xb0 (NumDice / Die)
-    char pad_0xb4[0xcc - 0xb4];
-    C2DA* m_pIPRPOnHit;         // 0xcc (EffectChance / DurationRounds)
-    char pad_0xd0[0xe0 - 0xd0];
-    C2DA* m_pRepute;            // 0xe0
-    char pad_0xe4[0x8];
-    C2DA* m_pPlotXP;            // 0xec
-    C2DA* m_pPercentXP;         // 0xf0
-    char pad_0xf4[0x114 - 0xf4];
-    C2DA* m_pItemValue;         // 0x114 (MAXSINGLEITEMVALUE)
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWSpell {
 public:

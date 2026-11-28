@@ -5,12 +5,7 @@
 #include "shared/exo_string.h"
 #include "shared/res_ref.h"
 #include "shared/two_da.h"
-class CTwoDimArrays { public: char pad_000[0xc]; C2DA* m_pAppearance;
- char pad_010[0x8c-0x10]; C2DA* m_pTraps;
- char pad_090[0xd4-0x90]; C2DA* m_pBodyBag;
- C2DA* GetAppearance() { return m_pAppearance; }
- C2DA* GetTraps() { return m_pTraps; }
- C2DA* GetBodyBag() { return m_pBodyBag; } };
+#include "shared/two_dim_arrays.h"
 class CSWBaseItem { public: char pad_000[0x18]; unsigned char m_nModelType; char pad_019[0x48-0x19]; void* m_pModelHook; };
 class CSWBaseItemArray { public: CSWBaseItem* GetBaseItem(int); };
 class CSWRules { public: char pad_000[0x34]; CSWBaseItemArray* m_pBaseItemArray; char pad_038[0xb8-0x38]; CTwoDimArrays* m_p2DArrays;

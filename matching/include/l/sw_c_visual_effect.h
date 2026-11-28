@@ -92,14 +92,7 @@ public:
 
 #include "shared/globals.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0xc];
-    C2DA* m_pAppearanceTable;                       // 0x0c
-    char pad_0x10[0x88 - 0x10];
-    C2DA* m_pVisualEffectTable;                     // 0x88
-    C2DA* GetVisualEffectTable() { return m_pVisualEffectTable; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:

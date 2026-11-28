@@ -661,7 +661,7 @@ int CSWPartyTable::AddNPC(int nNPC, CSWSCreature* pCreature)
     TransferInventory(pCreature);
     float fFactor = 1.0f;
     int nPercent = 0;
-    C2DA* pPercentXP = g_pRules->m_p2DArrays->m_pPercentXP;
+    C2DA* pPercentXP = g_pRules->m_p2DArrays->m_pNPC;
     int bFound = pPercentXP->GetINTEntry(nNPC, "PercentXP", &nPercent);
     if (bFound && nPercent) {
         fFactor = nPercent * 0.01f;
@@ -728,7 +728,7 @@ unsigned long CSWPartyTable::SpawnNPC(int nNPC, int bUsePosition, const Vector* 
     pCreature->SetOrientation(vOrientation);
     float fFactor = 1.0f;
     int nPercent;
-    if (g_pRules->m_p2DArrays->m_pPercentXP->GetINTEntry(nNPC, "PercentXP", &nPercent) && nPercent) {
+    if (g_pRules->m_p2DArrays->m_pNPC->GetINTEntry(nNPC, "PercentXP", &nPercent) && nPercent) {
         fFactor = nPercent * 0.01f;
     }
     int nPartyXP = m_nF8;

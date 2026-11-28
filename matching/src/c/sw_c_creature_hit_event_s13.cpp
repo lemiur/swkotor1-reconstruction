@@ -19,10 +19,7 @@ public:
 
 #include "shared/two_da.h"
 
-struct CTwoDimArrays {
-    char pad_0x0[0xc];
-    C2DA* m_pAppearanceTable;                       // 0x0c
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
@@ -186,7 +183,7 @@ void HitEvent(void*, char*, CSWCCombatAttackData* pData)
         {
             CExoString sColumn("ABORTONPARRY");
             unsigned short nRow = pAttacker->GetAppearanceType();
-            C2DA* pTable = g_pRules->m_p2DArrays->m_pAppearanceTable;
+            C2DA* pTable = g_pRules->m_p2DArrays->m_pAppearance;
             pTable->GetINTEntry(nRow, sColumn, &bAbort);
         }
         if (bAbort) {

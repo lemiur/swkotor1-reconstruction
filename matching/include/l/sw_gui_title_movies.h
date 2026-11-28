@@ -119,12 +119,7 @@ public:
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    C2DA* GetMovies() { return m_pMovies; }
-    char pad_0x0[0x11c];
-    C2DA* m_pMovies;                                // 0x11c movies.2da (c names it m_pTexturePacks)
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:

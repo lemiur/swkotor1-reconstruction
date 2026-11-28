@@ -13,12 +13,7 @@
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0x30];
-    C2DA* m_pIPRPEnhancementTable;          // 0x30: attack/enhancement bonus "Value"
-    C2DA* GetIPRPCostTable(unsigned char nTable);
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWBaseItem {
 public:

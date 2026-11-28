@@ -1,11 +1,7 @@
 // Native CSWRules shutdown: release rule tables and their element arrays.
 #include "b/exo_string.h"
 
-class CTwoDimArrays {
-public:
-    ~CTwoDimArrays();                                       // 0x005BFCC0
-    void UnLoad2DArrays();                                  // 0x005C5070
-};
+#include "shared/two_dim_arrays.h"
 class CSWBaseItemArray { public: ~CSWBaseItemArray(); };    // 0x005B4730
 class CSWSpellArray { public: ~CSWSpellArray(); };          // 0x0059B9E0
 class CSWFeat {

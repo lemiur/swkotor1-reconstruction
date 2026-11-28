@@ -8,23 +8,7 @@
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0xc];
-    C2DA* m_pAppearanceTable;                       // 0x0c
-    C2DA* GetAppearanceTable() { return m_pAppearanceTable; }
-    char pad_0x10[0x68 - 0x10];
-    C2DA* m_pKeymapTable;                           // 0x68
-    C2DA* m_pBindableKeysTable;                     // 0x6c
-    char pad_0x70[0xc];
-    C2DA* m_pDifficultyTable;                       // 0x7c (difficultyopt)
-    char pad_0x80[0x98];
-    C2DA* m_pTutorialTable;                         // 0x118
-    C2DA* GetTutorialTable() { return m_pTutorialTable; }
-    C2DA* GetKeymapTable() { return m_pKeymapTable; }
-    C2DA* GetBindableKeysTable() { return m_pBindableKeysTable; }
-    C2DA* GetDifficultyTable() { return m_pDifficultyTable; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWSpellArray;
 class CSWFeat;

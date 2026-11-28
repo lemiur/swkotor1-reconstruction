@@ -7,11 +7,7 @@
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0xf4];
-    C2DA* m_pSpells;                                // 0xf4 (spells.2da)
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:

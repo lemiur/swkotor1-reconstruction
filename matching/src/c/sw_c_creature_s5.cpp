@@ -39,13 +39,7 @@ public:
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0x60];
-    C2DA* m_pWeaponSounds;                          // 0x60
-
-    C2DA* GetWeaponSounds() { return m_pWeaponSounds; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:

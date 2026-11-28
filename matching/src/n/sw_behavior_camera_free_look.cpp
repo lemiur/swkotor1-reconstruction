@@ -6,7 +6,7 @@
 void CSWCameraFreeLook::UpdateCamraStyle()
 {
     CTwoDimArrays* p2DArrays = g_pRules->m_p2DArrays;
-    C2DA* pTable = p2DArrays->m_pCameraStyles;
+    C2DA* pTable = p2DArrays->m_pCameraStyle;
     if (!pTable) {
         m_fRotateSpeed = 60.0f;
         m_fTiltSpeed = 60.0f;

@@ -7,13 +7,7 @@
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0x38];
-    C2DA* m_pPortraits;                             // 0x38
-
-    C2DA* GetPortraits() { return m_pPortraits; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:

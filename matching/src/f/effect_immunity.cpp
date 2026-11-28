@@ -10,11 +10,7 @@ public:
     int array_size;
 };
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0xdc];
-    C2DA *m_pImmunity2DA;            // +0xdc
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
@@ -126,7 +122,7 @@ int CSWSCreatureStats::GetEffectLinkImmunity(CGameEffect *pEffect)
         if (nColumn) {
             for (int nRow = 0; nRow < IMMUNITY_TYPE_COUNT; nRow++) {
                 int bSet;
-                C2DA *p2DA = g_pRules->Get2DArrays()->m_pImmunity2DA;
+                C2DA *p2DA = g_pRules->Get2DArrays()->m_pGameEffects;
                 p2DA->GetINTEntry(nColumn, nRow + 1, &bSet);
                 if (bSet) {
                     bImmune = GetEffectImmunity(nRow, 0);

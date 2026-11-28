@@ -138,7 +138,7 @@ class CSWPortrait {
 public: char data[16]; CSWPortrait(); ~CSWPortrait(); int SetPortraitId(unsigned short); CResRef GetPortrait(unsigned char);
 };
 #include "shared/two_da.h"
-class CTwoDimArrays { public: char pad_0x0[0x3c]; C2DA* m_pAnimations; };
+#include "shared/two_dim_arrays.h"
 class CSWRules { public: char pad_0x0[0xb8]; CTwoDimArrays* m_p2DArrays; };
 #include "shared/globals.h"
 class CSWCModule;

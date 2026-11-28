@@ -15,12 +15,7 @@
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0x3c];
-    C2DA* m_pAnimations;                            // +0x3C
-    C2DA* m_pDialogAnimations;                      // +0x40
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:

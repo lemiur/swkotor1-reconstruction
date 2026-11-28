@@ -6,10 +6,7 @@
 
 #include "shared/two_da.h"
 
-struct CTwoDimArrays {
-    char pad_0x0[0xc];
-    C2DA* m_pAppearanceTable;                       // 0x0c
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
@@ -131,7 +128,7 @@ void CSWCCreature::ClientServerSyncHandler_Position(const Vector& v, unsigned lo
     float fRate;
     if (AnimationWalk(nAnimation)) {
         fRate = m_fWalkRate;
-        g_pRules->m_p2DArrays->m_pAppearanceTable->GetFLOATEntry(
+        g_pRules->m_p2DArrays->m_pAppearance->GetFLOATEntry(
             m_pAppearance->m_nAppearanceType, g_nAppearanceCol_WALKDIST, &fDistance);
     } else if (AnimationRun(nAnimation)) {
         fRate = m_fRunRate;
@@ -140,7 +137,7 @@ void CSWCCreature::ClientServerSyncHandler_Position(const Vector& v, unsigned lo
         } else {
             GetAnimationBase()->m_bRunLooksAwful = 0;
         }
-        g_pRules->m_p2DArrays->m_pAppearanceTable->GetFLOATEntry(
+        g_pRules->m_p2DArrays->m_pAppearance->GetFLOATEntry(
             m_pAppearance->m_nAppearanceType, g_nAppearanceCol_RUNDIST, &fDistance);
     }
     fDistance *= 1000.0f;
@@ -157,7 +154,7 @@ void CSWCCreature::ClientServerSyncHandler_Position(const Vector& v, unsigned lo
     }
     if (fDelta < 0.5f && nAnimation == 0x2714) {
         float fLength = m_pAnimationBase->GetAnimationLength(m_nBA);
-        g_pRules->m_p2DArrays->m_pAppearanceTable->GetFLOATEntry(
+        g_pRules->m_p2DArrays->m_pAppearance->GetFLOATEntry(
             m_pAppearance->m_nAppearanceType, g_nAppearanceCol_WALKDIST, &fDistance);
         fDistance *= 1000.0f;
         if (fLength != 0.0f && fDistance != 0.0f) {
@@ -176,7 +173,7 @@ void CSWCCreature::ClientServerSyncHandler_Position(const Vector& v, unsigned lo
     } else {
         if (m_pAnimationBase->m_bRunLooksAwful == 1) {
             float fLength = m_pAnimationBase->GetAnimationLength(m_nBA);
-            g_pRules->m_p2DArrays->m_pAppearanceTable->GetFLOATEntry(
+            g_pRules->m_p2DArrays->m_pAppearance->GetFLOATEntry(
                 m_pAppearance->m_nAppearanceType, g_nAppearanceCol_WALKDIST, &fDistance);
             fDistance *= 1000.0f;
             if (fLength != 0.0f && fDistance != 0.0f) {

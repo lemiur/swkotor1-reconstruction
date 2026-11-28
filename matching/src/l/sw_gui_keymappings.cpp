@@ -98,7 +98,7 @@ void CSWGuiKeyMapButton::ResetToDefault()
     bool bFailed;
     {
         CExoString sColumn("Language0");
-        bFailed = g_pRules->Get2DArrays()->m_pKeymapTable->GetINTEntry(GetActionId(m_nId, m_nType),
+        bFailed = g_pRules->Get2DArrays()->m_pKeymap->GetINTEntry(GetActionId(m_nId, m_nType),
                                                                       sColumn, &nKey) == 0;
     }
     if (!bFailed) {

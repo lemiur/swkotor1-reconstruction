@@ -6,12 +6,7 @@
 extern "C" void* memset(void* pDest, int nValue, unsigned int nCount);
 #pragma intrinsic(memset)
 
-class CTwoDimArrays {
-public:
-    CTwoDimArrays();                                        // 0x005BFB60
-    int Load2DArrays();                                     // 0x005C4C20
-    char pad_0x0[0x12c];
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWSpellArray {
 public:

@@ -12,7 +12,7 @@ CSWBehaviorCameraCombat::CSWBehaviorCameraCombat(Gob* pGob)
     m_fTurn = 0.0f;
     m_fTurnAccel = 0.0f;
     CTwoDimArrays* p2DArrays = g_pRules->m_p2DArrays;
-    C2DA* pTable = p2DArrays->m_pCameraStyles;
+    C2DA* pTable = p2DArrays->m_pCameraStyle;
     float fViewAngle;
     {
         CExoString sColumn("DISTANCE");

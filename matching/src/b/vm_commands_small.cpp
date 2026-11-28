@@ -926,10 +926,10 @@ int CSWVirtualMachineCommands::ExecuteCommandDuplicateHeadAppearance(int nComman
     if (pTarget && pSource) {
         int nHead;
         if (pSource->m_cAppearance.m_n1C) {
-            g_pRules->m_p2DArrays->GetAppearanceTable()->GetINTEntry(pSource->m_cAppearance.m_nAppearance,
+            g_pRules->m_p2DArrays->GetAppearance()->GetINTEntry(pSource->m_cAppearance.m_nAppearance,
                                                                      CExoString("BACKUPHEAD"), &nHead);
         } else {
-            g_pRules->m_p2DArrays->GetAppearanceTable()->GetINTEntry(pSource->m_cAppearance.m_nAppearance,
+            g_pRules->m_p2DArrays->GetAppearance()->GetINTEntry(pSource->m_cAppearance.m_nAppearance,
                                                                      CExoString("NORMALHEAD"), &nHead);
         }
         pTarget->m_cAppearance.m_n20 = (unsigned char)nHead;

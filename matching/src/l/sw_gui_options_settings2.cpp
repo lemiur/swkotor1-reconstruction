@@ -160,14 +160,14 @@ void CSWGuiOptionsSoundAdvanced::SetUpOptions()
 void CSWGuiInGameGameplay::SetDifficultyText()
 {
     int nStrRef;
-    if (g_pRules->Get2DArrays()->GetDifficultyTable()->GetINTEntry(m_nDifficulty, "NAME", &nStrRef)) {
+    if (g_pRules->Get2DArrays()->GetDifficultyOptions()->GetINTEntry(m_nDifficulty, "NAME", &nStrRef)) {
         m_control_CD4.m_cTextParams.SetStrRef(nStrRef);
     }
     ShowControl(&m_control_105C);
     ShowControl(&m_control_E98);
     if (m_nDifficulty == 0) {
         HideControl(&m_control_105C);
-    } else if (m_nDifficulty == g_pRules->Get2DArrays()->GetDifficultyTable()->m_nNumRows - 2) {
+    } else if (m_nDifficulty == g_pRules->Get2DArrays()->GetDifficultyOptions()->m_nNumRows - 2) {
         HideControl(&m_control_E98);
     }
 }

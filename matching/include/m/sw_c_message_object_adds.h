@@ -4,14 +4,7 @@
 #include "shared/exo_string.h"
 #include "shared/res_ref.h"
 #include "shared/two_da.h"
-class CTwoDimArrays { public:
- char pad_000[0x24]; C2DA *m_pGenericDoors,*m_pDoors,*m_pPlaceables;
- char pad_030[0x8c-0x30]; C2DA* m_pTraps;
- C2DA* GetGenericDoors() { return m_pGenericDoors; }
- C2DA* GetDoors() { return m_pDoors; }
- C2DA* GetPlaceables() { return m_pPlaceables; }
- C2DA* GetTraps() { return m_pTraps; }
-};
+#include "shared/two_dim_arrays.h"
 class CSWRules { public: char pad_000[0xb8]; CTwoDimArrays* m_p2DArrays;
  CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
 };

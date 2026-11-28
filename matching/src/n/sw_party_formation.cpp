@@ -68,13 +68,13 @@ float CSWParty::GetFollowRange()
     switch (nState) {
     case 0: {
         CExoString sColumn("PrimaryRange");
-        C2DA* pTable = g_pRules->m_p2DArrays->m_pPartyAI;
+        C2DA* pTable = g_pRules->m_p2DArrays->m_pRanges;
         pTable->GetFLOATEntry(0xE, sColumn, &fRange);
         break;
     }
     case 1: {
         CExoString sColumn("PrimaryRange");
-        C2DA* pTable = g_pRules->m_p2DArrays->m_pPartyAI;
+        C2DA* pTable = g_pRules->m_p2DArrays->m_pRanges;
         pTable->GetFLOATEntry(0xF, sColumn, &fRange);
         break;
     }

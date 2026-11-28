@@ -62,7 +62,7 @@ void CSWCameraOnAStick::SetCameraStyle(int nStyle)
     if (m_nStyle == nStyle)
         return;
     CTwoDimArrays* p2DArrays = g_pRules->m_p2DArrays;
-    C2DA* pTable = p2DArrays->m_pCameraStyles;
+    C2DA* pTable = p2DArrays->m_pCameraStyle;
     if (!pTable) {
         m_nStyle = -1;
         m_fDist = 6.25f;

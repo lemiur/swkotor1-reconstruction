@@ -684,10 +684,10 @@ void CSWCVisualEffectOnObject::ApplyChunk(unsigned short nEffect)
         vPosition += vOffset;
     }
     CExoString sBloodColor;
-    g_pRules->Get2DArrays()->m_pAppearanceTable->GetCExoStringEntry(
+    g_pRules->Get2DArrays()->m_pAppearance->GetCExoStringEntry(
         pCreature->GetAppearanceType(), "bloodcolr", &sBloodColor);
     int nSize;
-    g_pRules->Get2DArrays()->m_pAppearanceTable->GetINTEntry(
+    g_pRules->Get2DArrays()->m_pAppearance->GetINTEntry(
         pCreature->GetAppearanceType(), g_nAppearanceCol_SIZECATEGORY, &nSize);
 }
 

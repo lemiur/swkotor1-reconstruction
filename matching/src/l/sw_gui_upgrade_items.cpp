@@ -262,11 +262,11 @@ void CSWGuiUpgrade::GetArmorModelAndTextureResRef(int nRow, int nModelVariation,
         nTexture = nTextureVariation;
     }
     szTexture[3] = szModel[5] = 'A' - 1 + nModelVariation;
-    bool bFailed = g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(nRow, szModel, pModel) == 0;
+    bool bFailed = g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(nRow, szModel, pModel) == 0;
     if (bFailed) {
         *pModel = "";
     }
-    if (g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(nRow, szTexture, pTexture)) {
+    if (g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(nRow, szTexture, pTexture)) {
         pTexture->Format("%s%02d", pTexture->CStr(), nTexture);
         {
             CResRef cTexture(*pTexture);

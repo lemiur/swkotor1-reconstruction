@@ -59,21 +59,7 @@ public:
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0xc];
-    C2DA* m_pAppearance;                            // 0x0c
-    char pad_0x10[0x14 - 0x10];
-    C2DA* m_pSurfaceMaterial;                       // 0x14
-    char pad_0x18[0x58 - 0x18];
-    C2DA* m_pFootstepSounds;                        // 0x58
-    C2DA* m_pAppearanceSoundSet;                               // 0x5c
-
-    C2DA* GetAppearanceTable() { return m_pAppearance; }
-    C2DA* GetFootstepSounds() { return m_pFootstepSounds; }
-    C2DA* GetSurfaceMaterial() { return m_pSurfaceMaterial; }
-    C2DA* GetAppearanceSoundSet() { return m_pAppearanceSoundSet; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
@@ -417,7 +403,7 @@ void HitGroundEvent(CAurObject* pObject, char* sEvent, void* pUserData)
         return;
     }
     int nRow;
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetINTEntry(pCreature->GetAppearanceType(), g_nAppearanceCol_SoundAppType, &nRow);
+    g_pRules->Get2DArrays()->GetAppearance()->GetINTEntry(pCreature->GetAppearanceType(), g_nAppearanceCol_SoundAppType, &nRow);
     int nSurface = 0;
     if (pCreature->m_pArea) {
         nSurface = pCreature->m_pArea->GetSurfaceMaterial(pCreature->m_vPosition);
@@ -561,7 +547,7 @@ void CSWCCreature::PlayFootstep()
         return;
     }
     int nRow;
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetINTEntry(GetAppearanceType(), g_nAppearanceCol_FootstepType, &nRow);
+    g_pRules->Get2DArrays()->GetAppearance()->GetINTEntry(GetAppearanceType(), g_nAppearanceCol_FootstepType, &nRow);
     if (g_pRules->Get2DArrays()->GetFootstepSounds()->GetCExoStringEntry(nRow, g_nFootstepRollingColumn, &sSound)) {
         return;
     }
@@ -581,7 +567,7 @@ void CSWCCreature::PlayFootstep()
         nGroup = 19;
     } else {
         int nSize;
-        g_pRules->Get2DArrays()->GetAppearanceTable()->GetINTEntry(GetAppearanceType(), g_nAppearanceCol_SIZECATEGORY, &nSize);
+        g_pRules->Get2DArrays()->GetAppearance()->GetINTEntry(GetAppearanceType(), g_nAppearanceCol_SIZECATEGORY, &nSize);
         if (nSize == 1 || nSize == 2 || nSize == 3) {
             nGroup = 20;
         } else {
@@ -631,7 +617,7 @@ int CSWCCreature::LookAt(unsigned long oidTarget, float fRange)
         return 0;
     }
     int bHeadTrack;
-    if (!g_pRules->Get2DArrays()->GetAppearanceTable()->GetINTEntry(GetAppearanceType(), g_nAppearanceCol_HEADTRACK, &bHeadTrack)) {
+    if (!g_pRules->Get2DArrays()->GetAppearance()->GetINTEntry(GetAppearanceType(), g_nAppearanceCol_HEADTRACK, &bHeadTrack)) {
         bHeadTrack = 0;
     }
     if (bHeadTrack && oidTarget != OBJECT_INVALID) {
@@ -649,7 +635,7 @@ int CSWCCreature::LookAt(unsigned long oidTarget, float fRange)
         }
         if (g_sLookAtBoneOverride != "") {
             sBone = g_sLookAtBoneOverride;
-        } else if (!g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(GetAppearanceType(), g_nAppearanceCol_HEADBONE, &sBone)) {
+        } else if (!g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(GetAppearanceType(), g_nAppearanceCol_HEADBONE, &sBone)) {
             sBone = "hturn_g";
         }
         float fHorizontal = GetHeadTurnHorizontal();

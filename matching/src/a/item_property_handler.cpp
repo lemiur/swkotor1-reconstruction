@@ -1099,7 +1099,7 @@ int CSWSItemPropertyHandler::RemoveAttackBonus(CSWSItem* pItem, CSWItemProperty*
     {
         CExoString sColumn("Value");
         unsigned short nRow = pProperty->m_nCostTableValue;
-        C2DA* pTable = g_pRules->Get2DArrays()->m_pIPRPEnhancementTable;
+        C2DA* pTable = g_pRules->Get2DArrays()->m_pIPRPMelee;
         pTable->GetINTEntry(nRow, sColumn, &nValue);
     }
     int i = pCreature->m_pStats->m_nAttackEffectStart;
@@ -1166,7 +1166,7 @@ int CSWSItemPropertyHandler::RemoveEnhancementBonus(CSWSItem* pItem, CSWItemProp
     {
         CExoString sColumn("Value");
         unsigned short nRow = pProperty->m_nCostTableValue;
-        C2DA* pTable = g_pRules->Get2DArrays()->m_pIPRPEnhancementTable;
+        C2DA* pTable = g_pRules->Get2DArrays()->m_pIPRPMelee;
         pTable->GetINTEntry(nRow, sColumn, &nValue);
     }
     int i = pCreature->m_pStats->m_nAttackEffectStart;
@@ -1286,7 +1286,7 @@ int CSWSItemPropertyHandler::ApplyAttackBonus(CSWSItem* pItem, CSWItemProperty* 
     {
         CExoString sColumn("Value");
         unsigned short nRow = pProperty->m_nCostTableValue;
-        C2DA* pTable = g_pRules->Get2DArrays()->m_pIPRPEnhancementTable;
+        C2DA* pTable = g_pRules->Get2DArrays()->m_pIPRPMelee;
         pTable->GetINTEntry(nRow, sColumn, &nValue);
     }
     if (nValue == 0) {
@@ -1422,7 +1422,7 @@ int CSWSItemPropertyHandler::ApplyEnhancementBonus(CSWSItem* pItem, CSWItemPrope
     {
         CExoString sColumn("Value");
         unsigned short nRow = pProperty->m_nCostTableValue;
-        C2DA* pTable = g_pRules->Get2DArrays()->m_pIPRPEnhancementTable;
+        C2DA* pTable = g_pRules->Get2DArrays()->m_pIPRPMelee;
         pTable->GetINTEntry(nRow, sColumn, &nValue);
     }
     if (nValue == 0) {

@@ -96,11 +96,7 @@ public:
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0x128];
-    C2DA* m_pTexPacks;                              // 0x128
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:

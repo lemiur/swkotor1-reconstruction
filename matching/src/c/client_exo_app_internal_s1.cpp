@@ -145,17 +145,7 @@ public:
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0x14];
-    C2DA* m_pSurfaceMaterials;                      // 0x14 (descriptive)
-    C2DA* m_pModuleLoad;                            // 0x18 (descriptive: per-module load music/screens)
-    char pad_0x1c[0x110 - 0x1c];
-    C2DA* m_pVideoEffects;                          // 0x110
-
-    C2DA* GetModuleLoad() { return m_pModuleLoad; }
-    C2DA* GetSurfaceMaterials() { return m_pSurfaceMaterials; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
@@ -642,9 +632,9 @@ int CClientExoAppInternal::Initialize()
         g_pRules = new CSWRules();
     }
     if (g_pRules) {
-        for (unsigned char i = 0; i < g_pRules->Get2DArrays()->GetSurfaceMaterials()->m_nNumRows; i++) {
+        for (unsigned char i = 0; i < g_pRules->Get2DArrays()->GetSurfaceMaterial()->m_nNumRows; i++) {
             int bWalk;
-            g_pRules->Get2DArrays()->GetSurfaceMaterials()->GetINTEntry(i, "Walk", &bWalk);
+            g_pRules->Get2DArrays()->GetSurfaceMaterial()->GetINTEntry(i, "Walk", &bWalk);
             m_nHitCheckMaterialMask |= bWalk << i;
         }
     }

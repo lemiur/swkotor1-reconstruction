@@ -13,13 +13,7 @@ struct Quaternion {
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0x2c];
-    C2DA* m_pPlaceables;                            // 0x2c
-    char pad_0x30[0x48 - 0x30];
-    C2DA* m_pLightColor;                            // 0x48
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:

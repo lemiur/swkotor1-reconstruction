@@ -24,11 +24,7 @@ float DegreesToRadians(float fDegrees);                 // 0x004A96D0, descripti
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0xc4];
-    C2DA* m_pPartyAI;                                 // +0xC4, descriptive
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:

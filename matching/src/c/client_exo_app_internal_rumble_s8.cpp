@@ -7,13 +7,7 @@
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0x58];
-    C2DA* m_pVisualEffects;                         // 0x58 (descriptive)
-    char pad_0x5c[0x88 - 0x5c];
-    C2DA* m_pRumbleEffects;                         // 0x88 (descriptive)
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
@@ -69,12 +63,12 @@ void CClientExoAppInternal::LookUpAndPerformRumbleWithCutOff(int nEffect, unsign
     int nRow;
     switch (nType) {
     case 0:
-        pTable = g_pRules->m_p2DArrays->m_pVisualEffects;
+        pTable = g_pRules->m_p2DArrays->m_pFootstepSounds;
         bByLabel = 0;
         nRow = nEffect;
         break;
     case 1:
-        pTable = g_pRules->m_p2DArrays->m_pRumbleEffects;
+        pTable = g_pRules->m_p2DArrays->m_pVisualEffect;
         bByLabel = 1;
         sRow = CExoString(nEffect);
         break;

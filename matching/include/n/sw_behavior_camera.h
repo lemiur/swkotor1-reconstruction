@@ -316,11 +316,7 @@ public:
 #include "shared/exo_string.h"
 
 #include "shared/two_da.h"
-class CTwoDimArrays {
-public:
-    char pad_0x00[0x74];
-    C2DA* m_pCameraStyles;                      // +0x74
-};
+#include "shared/two_dim_arrays.h"
 class CSWRules {
 public:
     char pad_0x00[0xb8];

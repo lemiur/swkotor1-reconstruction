@@ -11,13 +11,7 @@
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0x11c];
-    C2DA* m_pTexturePacks;                          // 0x11c
-
-    C2DA* GetTexturePacks() { return m_pTexturePacks; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
@@ -289,7 +283,7 @@ void CClientOptions::ApplySoundOptions()
 // FUNCTION: SWKOTOR 0x0061D230
 void CClientOptions::SetTexturePackBit(const CExoString& sName, int bSet)
 {
-    int nRow = g_pRules->Get2DArrays()->GetTexturePacks()->GetRowIndex(sName);
+    int nRow = g_pRules->Get2DArrays()->GetMovies()->GetRowIndex(sName);
     if (nRow < 0) {
         char* pDot = strrchr(sName.CStr(), '.');
         char* pSlash = strrchr(sName.CStr(), '\\');
@@ -301,7 +295,7 @@ void CClientOptions::SetTexturePackBit(const CExoString& sName, int bSet)
         int nSlash = pSlash - sName.CStr() + 1;
         CExoString sBase = sName.Right(nLength - nSlash);
         sBase = sBase.Left(nDot - nSlash - 1);
-        nRow = (unsigned char)g_pRules->Get2DArrays()->GetTexturePacks()->GetRowIndex(sBase);
+        nRow = (unsigned char)g_pRules->Get2DArrays()->GetMovies()->GetRowIndex(sBase);
         if (nRow < 0) {
             return;
         }
@@ -326,7 +320,7 @@ int CClientOptions::GetTexturePackBit(const CResRef& cTexture)
     if (sName.CompareNoCase(g_sDefaultTexturePack)) {
         return 1;
     }
-    int nRow = g_pRules->Get2DArrays()->GetTexturePacks()->GetRowIndex(sName);
+    int nRow = g_pRules->Get2DArrays()->GetMovies()->GetRowIndex(sName);
     if (nRow < 0) {
         return 0;
     }

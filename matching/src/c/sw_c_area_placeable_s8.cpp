@@ -14,12 +14,7 @@ Quaternion EulerToQuaternion(float fYaw, float fPitch, float fRoll);  // 0x004AC
 
 #include "shared/two_da.h"
 
-class CTwoDimArrays {
-public:
-    char pad_0x0[0x2c];
-    C2DA* m_pPlaceables;                            // 0x2c
-    C2DA* GetPlaceables() { return m_pPlaceables; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
