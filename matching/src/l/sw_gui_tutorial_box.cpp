@@ -39,7 +39,7 @@ CSWGuiTutorialBox::CSWGuiTutorialBox(CSWGuiManager* pManager)
 int CSWGuiTutorialBox::HasTutorial(unsigned char nReason)
 {
     int nStrRef;
-    if (g_pRules->Get2DArrays()->GetTutorialTable()->GetINTEntry(nReason, "Message0", &nStrRef) == 0) {
+    if (g_pRules->Get2DArrays()->GetTutorial()->GetINTEntry(nReason, "Message0", &nStrRef) == 0) {
         return 0;
     }
     return 1;
@@ -172,15 +172,15 @@ int CSWGuiTutorialBox::ShowNextMessage()
     int nStrRef = 0;
     sColumn.Format("Message%i", m_nMessage);
     m_nMessage++;
-    if (g_pRules->Get2DArrays()->GetTutorialTable()->GetINTEntry(m_nReason, sColumn, &nStrRef)) {
+    if (g_pRules->Get2DArrays()->GetTutorial()->GetINTEntry(m_nReason, sColumn, &nStrRef)) {
         int nNext;
         sColumn.Format("Message%i", m_nMessage);
-        if (g_pRules->Get2DArrays()->GetTutorialTable()->GetINTEntry(m_nReason, sColumn, &nNext)) {
+        if (g_pRules->Get2DArrays()->GetTutorial()->GetINTEntry(m_nReason, sColumn, &nNext)) {
             SetOkStrRef(0x96df);
         } else {
             SetOkStrRef(0x62c);
         }
-        if (g_pRules->Get2DArrays()->GetTutorialTable()->GetCExoStringEntry(m_nReason, "Icon", &sIcon)) {
+        if (g_pRules->Get2DArrays()->GetTutorial()->GetCExoStringEntry(m_nReason, "Icon", &sIcon)) {
             SetImage(sIcon);
         }
         SetAllowCancel(0);

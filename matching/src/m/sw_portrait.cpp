@@ -44,14 +44,14 @@ int CSWPortrait::SetPortraitId(unsigned short nId)
         return 0;
     }
     if (g_pAppManager->m_pClientExoApp->GetClientOptions()->m_nGoreLevel == 0) {
-        if (!g_pRules->Get2DArrays()->GetPortraits()->GetCExoStringEntry(nId, "LowGore", &sResRef)) {
-            if (!g_pRules->Get2DArrays()->GetPortraits()->GetCExoStringEntry(nId, "BaseResRef", &sResRef)) {
+        if (!g_pRules->Get2DArrays()->GetPortrait()->GetCExoStringEntry(nId, "LowGore", &sResRef)) {
+            if (!g_pRules->Get2DArrays()->GetPortrait()->GetCExoStringEntry(nId, "BaseResRef", &sResRef)) {
                 sPrefix = "";
                 sResRef = "";
             }
         }
     } else {
-        if (!g_pRules->Get2DArrays()->GetPortraits()->GetCExoStringEntry(nId, "BaseResRef", &sResRef)) {
+        if (!g_pRules->Get2DArrays()->GetPortrait()->GetCExoStringEntry(nId, "BaseResRef", &sResRef)) {
             sPrefix = "";
             sResRef = "";
         }

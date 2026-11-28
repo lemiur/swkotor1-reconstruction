@@ -68,27 +68,15 @@ Vector NormalizeVector(const Vector &v);                    // 0x004AB180 (cdecl
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0x64];
-    C2DA *m_pAmmunitionTypes;           // 0x64
-    char pad_0x68[0x7c - 0x68];
-    C2DA *m_pDifficultyOptions;         // 0x7c
-    C2DA *GetDifficultyOptions() { return m_pDifficultyOptions; }
-    char pad_0x80[0xb0 - 0x80];
-    C2DA *m_pIPRPDamage;                // 0xb0
-    char pad_0xb4[0xd0 - 0xb4];
-    C2DA *m_pDamageHitVisual;           // 0xd0
-    C2DA *GetDamageHitVisual() { return m_pDamageHitVisual; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     unsigned short RollDice(unsigned char nDice, unsigned char nSides);  // 0x00550B60
 
     char pad_0x0[0xb8];
-    C2DArrays *m_p2DArrays;             // 0xb8
-    C2DArrays *Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays *m_p2DArrays;             // 0xb8
+    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
 };
 
 

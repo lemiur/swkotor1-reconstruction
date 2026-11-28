@@ -45,7 +45,7 @@ void CSWSCreature::ReceiveExperience(int nXP)
     int nPCPercent = 100;
     float fMultiplier = 1.0f;
     CSWPartyTable* pParty = GetServerExoApp()->GetPartyTable();
-    C2DA* pTable = g_pRules->Get2DArrays()->m_pPartyTable;
+    C2DA* pTable = g_pRules->Get2DArrays()->m_pNPC;
     if (pParty) {
         int nNPC = pParty->GetNPCIndexOfObject(m_idSelf);
         if (nNPC != -1 && pTable) {
@@ -82,11 +82,11 @@ float CSWSCreature::CalculateDeathExperience()
         }
         int nCR = (int)GetStats()->m_fChallengeRating;
         float fXP = 0.0f;
-        g_pRules->Get2DArrays()->m_pExpTable->GetFLOATEntry(nLevel - 1, nCR + 1, &fXP);
+        g_pRules->Get2DArrays()->m_pXpBase->GetFLOATEntry(nLevel - 1, nCR + 1, &fXP);
         float fPercent = 0.0f;
         {
             CExoString sColumn("PercentXP");
-            g_pRules->Get2DArrays()->GetPartyTable()->GetFLOATEntry(9, sColumn, &fPercent);
+            g_pRules->Get2DArrays()->GetNPC()->GetFLOATEntry(9, sColumn, &fPercent);
         }
         return fXP * (fPercent * 0.01f);
     }
@@ -263,7 +263,7 @@ void CSWSCreature::SetPortraitId(unsigned short nPortraitId)
         CExoString sResRef;
         {
             CExoString sColumn("BaseResRef");
-            g_pRules->Get2DArrays()->GetPortraits()->GetCExoStringEntry(nPortraitId, sColumn, &sResRef);
+            g_pRules->Get2DArrays()->GetPortrait()->GetCExoStringEntry(nPortraitId, sColumn, &sResRef);
         }
         // NOTE: the original assigns sResRef to itself: CExoString::operator=
         // is called with this == &other.

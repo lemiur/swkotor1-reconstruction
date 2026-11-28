@@ -72,7 +72,7 @@ void CSWCVisualEffectOnObject::StopVisualEffect(int bStop)
     CGameObject* pGameObject = g_pAppManager->GetClientExoApp()->GetGameObject(m_oidTargets[0]);
     CSWCObject* pObject = !pGameObject ? 0 : pGameObject->AsSWCObject();
     CExoString sRow(m_nEffect);
-    if (!g_pRules->Get2DArrays()->GetVisualEffectTable()->GetCExoStringEntry(sRow, "SoundCessation", &sSound)) {
+    if (!g_pRules->Get2DArrays()->GetVisualEffect()->GetCExoStringEntry(sRow, "SoundCessation", &sSound)) {
         sSound = "";
     }
     if (pObject && sSound.GetLength() > 0) {

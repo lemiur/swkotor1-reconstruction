@@ -99,7 +99,7 @@ void CSWCAreaOfEffectObject::ResetInstanceDuration(int nInstance)
 void CSWCAreaOfEffectObject::StopEffect()
 {
     CExoString sCessation;
-    if (g_pRules->Get2DArrays()->GetVisualEffects()->GetCExoStringEntry(m_nEffectRow, "SoundCessation",
+    if (g_pRules->Get2DArrays()->GetPersistentVisualEffect()->GetCExoStringEntry(m_nEffectRow, "SoundCessation",
                                                                         &sCessation)) {
         sCessation = "";
     }
@@ -276,10 +276,10 @@ void CSWCAreaOfEffectObject::AIUpdate()
     if (!m_bSoundStarted) {
         CExoString sImpact;
         CExoString sDuration;
-        if (!g_pRules->Get2DArrays()->GetVisualEffects()->GetCExoStringEntry(m_nEffectRow, "SoundImpact", &sImpact)) {
+        if (!g_pRules->Get2DArrays()->GetPersistentVisualEffect()->GetCExoStringEntry(m_nEffectRow, "SoundImpact", &sImpact)) {
             sImpact = "";
         }
-        if (!g_pRules->Get2DArrays()->GetVisualEffects()->GetCExoStringEntry(m_nEffectRow, "SoundDuration",
+        if (!g_pRules->Get2DArrays()->GetPersistentVisualEffect()->GetCExoStringEntry(m_nEffectRow, "SoundDuration",
                                                                              &sDuration)) {
             sDuration = "";
         }

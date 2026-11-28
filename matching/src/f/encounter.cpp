@@ -47,18 +47,13 @@ public:
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0xa8];
-    C2DA *m_pEncDifficultyTable;     // +0xa8
-    C2DA *GetEncDifficultyTable() { return m_pEncDifficultyTable; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DArrays *m_p2DArrays;          // +0xb8
-    C2DArrays *Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays *m_p2DArrays;          // +0xb8
+    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
 };
 
 #include "shared/globals.h"
@@ -339,9 +334,9 @@ void CSWSEncounter::RemoveFromActivateAreaList(unsigned long oid)
 void CSWSEncounter::SetDifficulty(int nDifficulty)
 {
     float fValue = 0.0f;
-    C2DA *pTable = g_pRules->Get2DArrays()->GetEncDifficultyTable();
+    C2DA *pTable = g_pRules->Get2DArrays()->GetEncounterDifficulty();
     if (pTable) {
-        if (nDifficulty >= g_pRules->Get2DArrays()->GetEncDifficultyTable()->GetNumRows() ||
+        if (nDifficulty >= g_pRules->Get2DArrays()->GetEncounterDifficulty()->GetNumRows() ||
             nDifficulty < 0)
             return;
         pTable->GetFLOATEntry(nDifficulty, "VALUE", &fValue);

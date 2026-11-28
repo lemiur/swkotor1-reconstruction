@@ -76,7 +76,7 @@ void CSWCPlayer::SetPortraitId(unsigned short nPortraitId)
     CExoString sResRef;
     if (nPortraitId != 0xffff) {
         sPrefix = "po_";
-        g_pRules->Get2DArrays()->GetPortraits()->GetCExoStringEntry(nPortraitId, "BaseResRef", &sResRef);
+        g_pRules->Get2DArrays()->GetPortrait()->GetCExoStringEntry(nPortraitId, "BaseResRef", &sResRef);
         sResRef = sPrefix + sResRef;
         SetPortrait(sResRef.CStr());
     }

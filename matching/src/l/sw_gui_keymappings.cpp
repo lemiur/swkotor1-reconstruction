@@ -36,29 +36,29 @@ void CSWGuiKeyMapButton::SetExtent(const CSWGuiExtent& extent)
 void CSWGuiKeyMapButton::SetDescription(const CExoString& sAction)
 {
     int nActionStrRef;
-    g_pRules->Get2DArrays()->GetKeymapTable()->GetINTEntry(sAction, "ActionStrRef", &nActionStrRef);
-    g_pRules->Get2DArrays()->GetKeymapTable()->GetINTEntry(sAction, "DescStrRef", &m_nDescriptionStrRef);
+    g_pRules->Get2DArrays()->GetKeymap()->GetINTEntry(sAction, "ActionStrRef", &nActionStrRef);
+    g_pRules->Get2DArrays()->GetKeymap()->GetINTEntry(sAction, "DescStrRef", &m_nDescriptionStrRef);
     m_nToolTipStrRef = m_nDescriptionStrRef;
     m_cEventButton.m_nToolTipStrRef = m_nDescriptionStrRef;
-    g_pRules->Get2DArrays()->GetKeymapTable()->GetINTEntry(sAction, "Page", &m_nPage);
+    g_pRules->Get2DArrays()->GetKeymap()->GetINTEntry(sAction, "Page", &m_nPage);
     int nValue = 0;
     m_nClassFlags = 0;
-    if (g_pRules->Get2DArrays()->GetKeymapTable()->GetINTEntry(sAction, "ICPC", &nValue) && nValue == 1) {
+    if (g_pRules->Get2DArrays()->GetKeymap()->GetINTEntry(sAction, "ICPC", &nValue) && nValue == 1) {
         m_nClassFlags |= 1;
     }
-    if (g_pRules->Get2DArrays()->GetKeymapTable()->GetINTEntry(sAction, "ICMiniGame", &nValue) && nValue == 1) {
+    if (g_pRules->Get2DArrays()->GetKeymap()->GetINTEntry(sAction, "ICMiniGame", &nValue) && nValue == 1) {
         m_nClassFlags |= 2;
     }
-    if (g_pRules->Get2DArrays()->GetKeymapTable()->GetINTEntry(sAction, "ICPCGUI", &nValue) && nValue == 1) {
+    if (g_pRules->Get2DArrays()->GetKeymap()->GetINTEntry(sAction, "ICPCGUI", &nValue) && nValue == 1) {
         m_nClassFlags |= 4;
     }
-    if (g_pRules->Get2DArrays()->GetKeymapTable()->GetINTEntry(sAction, "ICDialog", &nValue) && nValue == 1) {
+    if (g_pRules->Get2DArrays()->GetKeymap()->GetINTEntry(sAction, "ICDialog", &nValue) && nValue == 1) {
         m_nClassFlags |= 8;
     }
-    if (g_pRules->Get2DArrays()->GetKeymapTable()->GetINTEntry(sAction, "ICFreeLook", &nValue) && nValue == 1) {
+    if (g_pRules->Get2DArrays()->GetKeymap()->GetINTEntry(sAction, "ICFreeLook", &nValue) && nValue == 1) {
         m_nClassFlags |= 0x10;
     }
-    if (g_pRules->Get2DArrays()->GetKeymapTable()->GetINTEntry(sAction, "ICMovie", &nValue) && nValue == 1) {
+    if (g_pRules->Get2DArrays()->GetKeymap()->GetINTEntry(sAction, "ICMovie", &nValue) && nValue == 1) {
         m_nClassFlags |= 0x20;
     }
     CExoString sText = g_pTlkTable->GetSimpleString(nActionStrRef);
@@ -346,10 +346,10 @@ CSWGuiKeyMapButton* CSWGuiInGameOptKeyMappings::CreateOption(int nId, CSWGuiButt
     int bDisabled = -1;
     int bReMappable;
     int nSortPos;
-    g_pRules->Get2DArrays()->GetKeymapTable()->GetINTEntry(sAction, "ReMappable", &bReMappable);
-    g_pRules->Get2DArrays()->GetKeymapTable()->GetINTEntry(sAction, "ForceDisplay", &bForceDisplay);
-    g_pRules->Get2DArrays()->GetKeymapTable()->GetINTEntry(sAction, "Disabled", &bDisabled);
-    g_pRules->Get2DArrays()->GetKeymapTable()->GetINTEntry(sAction, "SortPos", &nSortPos);
+    g_pRules->Get2DArrays()->GetKeymap()->GetINTEntry(sAction, "ReMappable", &bReMappable);
+    g_pRules->Get2DArrays()->GetKeymap()->GetINTEntry(sAction, "ForceDisplay", &bForceDisplay);
+    g_pRules->Get2DArrays()->GetKeymap()->GetINTEntry(sAction, "Disabled", &bDisabled);
+    g_pRules->Get2DArrays()->GetKeymap()->GetINTEntry(sAction, "SortPos", &nSortPos);
     pButton->m_nSortPosition = nSortPos;
     if ((!bReMappable && !bForceDisplay) || bDisabled == 1) {
         delete pButton;
@@ -398,7 +398,7 @@ int CSWGuiInGameOptKeyMappings::UpdateEvent(int nId, int nType, unsigned long nK
     CExoString sRow;
     sRow.Format("KEY%d", nKey - g_nKeyMapKeyBase);
     int bBindable = 0;
-    if (g_pRules->Get2DArrays()->GetBindableKeysTable()->GetINTEntry(sRow, "Bindable", &bBindable) &&
+    if (g_pRules->Get2DArrays()->GetBindableKey()->GetINTEntry(sRow, "Bindable", &bBindable) &&
         bBindable != 0) {
         if (IsKeyUsedAlready(nKey, nId, nType, nClassFlags)) {
             return 1;

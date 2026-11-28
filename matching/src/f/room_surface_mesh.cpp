@@ -378,14 +378,14 @@ CSWRoomSurfaceMesh::CSWRoomSurfaceMesh() : CSWCollisionMesh(2002, 2016)
     for (int i = 0; i < 32; i++) {
         CExoString sLabel;
         int nValue;
-        g_pRules->Get2DArrays()->m_pSurfaceMat->GetCExoStringEntry(i, CExoString("Label"), &sLabel);
-        g_pRules->Get2DArrays()->m_pSurfaceMat->GetINTEntry(i, CExoString("LineOfSight"), &nValue);
+        g_pRules->Get2DArrays()->m_pSurfaceMaterial->GetCExoStringEntry(i, CExoString("Label"), &sLabel);
+        g_pRules->Get2DArrays()->m_pSurfaceMaterial->GetINTEntry(i, CExoString("LineOfSight"), &nValue);
         if (nValue == 1)
             m_nLineOfSightMask += 1 << i;
-        g_pRules->Get2DArrays()->m_pSurfaceMat->GetINTEntry(i, CExoString("Walk"), &nValue);
+        g_pRules->Get2DArrays()->m_pSurfaceMaterial->GetINTEntry(i, CExoString("Walk"), &nValue);
         if (nValue == 1)
             m_nWalkMask += 1 << i;
-        g_pRules->Get2DArrays()->m_pSurfaceMat->GetINTEntry(i, CExoString("WalkCheck"), &nValue);
+        g_pRules->Get2DArrays()->m_pSurfaceMaterial->GetINTEntry(i, CExoString("WalkCheck"), &nValue);
         if (nValue == 1)
             m_nWalkCheckMask += 1 << i;
         m_nAllMask += 1 << i;

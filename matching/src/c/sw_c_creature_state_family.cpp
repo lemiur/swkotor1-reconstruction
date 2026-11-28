@@ -92,11 +92,7 @@ public:
     float m_fRate; // +ab4; semantic name unresolved.
 };
 #include "shared/two_da.h"
-class C2DAs {
-public:
-    char pad_0x0[0xc]; C2DA* m_pAppearanceTable;
-    char pad_0x10[0x48]; C2DA* m_pFootstepTable;
-};
+#include "shared/two_dim_arrays.h"
 #include "shared/globals.h"
 #include "shared/vector.h"
 class CExoSoundSource {
@@ -145,7 +141,7 @@ public: char pad_0x0[8]; unsigned char m_nWeaponClass, m_nWieldType;
 class CSWBaseItemArray { public: CSWBaseItem* GetBaseItem(int nBaseItem); };
 class CSWRules {
 public: char pad_0x0[0x34]; CSWBaseItemArray* m_pBaseItems;
-    char pad_0x38[0x80]; C2DAs* m_p2DArrays;
+    char pad_0x38[0x80]; CTwoDimArrays* m_p2DArrays;
 };
 class CSceneHolder {
 public:
@@ -617,7 +613,7 @@ int CSWCCreature::InCombat()
     int bResult = 0;
     CExoString sType;
     CExoString sColumn("MODELTYPE");
-    g_pRules->m_p2DArrays->m_pAppearanceTable->GetCExoStringEntry(GetAppearanceType(), sColumn, &sType);
+    g_pRules->m_p2DArrays->m_pAppearance->GetCExoStringEntry(GetAppearanceType(), sColumn, &sType);
     char c = sType[0];
     if (c == 'S' || c == 'L' || c == 's' || c == 'l') bResult = 1;
     return bResult;
@@ -794,9 +790,9 @@ int CSWCCreature::LoadRollingFootstepSound()
     }
     int nFootstep;
     unsigned short nAppearance = m_pAppearance->m_nAppearanceType;
-    C2DA* pTable = g_pRules->m_p2DArrays->m_pAppearanceTable;
+    C2DA* pTable = g_pRules->m_p2DArrays->m_pAppearance;
     if (pTable->GetINTEntry(nAppearance, g_nAppearanceCol_FootstepType, &nFootstep) &&
-        g_pRules->m_p2DArrays->m_pFootstepTable->GetCExoStringEntry(
+        g_pRules->m_p2DArrays->m_pFootstepSounds->GetCExoStringEntry(
             nFootstep, g_nFootstepRollingColumn, &sSound)) {
     } else return 0;
     m_pRollingSound = new CExoSoundSource(CResRef(sSound));
@@ -807,7 +803,7 @@ int CSWCCreature::LoadRollingFootstepSound()
     } else {
         int nSize;
         nAppearance = m_pAppearance->m_nAppearanceType;
-        pTable = g_pRules->m_p2DArrays->m_pAppearanceTable;
+        pTable = g_pRules->m_p2DArrays->m_pAppearance;
         pTable->GetINTEntry(nAppearance, g_nAppearanceCol_SIZECATEGORY, &nSize);
         if (nSize == 1 || nSize == 2 || nSize == 3) nPriority = 0x14;
         else nPriority = 0x12;
@@ -815,7 +811,7 @@ int CSWCCreature::LoadRollingFootstepSound()
     m_pRollingSound->SetPriorityGroup(nPriority);
     m_pRollingSound->SetLooping(1);
     m_pRollingSound->SetPosition(m_vPosition, 1.5f);
-    g_pRules->m_p2DArrays->m_pFootstepTable->GetFLOATEntry(
+    g_pRules->m_p2DArrays->m_pFootstepSounds->GetFLOATEntry(
         nFootstep, g_nFootstepPitchOffsetColumn, &m_fRollingPitch);
     m_bRollingSoundPlaying = 0;
     m_bRollingSoundRun = 0;
@@ -951,7 +947,7 @@ void CSWCCreature::PlayVoiceChat(unsigned short nIndex, int bSpatial)
     else if (g_pAppManager->GetClientExoApp()->GetPlayerByGameObjectID(m_idSelf)) nPriority = 9;
     else {
         int nSize;
-        g_pRules->m_p2DArrays->m_pAppearanceTable->GetINTEntry(
+        g_pRules->m_p2DArrays->m_pAppearance->GetINTEntry(
             m_pAppearance->m_nAppearanceType, g_nAppearanceCol_SIZECATEGORY, &nSize);
         nPriority = nSize <= 3 ? 0x11 : 0x10;
     }

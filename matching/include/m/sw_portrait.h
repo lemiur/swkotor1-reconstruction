@@ -18,17 +18,11 @@ public:
 
 #include "shared/two_da.h"
 
-class C2DAs {
-public:
-    C2DA* GetPortraits() { return m_pPortraits; }
-
-    char pad_0x0[0x38];
-    C2DA* m_pPortraits;                             // 0x38
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
-    C2DAs* Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
 
     char pad_0x0[0x20];
     float m_fCreatureSizeTiny;                      // 0x20 ("T" / "P")
@@ -37,7 +31,7 @@ public:
     float m_fCreatureSizeLarge;                     // 0x2c
     float m_fCreatureSizeHuge;                      // 0x30 ("W")
     char pad_0x34[0xb8 - 0x34];
-    C2DAs* m_p2DArrays;                             // 0xb8
+    CTwoDimArrays* m_p2DArrays;                             // 0xb8
 };
 
 

@@ -412,22 +412,22 @@ void HitGroundEvent(CAurObject* pObject, char* sEvent, void* pUserData)
     case 1:
     case 3:
     case 14:
-        g_pRules->Get2DArrays()->GetAppearanceSoundSet()->GetCExoStringEntry(nRow, "FallDirt", &sSound);
+        g_pRules->Get2DArrays()->GetAppearanceSounds()->GetCExoStringEntry(nRow, "FallDirt", &sSound);
         break;
     case 10:
-        g_pRules->Get2DArrays()->GetAppearanceSoundSet()->GetCExoStringEntry(nRow, "FallMetal", &sSound);
+        g_pRules->Get2DArrays()->GetAppearanceSounds()->GetCExoStringEntry(nRow, "FallMetal", &sSound);
         break;
     case 4:
     case 5:
     case 9:
     case 15:
-        g_pRules->Get2DArrays()->GetAppearanceSoundSet()->GetCExoStringEntry(nRow, "FallHard", &sSound);
+        g_pRules->Get2DArrays()->GetAppearanceSounds()->GetCExoStringEntry(nRow, "FallHard", &sSound);
         break;
     case 6:
     case 11:
     case 12:
     case 13:
-        g_pRules->Get2DArrays()->GetAppearanceSoundSet()->GetCExoStringEntry(nRow, "FallWater", &sSound);
+        g_pRules->Get2DArrays()->GetAppearanceSounds()->GetCExoStringEntry(nRow, "FallWater", &sSound);
         break;
     }
     g_pExoSound->PlayOneShotSoundAt(sSound.CStr(), pCreature->m_vPosition, 0.0f, 0, 0, 0, 0, 0.0f);

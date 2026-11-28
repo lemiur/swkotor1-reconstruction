@@ -275,7 +275,7 @@ int CSWGuiControl::DisplayToolTip()
             int bFound;
             {
                 CExoString sColumn("KeyNameStrRef");
-                bFound = g_pRules->m_p2DArrays->m_pBindableKeysTable->GetINTEntry(
+                bFound = g_pRules->m_p2DArrays->m_pBindableKey->GetINTEntry(
                     pEvent->m_nKey - g_nFirstKeyIndex, sColumn, &nStrRef);
             }
             if (bFound) {

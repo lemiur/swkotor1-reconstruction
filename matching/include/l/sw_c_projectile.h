@@ -136,20 +136,15 @@ public:
 
 #include "shared/two_da.h"
 
-class C2DAs {
-public:
-    C2DA* GetVisualEffects() { return m_pVisualEffects; }
-    char pad_0x0[0x1c];
-    C2DA* m_pVisualEffects;                         // 0x1c
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
-    C2DAs* Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
     char pad_0x0[0x8c];
     CSWSpellArray* m_pSpellArray;                   // 0x8c
     char pad_0x90[0xb8 - 0x90];
-    C2DAs* m_p2DArrays;                             // 0xb8
+    CTwoDimArrays* m_p2DArrays;                             // 0xb8
 };
 
 class CWorldTimer {

@@ -6,20 +6,13 @@
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0xc];
-    C2DA *m_pAppearanceTable;           // 0xc
-    char pad_0x10[0x20 - 0x10];
-    C2DA *m_pCreatureSpeedTable;        // 0x20
-    C2DA *GetCreatureSpeedTable() { return m_pCreatureSpeedTable; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DArrays *m_p2DArrays;             // 0xb8
-    C2DArrays *Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays *m_p2DArrays;             // 0xb8
+    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
 };
 
 #include "shared/globals.h"
@@ -51,25 +44,25 @@ void CSWSCreatureStats::SetMovementRate(int nRate)
     if (nRate == 7) {
         CExoString sRate;
         CExoString sName;
-        if (g_pRules->Get2DArrays()->m_pAppearanceTable->GetCExoStringEntry(GetAppearanceType(), "MOVERATE",
+        if (g_pRules->Get2DArrays()->m_pAppearance->GetCExoStringEntry(GetAppearanceType(), "MOVERATE",
                                                                          &sRate)) {
-            for (nRate = 0; nRate < g_pRules->Get2DArrays()->GetCreatureSpeedTable()->m_nNumRows; nRate++) {
-                if (g_pRules->Get2DArrays()->GetCreatureSpeedTable()->GetCExoStringEntry(nRate, "2DAName",
+            for (nRate = 0; nRate < g_pRules->Get2DArrays()->GetCreatureSpeed()->m_nNumRows; nRate++) {
+                if (g_pRules->Get2DArrays()->GetCreatureSpeed()->GetCExoStringEntry(nRate, "2DAName",
                                                                                     &sName)) {
                     if (sRate.LowerCase() == sName.LowerCase())
                         break;
                 }
             }
-            if (nRate >= g_pRules->Get2DArrays()->GetCreatureSpeedTable()->m_nNumRows)
+            if (nRate >= g_pRules->Get2DArrays()->GetCreatureSpeed()->m_nNumRows)
                 nRate = 0;
         } else {
             nRate = 0;
         }
     }
     m_nMovementRate = nRate;
-    g_pRules->Get2DArrays()->m_pCreatureSpeedTable->GetFLOATEntry(nRate, g_nCreatureSpeedWalkColumn,
+    g_pRules->Get2DArrays()->m_pCreatureSpeed->GetFLOATEntry(nRate, g_nCreatureSpeedWalkColumn,
                                                                 &m_fWalkRate);
-    g_pRules->Get2DArrays()->m_pCreatureSpeedTable->GetFLOATEntry(m_nMovementRate, g_nCreatureSpeedRunColumn,
+    g_pRules->Get2DArrays()->m_pCreatureSpeed->GetFLOATEntry(m_nMovementRate, g_nCreatureSpeedRunColumn,
                                                                 &m_fRunRate);
     if (nRate == 1)
         m_pBaseCreature->m_n9F0 = -3;

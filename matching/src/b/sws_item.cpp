@@ -187,7 +187,7 @@ unsigned long CItemRepository::FindItemWithBaseItemType(unsigned char nType, int
 unsigned char CSWSItem::GetMinEquipLevel()
 {
     int nLimit;
-    C2DA* p2DA = g_pRules->Get2DArrays()->GetItemValue();
+    C2DA* p2DA = g_pRules->Get2DArrays()->GetItemValues();
     int nRow;
     for (nRow = 0; nRow < p2DA->m_nNumRows; nRow++) {
         p2DA->GetINTEntry(nRow, "MAXSINGLEITEMVALUE", &nLimit);
@@ -282,14 +282,14 @@ void CSWSItem::GetPropertyDamageRange(unsigned short nCost, int* pMin, int* pMax
 {
     int nNumDice = 0;
     int nDie = 0;
-    unsigned char bFound = g_pRules->Get2DArrays()->GetIPRPDamageCost()->GetINTEntry(nCost, "NumDice", &nNumDice) == 1;
+    unsigned char bFound = g_pRules->Get2DArrays()->GetIPRPDamage()->GetINTEntry(nCost, "NumDice", &nNumDice) == 1;
     if (bFound) {
         if (nNumDice == 0) {
             *pMin = 1;
             *pMax = nCost;
             return;
         }
-        g_pRules->Get2DArrays()->GetIPRPDamageCost()->GetINTEntry(nCost, "Die", &nDie);
+        g_pRules->Get2DArrays()->GetIPRPDamage()->GetINTEntry(nCost, "Die", &nDie);
         *pMin = nNumDice;
         *pMax = nDie * nNumDice;
         return;
@@ -303,9 +303,9 @@ void CSWSItem::GetPropertyChanceDurationDC(unsigned short nCost, unsigned char n
                                            int* pChance, int* pDuration, int* pDC)
 {
     int nValue;
-    g_pRules->Get2DArrays()->GetIPRPOnHit()->GetINTEntry(nParam, "EffectChance", &nValue);
+    g_pRules->Get2DArrays()->GetOnHitDuration()->GetINTEntry(nParam, "EffectChance", &nValue);
     *pChance = nValue;
-    g_pRules->Get2DArrays()->GetIPRPOnHit()->GetINTEntry(nParam, "DurationRounds", &nValue);
+    g_pRules->Get2DArrays()->GetOnHitDuration()->GetINTEntry(nParam, "DurationRounds", &nValue);
     *pDuration = nValue;
     g_pRules->Get2DArrays()->GetIPRPCostTable(0x19)->GetINTEntry(nCost, "Value", &nValue);
     *pDC = nValue;

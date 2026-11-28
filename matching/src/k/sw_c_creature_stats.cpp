@@ -132,13 +132,13 @@ void CSWCCreatureStats::InitializeCombatInformation()
         pInfo->m_nOnHandDamageMod = (char)floor(m_nSTR * 0.5) - 5;
         {
         int nValue;
-        g_pRules->m_p2DArrays->m_pRacialTypes->GetINTEntry(
+        g_pRules->m_p2DArrays->m_pAppearance->GetINTEntry(
             g_pRules->m_lstRaces[m_nRace].m_nRacialTypeRow, g_nRacialTypeColumn, &nValue);
         }
         pInfo->m_n08 = 0;
         {
         int nValue;
-        g_pRules->m_p2DArrays->m_pRacialTypes->GetINTEntry(
+        g_pRules->m_p2DArrays->m_pAppearance->GetINTEntry(
             g_pRules->m_lstRaces[m_nRace].m_nRacialTypeRow, g_nRacialTypeColumn, &nValue);
         }
         pInfo->m_n09 = 0;

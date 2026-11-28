@@ -76,18 +76,13 @@ void CSWCTrigger::DisplayTrigger(int bDisplay)
     UpdateTriggerColor(1);
 }
 
-class C2DAs {
-public:
-    char pad_0x0[0x4c];
-    C2DA* m_pCursors;                              // +0x4C
-    C2DA* GetCursors() { return m_pCursors; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DAs* m_p2DArrays;                            // +0xB8
-    C2DAs* Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays* m_p2DArrays;                            // +0xB8
+    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
 };
 
 #include "shared/globals.h"
@@ -99,7 +94,7 @@ void CSWCTrigger::SetCursor(unsigned char nRow)
     int found;
     {
         CExoString column("CursorID");
-        found = g_pRules->Get2DArrays()->GetCursors()->GetINTEntry(nRow, column, &value);
+        found = g_pRules->Get2DArrays()->GetCursor()->GetINTEntry(nRow, column, &value);
     }
     if (found)
         m_nCursor = (unsigned short)value;

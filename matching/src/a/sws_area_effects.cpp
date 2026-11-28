@@ -11,7 +11,7 @@
 // FUNCTION: SWKOTOR 0x00507E20
 void CSWSArea::PlayVisualEffect(unsigned short nEffect, Vector* pPosition)
 {
-    C2DA* pVisualEffects = g_pRules->m_p2DArrays->m_pVisualEffects;
+    C2DA* pVisualEffects = g_pRules->m_p2DArrays->m_pVisualEffect;
     float fRadius;
     {
         CExoString sColumn("RADIUS");

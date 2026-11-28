@@ -46,18 +46,7 @@ template <class T> void CExoArrayList<T>::Remove(T t)
 
 #include "shared/two_da.h"
 
-class C2DAs {
-public:
-    char pad_0x0[0xc];
-    C2DA* m_pAppearanceTable;                   // 0x0c (appearance.2da)
-    C2DA* GetAppearanceTable() { return m_pAppearanceTable; }
-    char pad_0x10[0x90 - 0x10];
-    C2DA* m_pPoisonTable;                       // 0x90 (poison.2da)
-    C2DA* m_pDiseaseTable;                      // 0x94 (disease.2da)
-    char pad_0x98[0x120 - 0x98];
-    C2DA* m_pEffectIconTable;                   // 0x120 (effecticon.2da)
-    C2DA* m_pIgnoreOnDeath;                     // 0x124 (placeholder name)
-};
+#include "shared/two_dim_arrays.h"
 
 struct CSWRulesEntry34 {
     char pad_0x0[0x34];
@@ -73,8 +62,8 @@ public:
     char pad_0xab[0xb0 - 0xab];
     CSWRulesEntry34* m_pEntriesB0;              // 0xb0 (placeholder name)
     char pad_0xb4[0xb8 - 0xb4];
-    C2DAs* m_p2DArrays;                         // 0xb8
-    C2DAs* Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays* m_p2DArrays;                         // 0xb8
+    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
 };
 #include "shared/globals.h"
 

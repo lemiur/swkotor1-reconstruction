@@ -15,28 +15,47 @@ public:
     int Load2DArrays();                             // 0x005C4C20
     int UnLoad2DArrays();                           // 0x005C5070
 
+    C2DA* GetMovies() { return m_pMovies; }
+    C2DA* GetPersistentVisualEffect() { return m_pPersistentVisualEffect; }
+    C2DA* GetAnimations() { return m_pAnimations; }
     C2DA* GetAppearance() { return m_pAppearance; }
-    C2DA* GetAppearanceSoundSet() { return m_pAppearanceSounds; }
-    C2DA* GetBindableKeysTable() { return m_pBindableKey; }
+    C2DA* GetAppearanceSounds() { return m_pAppearanceSounds; }
+    C2DA* GetAreaTransition() { return m_pAreaTransition; }
+    C2DA* GetBindableKey() { return m_pBindableKey; }
     C2DA* GetBodyBag() { return m_pBodyBag; }
+    C2DA* GetCombatAnimations() { return m_pCombatAnimations; }
+    C2DA* GetCreatureSpeed() { return m_pCreatureSpeed; }
+    C2DA* GetCursor() { return m_pCursor; }
     C2DA* GetDifficultyOptions() { return m_pDifficultyOptions; }
-    C2DA* GetDoors() { return m_pGenericDoors; }
+    C2DA* GetDoorTypes() { return m_pDoorTypes; }
+    C2DA* GetDroidDischarge() { return m_pDroidDischarge; }
+    C2DA* GetEncounterDifficulty() { return m_pEncounterDifficulty; }
+    C2DA* GetFeat() { return m_pFeat; }
     C2DA* GetFootstepSounds() { return m_pFootstepSounds; }
-    C2DA* GetGenericDoors() { return m_pDoorTypes; }
-    C2DA* GetIPRPDamageCost() { return m_pIPRPDamage; }
-    C2DA* GetIPRPOnHit() { return m_pOnHitDuration; }
-    C2DA* GetItemValue() { return m_pItemValues; }
-    C2DA* GetKeymapTable() { return m_pKeymap; }
-    C2DA* GetModuleLoad() { return m_pAreaTransition; }
-    public:
-        C2DA* GetMovies() { return m_pMovies; }
+    C2DA* GetFractionalCR() { return m_pFractionalCR; }
+    C2DA* GetGender() { return m_pGender; }
+    C2DA* GetGenericDoors() { return m_pGenericDoors; }
+    C2DA* GetHeads() { return m_pHeads; }
+    C2DA* GetIPRPDamage() { return m_pIPRPDamage; }
+    C2DA* GetItemValues() { return m_pItemValues; }
+    C2DA* GetKeymap() { return m_pKeymap; }
+    C2DA* GetLightColor() { return m_pLightColor; }
+    C2DA* GetNPC() { return m_pNPC; }
+    C2DA* GetOnHitDuration() { return m_pOnHitDuration; }
+    C2DA* GetPlaceableSounds() { return m_pPlaceableSounds; }
     C2DA* GetPlaceables() { return m_pPlaceables; }
-    C2DA* GetPortraits() { return m_pPortrait; }
+    C2DA* GetPlanetary() { return m_pPlanetary; }
+    C2DA* GetPortrait() { return m_pPortrait; }
+    C2DA* GetRanges() { return m_pRanges; }
+    C2DA* GetSpells() { return m_pSpells; }
     C2DA* GetSurfaceMaterial() { return m_pSurfaceMaterial; }
     C2DA* GetTraps() { return m_pTraps; }
-    C2DA* GetTutorialTable() { return m_pTutorial; }
-    C2DA* GetVisualEffectTable() { return m_pVisualEffect; }
+    C2DA* GetTutorial() { return m_pTutorial; }
+    C2DA* GetVisualEffect() { return m_pVisualEffect; }
+    C2DA* GetWeaponDischarge() { return m_pWeaponDischarge; }
     C2DA* GetWeaponSounds() { return m_pWeaponSounds; }
+    public:
+    public:
 
     C2DA **m_paIPRPCostTables;               // 0x0
     C2DA **m_paIPRPParamTables;              // 0x4

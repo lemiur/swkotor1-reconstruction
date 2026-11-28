@@ -305,8 +305,8 @@ int CSWSEffectListHandler::OnApplyForceFizzle(CSWSObject* pObject, CGameEffect* 
 // NONMATCH (11): p2DA / nRow come out in ebx / edi instead of edi / ebx.
 int CSWSEffectListHandler::IsEffectToIgnoreOnDeath(CGameEffect* pEffect)
 {
-    C2DAs* p2DAs = g_pRules->m_p2DArrays;
-    C2DA* p2DA = p2DAs->m_pIgnoreOnDeath;
+    CTwoDimArrays* p2DAs = g_pRules->m_p2DArrays;
+    C2DA* p2DA = p2DAs->m_pRemoveFXOnDeath;
     for (int nRow = 0; nRow < p2DA->m_nNumRows; nRow++) {
         int nType;
         int bFound;

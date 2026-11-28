@@ -422,10 +422,10 @@ CExoString CClientExoAppInternal::GetLoadMusicByModuleName(const CExoString& sMo
         sMusic = "";
         return sMusic;
     }
-    if (!g_pRules->Get2DArrays()->GetModuleLoad()->GetCExoStringEntry(sModule, "MusicResRef", &sMusic)) {
+    if (!g_pRules->Get2DArrays()->GetAreaTransition()->GetCExoStringEntry(sModule, "MusicResRef", &sMusic)) {
         sMusic.Format("load_%s", sModule);
         if (!g_pExoResMan->Exists(sMusic, 8, 0)) {
-            g_pRules->Get2DArrays()->GetModuleLoad()->GetCExoStringEntry("DEFAULT", "MusicResRef", &sMusic);
+            g_pRules->Get2DArrays()->GetAreaTransition()->GetCExoStringEntry("DEFAULT", "MusicResRef", &sMusic);
         }
     }
     return sMusic;
@@ -440,10 +440,10 @@ void CClientExoAppInternal::SetLoadScreenByModuleName(const CExoString& sModule)
         m_bLoadScreenEnabled = 1;
         return;
     }
-    if (!g_pRules->Get2DArrays()->GetModuleLoad()->GetCExoStringEntry(sModule, "BMPResRef", &sImage)) {
+    if (!g_pRules->Get2DArrays()->GetAreaTransition()->GetCExoStringEntry(sModule, "BMPResRef", &sImage)) {
         sImage.Format("load_%s", sModule);
         if (!g_pExoResMan->Exists(sImage, 3, 0) && !g_pExoResMan->Exists(sImage, 0xbbf, 0)) {
-            g_pRules->Get2DArrays()->GetModuleLoad()->GetCExoStringEntry("DEFAULT", "BMPResRef", &sImage);
+            g_pRules->Get2DArrays()->GetAreaTransition()->GetCExoStringEntry("DEFAULT", "BMPResRef", &sImage);
         }
     }
     if (!m_sLoadScreenImage.CompareNoCase(sImage)) {

@@ -278,8 +278,8 @@ class CClientAIList { public: int RemoveObject(CClientObject*); };
 class CClientAIMaster { public: void* vptr; CClientAIList m_List; CClientAIList* GetAIList() { return &m_List; } };
 class CGameObjectArray { public: unsigned char Delete(unsigned long,CGameObject**); };
 #include "shared/two_da.h"
-class C2DAs { public: char pad0[0x24]; C2DA* m_pDoorTypes; C2DA* m_pGenericDoors; C2DA* m_pPlaceables; char pad30[0x48-0x30]; C2DA* m_pLightColors; char pad4c[0x70-0x4c]; C2DA* m_pPlaceableSounds; C2DA* GetPlaceables() { return m_pPlaceables; } C2DA* GetLightColors() { return m_pLightColors; } C2DA* GetPlaceableSounds() { return m_pPlaceableSounds; } };
-class CSWRules { public: char pad0[0xb8]; C2DAs* m_p2DArrays; C2DAs* Get2DArrays() { return m_p2DArrays; } };
+#include "shared/two_dim_arrays.h"
+class CSWRules { public: char pad0[0xb8]; CTwoDimArrays* m_p2DArrays; CTwoDimArrays* Get2DArrays() { return m_p2DArrays; } };
 #include "shared/res_ref.h"
 class CSWCAnimBasePlaceable : public CSWCAnimBase { public: CSWCAnimBasePlaceable(); };
 class CSWCAnimBaseDoor : public CSWCAnimBase { public: CSWCAnimBaseDoor(); };

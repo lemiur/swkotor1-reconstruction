@@ -10,31 +10,7 @@
 
 #include "shared/two_da.h"
 
-class C2DAs {
-public:
-    char pad_0x0[0xc];
-    C2DA* m_pAppearanceTable;                       // 0x0c
-    char pad_0x10[0x24 - 0x10];
-    C2DA* m_pDoorTypes;                             // 0x24
-    C2DA* m_pGenericDoors;                          // 0x28
-    C2DA* m_pPlaceables;                            // 0x2c
-    char pad_0x30[0x5c - 0x30];
-    C2DA* m_pAppearanceSoundSet;                    // 0x5c
-    C2DA* m_pWeaponSounds;                          // 0x60
-    char pad_0x64[0x70 - 0x64];
-    C2DA* m_pPlaceableSounds;                       // 0x70
-    char pad_0x74[0x88 - 0x74];
-    C2DA* m_pVisualEffects;                         // 0x88
-
-    C2DA* GetVisualEffects() { return m_pVisualEffects; }
-    C2DA* GetAppearanceTable() { return m_pAppearanceTable; }
-    C2DA* GetDoorTypes() { return m_pDoorTypes; }
-    C2DA* GetGenericDoors() { return m_pGenericDoors; }
-    C2DA* GetPlaceables() { return m_pPlaceables; }
-    C2DA* GetAppearanceSoundSet() { return m_pAppearanceSoundSet; }
-    C2DA* GetWeaponSounds() { return m_pWeaponSounds; }
-    C2DA* GetPlaceableSounds() { return m_pPlaceableSounds; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWBaseItem {
 public:
@@ -54,9 +30,9 @@ public:
     char pad_0x0[0x34];
     CSWBaseItemArray* m_pBaseItems;                 // 0x34
     char pad_0x38[0xb8 - 0x38];
-    C2DAs* m_p2DArrays;                             // 0xb8
+    CTwoDimArrays* m_p2DArrays;                             // 0xb8
 
-    C2DAs* Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
     CSWBaseItemArray* GetBaseItems() { return m_pBaseItems; }
 };
 
@@ -230,7 +206,7 @@ int CSWCCreature::GetFreeLookVideoEffect()
 {
     int nEffect = -1;
     if (m_pAppearance != 0) {
-        if (!g_pRules->m_p2DArrays->m_pAppearanceTable->GetINTEntry(
+        if (!g_pRules->m_p2DArrays->m_pAppearance->GetINTEntry(
                 GetAppearanceType(), "FreeLookEffect", &nEffect)) {
             return -1;
         }
@@ -573,7 +549,7 @@ void CSWCCreature::SetAttackAnimationData(int nBaseItem, int nAttackType, int bR
     CExoString sModel;
     {
         CExoString sColumn("Imp_Impact_Node");
-        g_pRules->Get2DArrays()->GetVisualEffects()->GetCExoStringEntry(sRow, sColumn, &sModel);
+        g_pRules->Get2DArrays()->GetVisualEffect()->GetCExoStringEntry(sRow, sColumn, &sModel);
     }
     if (!sModel.IsEmpty()) {
         CExoString sNode;
@@ -632,7 +608,7 @@ void SwitchWeaponEvent(CAurObject* pObject, char* sEvent, void* pData)
     aoidWeapon[1] = pCreature->GetEquippedItemID(0x20);
     CSWCItem* pLeft = g_pAppManager->GetClientExoApp()->GetItemByGameObjectID(aoidWeapon[1]);
     float fScale;
-    if (!g_pRules->Get2DArrays()->GetAppearanceTable()->GetFLOATEntry(pCreature->GetAppearanceType(), "WEAPONSCALE",
+    if (!g_pRules->Get2DArrays()->GetAppearance()->GetFLOATEntry(pCreature->GetAppearanceType(), "WEAPONSCALE",
                                                                       &fScale)) {
         fScale = 1.0f;
     }
@@ -789,9 +765,9 @@ int CSWCCreature::PlayHitSound(CSWCCombatAttackData* pData, int bSuppress)
     CExoString sSound;
     float fPitch = 0.0f;
     if (!bSuppress && !pData->m_bHandled) {
-        g_pRules->Get2DArrays()->GetAppearanceTable()->GetINTEntry(GetAppearanceType(),
+        g_pRules->Get2DArrays()->GetAppearance()->GetINTEntry(GetAppearanceType(),
             g_nAppearanceCol_SoundAppType, &nRow);
-        g_pRules->Get2DArrays()->GetAppearanceSoundSet()->GetINTEntry(nRow,
+        g_pRules->Get2DArrays()->GetAppearanceSounds()->GetINTEntry(nRow,
             g_nAppearanceSoundsCol_Weapon, &nSoundType);
         if (nSoundType == 0) {
             unsigned long nSlot = 0;
@@ -824,9 +800,9 @@ int CSWCCreature::PlayHitSound(CSWCCombatAttackData* pData, int bSuppress)
                 } else if (pCreature->m_n10) {
                     sMaterial = "wood";
                 } else {
-                    g_pRules->Get2DArrays()->GetAppearanceTable()->GetINTEntry(pCreature->GetAppearanceType(),
+                    g_pRules->Get2DArrays()->GetAppearance()->GetINTEntry(pCreature->GetAppearanceType(),
                         g_nAppearanceCol_SoundAppType, &nRow);
-                    g_pRules->Get2DArrays()->GetAppearanceSoundSet()->GetCExoStringEntry(nRow,
+                    g_pRules->Get2DArrays()->GetAppearanceSounds()->GetCExoStringEntry(nRow,
                         g_nAppearanceSoundsCol_ArmorType, &sMaterial);
                     if (sMaterial.IsEmpty()) {
                         CSWCItem* pArmor = g_pAppManager->GetClientExoApp()->GetItemByGameObjectID(

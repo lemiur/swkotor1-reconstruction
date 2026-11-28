@@ -25,23 +25,13 @@ public:
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0xc];
-    C2DA *m_pBodyBagTable;           // +0xc
-    char pad_0x10[0x1c];
-    C2DA *m_pPlaceableTable;         // +0x2c
-    char pad_0x30[0xa4];
-    C2DA *m_pAppearanceTable;        // +0xd4
-    C2DA *GetAppearanceTable() { return m_pAppearanceTable; }
-    C2DA *GetBodyBagTable() { return m_pBodyBagTable; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DArrays *m_p2DArrays;          // +0xb8
-    C2DArrays *Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays *m_p2DArrays;          // +0xb8
+    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
 };
 
 #include "shared/globals.h"
@@ -303,7 +293,7 @@ void CSWSPlaceable::SetLightIsOn(int bOn)
 {
     if (m_bLightIsOn != bOn) {
         int nValue;
-        if (!g_pRules->Get2DArrays()->m_pPlaceableTable->GetINTEntry(GetAppearance(), "LightColor",
+        if (!g_pRules->Get2DArrays()->m_pPlaceables->GetINTEntry(GetAppearance(), "LightColor",
                                                                    &nValue))
             return;
         m_bLightStateChanged = 1;
@@ -315,7 +305,7 @@ void CSWSPlaceable::SetLightIsOn(int bOn)
 int CSWSPlaceable::GetLightIsOn()
 {
     int nValue;
-    if (!g_pRules->Get2DArrays()->m_pPlaceableTable->GetINTEntry(GetAppearance(), "LightColor",
+    if (!g_pRules->Get2DArrays()->m_pPlaceables->GetINTEntry(GetAppearance(), "LightColor",
                                                                &nValue))
         return 0;
     return m_bLightIsOn;
@@ -327,13 +317,13 @@ int CSWSPlaceable::GetLightIsOn()
 unsigned char CSWSPlaceable::GetBodyBagAppearance()
 {
     int nAppearance;
-    if (!g_pRules->Get2DArrays()->GetAppearanceTable()->GetINTEntry(m_nBodyBag, "Appearance",
+    if (!g_pRules->Get2DArrays()->GetBodyBag()->GetINTEntry(m_nBodyBag, "Appearance",
                                                                 &nAppearance)) {
         int nBodyBag;
-        if (!g_pRules->Get2DArrays()->GetBodyBagTable()->GetINTEntry(m_nAppearance, "BodyBag",
+        if (!g_pRules->Get2DArrays()->GetAppearance()->GetINTEntry(m_nAppearance, "BodyBag",
                                                                  &nBodyBag))
             nBodyBag = 0;
-        if (!g_pRules->Get2DArrays()->GetAppearanceTable()->GetINTEntry(nBodyBag, "Appearance",
+        if (!g_pRules->Get2DArrays()->GetBodyBag()->GetINTEntry(nBodyBag, "Appearance",
                                                                     &nAppearance))
             return 3;
     }

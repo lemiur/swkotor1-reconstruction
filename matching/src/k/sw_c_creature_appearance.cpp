@@ -74,7 +74,7 @@ CSWCCreatureAppearance::CSWCCreatureAppearance(CSWCCreature* pCreature)
 char CSWCCreatureAppearance::GetGenderChar()
 {
     CExoString sValue;
-    g_pRules->Get2DArrays()->GetGenderTable()->GetCExoStringEntry(m_nGender, "GENDER", &sValue);
+    g_pRules->Get2DArrays()->GetGender()->GetCExoStringEntry(m_nGender, "GENDER", &sValue);
     return sValue[0];
 }
 
@@ -98,8 +98,8 @@ int CSWCCreatureAppearance::RequestSimple(CCAppearanceInfo* pInfo)
 {
     CExoString sRace;
     CExoString sModelType;
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, "RACE", &sRace);
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, "MODELTYPE", &sModelType);
+    g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, "RACE", &sRace);
+    g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, "MODELTYPE", &sModelType);
     unsigned char nAnimType = GetAnimType(sModelType);
     m_pCreature->RequestModel(sRace, "", nAnimType);
     return 1;
@@ -111,12 +111,12 @@ int CSWCCreatureAppearance::RequestHeadAppearance(CCAppearanceInfo* pInfo)
     CExoString sModel;
     CExoString sTexture;
     CExoString sValue;
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, "MODELTYPE", &sValue);
+    g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, "MODELTYPE", &sValue);
     if (GetAnimType(sValue) == 3 && pInfo->m_nHead != 0 && pInfo->m_oidHeadItem == g_oidInvalid) {
         sModel = "P";
-        g_pRules->Get2DArrays()->GetGenderTable()->GetCExoStringEntry(pInfo->m_nGender == 1, "GENDER", &sValue);
+        g_pRules->Get2DArrays()->GetGender()->GetCExoStringEntry(pInfo->m_nGender == 1, "GENDER", &sValue);
         sModel = sModel + sValue;
-        g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, "RACE", &sValue);
+        g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, "RACE", &sValue);
         sModel = sModel + sValue;
         sTexture = sModel;
         sModel = sModel + CExoString(pInfo->m_nHeadModel);
@@ -126,7 +126,7 @@ int CSWCCreatureAppearance::RequestHeadAppearance(CCAppearanceInfo* pInfo)
         sprintf(szNumber, "%03u", pInfo->m_nHead);
         sModel = sModel + szNumber;
         sTexture = sTexture + szNumber;
-        g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, "MODELTYPE",
+        g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, "MODELTYPE",
                                                                          &sValue);
         unsigned char nAnimType = GetAnimType(sValue);
         m_pCreature->RequestModel(sModel, sTexture, nAnimType);
@@ -192,7 +192,7 @@ float CSWCCreatureAppearance::GetHeadHeightOffset()
 float CSWCCreatureAppearance::GetCameraOffset()
 {
     float fValue = 0.0f;
-    if (g_pRules->Get2DArrays()->GetAppearanceTable()->GetFLOATEntry(m_nAppearanceType, g_nAppearanceColCameraOffset, &fValue)) {
+    if (g_pRules->Get2DArrays()->GetAppearance()->GetFLOATEntry(m_nAppearanceType, g_nAppearanceColCameraOffset, &fValue)) {
         return fValue;
     }
     return 0.0f;
@@ -203,7 +203,7 @@ float CSWCCreatureAppearance::GetCameraOffset()
 float CSWCCreatureAppearance::GetRunRate()
 {
     float fValue;
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetFLOATEntry(m_nAppearanceType, g_nAppearanceColRunRate, &fValue);
+    g_pRules->Get2DArrays()->GetAppearance()->GetFLOATEntry(m_nAppearanceType, g_nAppearanceColRunRate, &fValue);
     return 0.37f * (fValue * 1000.0f);
 }
 
@@ -220,14 +220,14 @@ void CSWCCreatureAppearance::GetBTypeModelAndTextureResRef(CCAppearanceInfo* pIn
     }
     CExoString sValue;
     if (pModel != 0) {
-        if (!g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, szModelColumn,
+        if (!g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, szModelColumn,
                                                       &sValue)) {
             sValue = "";
         }
         *pModel = sValue;
     }
     if (pTexture != 0) {
-        if (g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, szTextureColumn,
+        if (g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, szTextureColumn,
                                                      &sValue)) {
             CResRef cTexture;
             CExoString sName;
@@ -296,7 +296,7 @@ void CSWCCreatureAppearance::ForceAnimate()
 int CSWCCreatureAppearance::CreateHeadAppearance(CCAppearanceInfo* pInfo)
 {
     CExoString sModelType;
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, g_nAppearanceColModelType, &sModelType);
+    g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, g_nAppearanceColModelType, &sModelType);
     if (GetAnimType(sModelType) != 3) {
         m_nHead = pInfo->m_nHead;
         m_pCreature->UnloadModel(0xfe);
@@ -309,7 +309,7 @@ int CSWCCreatureAppearance::CreateHeadAppearance(CCAppearanceInfo* pInfo)
 int CSWCCreatureAppearance::CreateTailAppearance(CCAppearanceInfo* pInfo)
 {
     CExoString sModelType;
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, g_nAppearanceColModelType, &sModelType);
+    g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, g_nAppearanceColModelType, &sModelType);
     GetAnimType(sModelType);
     if (sModelType.Find('T', 0) == -1) {
         m_nTail = pInfo->m_nTail;
@@ -322,7 +322,7 @@ int CSWCCreatureAppearance::CreateTailAppearance(CCAppearanceInfo* pInfo)
 int CSWCCreatureAppearance::CreateWingAppearance(CCAppearanceInfo* pInfo)
 {
     CExoString sModelType;
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, g_nAppearanceColModelType, &sModelType);
+    g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, g_nAppearanceColModelType, &sModelType);
     GetAnimType(sModelType);
     if (sModelType.Find('W', 0) == -1) {
         m_nWing = pInfo->m_nWing;
@@ -345,7 +345,7 @@ int CSWCCreatureAppearance::RequestBType(CCAppearanceInfo* pInfo)
 int CSWCCreatureAppearance::RequestBodyAppearance(CCAppearanceInfo* pInfo)
 {
     CExoString sModelType;
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, "MODELTYPE", &sModelType);
+    g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, "MODELTYPE", &sModelType);
     int nResult;
     switch (GetAnimType(sModelType)) {
     case 2:
@@ -366,13 +366,13 @@ int CSWCCreatureAppearance::RequestBodyAppearance(CCAppearanceInfo* pInfo)
 int CSWCCreatureAppearance::CreateBodyAppearance(CCAppearanceInfo* pInfo)
 {
     CExoString sModelType;
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetFLOATEntry(pInfo->m_nAppearanceType,
+    g_pRules->Get2DArrays()->GetAppearance()->GetFLOATEntry(pInfo->m_nAppearanceType,
                                                                  g_nAppearanceColUnknown20D8, &m_fUnknown58);
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetFLOATEntry(pInfo->m_nAppearanceType,
+    g_pRules->Get2DArrays()->GetAppearance()->GetFLOATEntry(pInfo->m_nAppearanceType,
                                                                  g_nAppearanceColUnknown20DC, &m_fUnknown5C);
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetFLOATEntry(pInfo->m_nAppearanceType,
+    g_pRules->Get2DArrays()->GetAppearance()->GetFLOATEntry(pInfo->m_nAppearanceType,
                                                                  g_nAppearanceColUnknown20E0, &m_fUnknown60);
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetFLOATEntry(pInfo->m_nAppearanceType,
+    g_pRules->Get2DArrays()->GetAppearance()->GetFLOATEntry(pInfo->m_nAppearanceType,
                                                                  g_nAppearanceColUnknown20E4, &m_fUnknown64);
     if (m_fUnknown58 == 0.0f) {
         m_fUnknown58 = 25.0f;
@@ -391,10 +391,10 @@ int CSWCCreatureAppearance::CreateBodyAppearance(CCAppearanceInfo* pInfo)
         m_fUnknown5C *= pServerCreature->GetMovementRateFactor();
     }
     float fValue;
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetFLOATEntry(pInfo->m_nAppearanceType, g_nAppearanceColHitRadius,
+    g_pRules->Get2DArrays()->GetAppearance()->GetFLOATEntry(pInfo->m_nAppearanceType, g_nAppearanceColHitRadius,
                                                                  &fValue);
     m_fUnknown24 = fValue;
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType,
+    g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType,
                                                                       g_nAppearanceColModelType, &sModelType);
     unsigned char nAnimType = GetAnimType(sModelType);
     int bResult;
@@ -410,10 +410,10 @@ int CSWCCreatureAppearance::CreateBodyAppearance(CCAppearanceInfo* pInfo)
         bResult = 0;
         break;
     }
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetFLOATEntry(pInfo->m_nAppearanceType, g_nAppearanceColHeight,
+    g_pRules->Get2DArrays()->GetAppearance()->GetFLOATEntry(pInfo->m_nAppearanceType, g_nAppearanceColHeight,
                                                                  &fValue);
     m_fHeadHeight = fValue;
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetINTEntry(pInfo->m_nAppearanceType,
+    g_pRules->Get2DArrays()->GetAppearance()->GetINTEntry(pInfo->m_nAppearanceType,
                                                                g_nAppearanceColUnknown20F0, &m_nUnknown38);
     if (bResult) {
         if ((nAnimType == 2 || nAnimType == 3) && sModelType.Find("L", 0) == -1) {
@@ -440,8 +440,8 @@ int CSWCCreatureAppearance::CreateSimple(unsigned char nAnimType, CCAppearanceIn
     CResRef cEnvMap;
     CExoString sRace;
     CExoString sValue;
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, "RACE", &sRace);
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, "ENVMAP", &sValue);
+    g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, "RACE", &sRace);
+    g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, "ENVMAP", &sValue);
     int bHasEnvMap;
     if (sValue.GetLength() > 0) {
         cEnvMap = sValue;
@@ -493,7 +493,7 @@ int CSWCCreatureAppearance::CreateSimple(unsigned char nAnimType, CCAppearanceIn
     m_nUnknown44 = 1;
     m_nUnknown48 = 1;
     CExoString sModelType;
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, "MODELTYPE",
+    g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, "MODELTYPE",
                                                                       &sModelType);
     nAnimType = GetAnimType(sModelType);
     if ((nAnimType == 2 || nAnimType == 3) && sModelType.Find('L', 0) == -1) {
@@ -509,7 +509,7 @@ int CSWCCreatureAppearance::CreateSimple(unsigned char nAnimType, CCAppearanceIn
         m_pCreature->SetLightingFlag(2);
     }
     if (nAnimType != 3 &&
-        g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, "RaceTex",
+        g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, "RaceTex",
                                                                           &sValue)) {
         if (g_pExoResMan->Exists(sValue, 3, 0) || g_pExoResMan->Exists(sValue, 0xbbf, 0)) {
             m_pCreature->ReplaceTextures("", sValue, 1);
@@ -531,8 +531,8 @@ int CSWCCreatureAppearance::CreateBTypeBody(unsigned char nAnimType, CCAppearanc
     CExoString sEnvMap;
     CExoString sUnused;
     char szMessage[128];
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, "RACE", &sRace);
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType, "ENVMAP", &sEnvMap);
+    g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, "RACE", &sRace);
+    g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType, "ENVMAP", &sEnvMap);
     int bHasEnvMap;
     if (sEnvMap.GetLength() > 0) {
         cEnvMap = sEnvMap;
@@ -611,7 +611,7 @@ void CSWCCreatureAppearance::SetAppearanceAlignment(short nAlignment)
     CExoString sHeadTexture;
     CExoString sBodyTexture;
     bHeadTexture = 0;
-    C2DA* pTable = g_pRules->Get2DArrays()->GetAppearanceTable();
+    C2DA* pTable = g_pRules->Get2DArrays()->GetAppearance();
     int bBodyTexture = 0;
     if (pTable == 0) {
         return;
@@ -629,19 +629,19 @@ void CSWCCreatureAppearance::SetAppearanceAlignment(short nAlignment)
         pTable->GetINTEntry(m_nAppearanceType, g_nAppearanceColUnknown2114, &nHead);
     }
     if (nAlignment <= 10) {
-        bHeadTexture = g_pRules->Get2DArrays()->GetHeadTable()->GetCExoStringEntry(nHead, "HEADTEXVVVE", &sHeadTexture);
+        bHeadTexture = g_pRules->Get2DArrays()->GetHeads()->GetCExoStringEntry(nHead, "HEADTEXVVVE", &sHeadTexture);
     }
     else if (nAlignment <= 20) {
-        bHeadTexture = g_pRules->Get2DArrays()->GetHeadTable()->GetCExoStringEntry(nHead, "HEADTEXVVE", &sHeadTexture);
+        bHeadTexture = g_pRules->Get2DArrays()->GetHeads()->GetCExoStringEntry(nHead, "HEADTEXVVE", &sHeadTexture);
     }
     else if (nAlignment <= 30) {
-        bHeadTexture = g_pRules->Get2DArrays()->GetHeadTable()->GetCExoStringEntry(nHead, "HEADTEXVE", &sHeadTexture);
+        bHeadTexture = g_pRules->Get2DArrays()->GetHeads()->GetCExoStringEntry(nHead, "HEADTEXVE", &sHeadTexture);
     }
     else if (nAlignment <= 40) {
-        bHeadTexture = g_pRules->Get2DArrays()->GetHeadTable()->GetCExoStringEntry(nHead, "HEADTEXE", &sHeadTexture);
+        bHeadTexture = g_pRules->Get2DArrays()->GetHeads()->GetCExoStringEntry(nHead, "HEADTEXE", &sHeadTexture);
     }
     if (m_nUnknown14 == 0 && nAlignment <= 30) {
-        bBodyTexture = g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(m_nAppearanceType, "TEXAEVIL",
+        bBodyTexture = g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(m_nAppearanceType, "TEXAEVIL",
                                                                                          &sBodyTexture);
     }
     if (bHeadTexture) {
@@ -690,7 +690,7 @@ int CSWCCreatureAppearance::CreateHead(unsigned char nAnimType, CCAppearanceInfo
         m_nHead = pInfo->m_nHead;
         return 1;
     }
-    g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType,
+    g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType,
                                                                       g_nAppearanceColEnvMap, &sValue);
     int bHasEnvMap;
     char szNumber[4];
@@ -708,11 +708,11 @@ int CSWCCreatureAppearance::CreateHead(unsigned char nAnimType, CCAppearanceInfo
             m_nUnknown40 = 1;
         }
         else {
-            g_pRules->Get2DArrays()->GetAppearanceTable()->GetINTEntry(
+            g_pRules->Get2DArrays()->GetAppearance()->GetINTEntry(
                 pInfo->m_nAppearanceType,
                 pInfo->m_nUnknown30 ? g_nAppearanceColUnknown20C4 : g_nAppearanceColUnknown2114, &nHead);
         }
-        g_pRules->Get2DArrays()->GetHeadTable()->GetCExoStringEntry(nHead, "HEAD", &sModel);
+        g_pRules->Get2DArrays()->GetHeads()->GetCExoStringEntry(nHead, "HEAD", &sModel);
         if (sModel.IsEmpty()) {
             return 0;
         }
@@ -721,10 +721,10 @@ int CSWCCreatureAppearance::CreateHead(unsigned char nAnimType, CCAppearanceInfo
     }
     else {
         sModel = "P";
-        g_pRules->Get2DArrays()->GetGenderTable()->GetCExoStringEntry(pInfo->m_nGender == 1, g_nGenderColGender,
+        g_pRules->Get2DArrays()->GetGender()->GetCExoStringEntry(pInfo->m_nGender == 1, g_nGenderColGender,
                                                                       &sValue);
         sModel = sModel + sValue;
-        g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(pInfo->m_nAppearanceType,
+        g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(pInfo->m_nAppearanceType,
                                                                           g_nAppearanceColRace, &sValue);
         sModel = sModel + sValue;
         sTexture = sModel;

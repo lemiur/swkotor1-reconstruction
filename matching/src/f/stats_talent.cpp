@@ -19,14 +19,7 @@ public:
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0xf4];
-    C2DA *m_pSpellsTable;            // +0xf4 (placeholder name)
-    C2DA *m_pFeatTable;              // +0xf8 (placeholder name)
-    C2DA *GetFeatTable() { return m_pFeatTable; }
-    C2DA *GetSpellsTable() { return m_pSpellsTable; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
@@ -34,8 +27,8 @@ public:
     CSWSpellArray *m_pSpellArray;    // +0x8c
     char pad_0x90[0x24];
     CSWSkill *m_pSkills;             // +0xb4
-    C2DArrays *m_p2DArrays;          // +0xb8
-    C2DArrays *Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays *m_p2DArrays;          // +0xb8
+    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
 };
 
 #include "shared/globals.h"
@@ -166,10 +159,10 @@ int CSWSCreatureStats::GetTalentAllowed(int nType, int nId, int nExclusionMask)
     bool bFound;
     if (nType == 1) {
         CExoString sColumn("Exclusion");
-        bFound = g_pRules->Get2DArrays()->GetFeatTable()->GetINTEntry(nId, sColumn, &nExclusion) != 0;
+        bFound = g_pRules->Get2DArrays()->GetFeat()->GetINTEntry(nId, sColumn, &nExclusion) != 0;
     } else if (nType == 0) {
         CExoString sColumn("Exclusion");
-        bFound = g_pRules->Get2DArrays()->GetSpellsTable()->GetINTEntry(nId, sColumn, &nExclusion) != 0;
+        bFound = g_pRules->Get2DArrays()->GetSpells()->GetINTEntry(nId, sColumn, &nExclusion) != 0;
     } else {
         return bAllowed;
     }

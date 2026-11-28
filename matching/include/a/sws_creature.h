@@ -22,31 +22,7 @@ struct CResStruct;
 
 #include "shared/two_da.h"
 
-class C2DAs {
-public:
-    char pad_0x0[0xc];
-    C2DA* m_pAppearance;                            // 0x0c
-    char pad_0x10[0x38 - 0x10];
-    C2DA* m_pPortraits;                             // 0x38
-    char pad_0x3c[0x7c - 0x3c];
-    C2DA* m_pDifficultyOptions;                     // 0x7c (descriptive name)
-    char pad_0x80[0xa0 - 0x80];
-    C2DA* m_pExcitedDuration;                       // 0xa0 (placeholder name)
-    char pad_0xa4[0xc0 - 0xa4];
-    C2DA* m_pExpTable;                              // 0xc0 (placeholder name)
-    C2DA* m_pRanges;                                // 0xc4 (placeholder name)
-    char pad_0xc8[0xd4 - 0xc8];
-    C2DA* m_pBodyBag;                               // 0xd4
-    char pad_0xd8[0xf0 - 0xd8];
-    C2DA* m_pPartyTable;                            // 0xf0 (placeholder name)
-
-    C2DA* GetAppearance() { return m_pAppearance; }
-    C2DA* GetRanges() { return m_pRanges; }
-    C2DA* GetBodyBag() { return m_pBodyBag; }
-    C2DA* GetPartyTable() { return m_pPartyTable; }
-    C2DA* GetPortraits() { return m_pPortraits; }
-    C2DA* GetDifficultyOptions() { return m_pDifficultyOptions; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWBaseItem;
 class CSWClass;
@@ -77,9 +53,9 @@ public:
     char pad_0xab;
     CSWClass* m_pClasses;                           // 0xac
     char pad_0xb0[0xb8 - 0xb0];
-    C2DAs* m_p2DArrays;                             // 0xb8
+    CTwoDimArrays* m_p2DArrays;                             // 0xb8
 
-    C2DAs* Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
     CSWBaseItem* GetBaseItem(int nItem) { return m_pBaseItemArray->GetBaseItem(nItem); }
     CSWFeat* GetFeat(unsigned short nFeat);         // 0x00550C00
 };

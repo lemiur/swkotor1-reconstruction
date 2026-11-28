@@ -118,7 +118,7 @@ void CSWGuiInGameJournal::OnControlEntered(CSWGuiControl* pControl)
             pEntry->m_sText.GetString(nLanguage, &sText, 0);
             if (pEntry->m_nPlanet != -1) {
                 int nName;
-                g_pRules->Get2DArrays()->GetPlanets()->GetINTEntry(pEntry->m_nPlanet, "Name", &nName);
+                g_pRules->Get2DArrays()->GetPlanetary()->GetINTEntry(pEntry->m_nPlanet, "Name", &nName);
                 sText = g_pTlkTable->GetSimpleString(nName) + ":\n" + sText;
             }
             m_lblDescription.m_cText.m_cParams.SetText(sText);

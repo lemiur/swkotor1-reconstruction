@@ -22,18 +22,13 @@ public:
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0xc4];
-    C2DA *m_pTrapTable;              // +0xc4
-    C2DA *GetTrapTable() { return m_pTrapTable; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DArrays *m_p2DArrays;          // +0xb8
-    C2DArrays *Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays *m_p2DArrays;          // +0xb8
+    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
 };
 
 #include "shared/globals.h"
@@ -124,7 +119,7 @@ CSWSTrigger::CSWSTrigger(unsigned long oid)
 {
     g_pAppManager->GetServerExoApp()->GetServerAIMaster()->AddObject(this, 0);
     m_nAnimation = 10001;
-    if (!g_pRules->Get2DArrays()->GetTrapTable()->GetFLOATEntry(17, "PrimaryRange", &g_fTriggerRadius))
+    if (!g_pRules->Get2DArrays()->GetRanges()->GetFLOATEntry(17, "PrimaryRange", &g_fTriggerRadius))
         g_fTriggerRadius = 1.0f;
     m_sLinkedTo = "";
     m_nVertices = 0;

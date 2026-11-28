@@ -272,7 +272,7 @@ int CSWSEffectListHandler::OnRemoveTemporaryHitpoints(CSWSObject* pObject, CGame
         CExoString sColor;
         {
             CExoString sColumn("BLOODCOLR");
-            g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(
+            g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(
                 pCreature->m_nAppearanceType, sColumn, &sColor);
         }
         CGameEffect* pBlood = new CGameEffect(1);
@@ -305,7 +305,7 @@ int CSWSEffectListHandler::OnRemoveWounding(CSWSObject* pObject, CGameEffect* pE
         CExoString sColor;
         {
             CExoString sColumn("BLOODCOLR");
-            g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(
+            g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(
                 pCreature->m_nAppearanceType, sColumn, &sColor);
         }
         CGameEffect* pBlood = new CGameEffect(1);
@@ -352,7 +352,7 @@ int CSWSEffectListHandler::OnRemoveHitPointChangeWhenDying(CSWSObject* pObject, 
             CExoString sColor;
             {
                 CExoString sColumn("BLOODCOLR");
-                g_pRules->Get2DArrays()->GetAppearanceTable()->GetCExoStringEntry(
+                g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(
                     pCreature->m_nAppearanceType, sColumn, &sColor);
             }
             CGameEffect* pBlood = new CGameEffect(1);
@@ -464,7 +464,7 @@ int CSWSEffectListHandler::OnApplyDisease(CSWSObject* pObject, CGameEffect* pEff
         if (pEffect->GetDurationType() == g_nDurationInstant) {
             pEffect->SetDurationType(g_nDurationPermanent);
         }
-        C2DA* pDiseaseTable = g_pRules->Get2DArrays()->m_pDiseaseTable;
+        C2DA* pDiseaseTable = g_pRules->Get2DArrays()->m_pDisease;
         CWorldTimer* pTimer = GetServerExoApp()->GetWorldTimer();
         int nRow = pEffect->GetInteger(0);
         if (pObject->AsSWSCreature()->m_bF8) {
@@ -580,7 +580,7 @@ int CSWSEffectListHandler::OnApplyPoison(CSWSObject* pObject, CGameEffect* pEffe
         GetServerExoApp()->GetWorldTimer()->GetWorldTime(&nDay, &nTime);
         pEffect->SetInteger(1, nDay);
         pEffect->SetInteger(2, nTime);
-        C2DA* pPoisonTable = g_pRules->Get2DArrays()->m_pPoisonTable;
+        C2DA* pPoisonTable = g_pRules->Get2DArrays()->m_pPoison;
         if (!pPoisonTable) {
             GetServerExoApp()->GetServerAIMaster()->AddEventDeltaTime(
                 0, 0, pEffect->GetCreator(), pCreature->GetId(), g_nEventRemoveEffect, pEffect);

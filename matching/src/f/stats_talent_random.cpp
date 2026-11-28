@@ -37,14 +37,7 @@ public:
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0xf4];
-    C2DA *m_pSpellsTable;            // +0xf4 (placeholder name)
-    C2DA *m_pFeatTable;              // +0xf8 (placeholder name)
-    C2DA *GetFeatTable() { return m_pFeatTable; }
-    C2DA *GetSpellsTable() { return m_pSpellsTable; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWFeat {
 public:
@@ -73,8 +66,8 @@ public:
     char pad_0x0[0x8c];
     CSWSpellArray *m_pSpellArray;    // +0x8c
     char pad_0x90[0x28];
-    C2DArrays *m_p2DArrays;          // +0xb8
-    C2DArrays *Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays *m_p2DArrays;          // +0xb8
+    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
     CSWFeat *GetFeat(unsigned short nFeat);
 };
 
@@ -195,11 +188,11 @@ public:
         bool bFound = false;                                                               \
         if ((nType) == 1) {                                                                \
             CExoString sColumn("Exclusion");                                               \
-            bFound = g_pRules->Get2DArrays()->GetFeatTable()->GetINTEntry(nId, sColumn,    \
+            bFound = g_pRules->Get2DArrays()->GetFeat()->GetINTEntry(nId, sColumn,    \
                                                                           &nExclusion) != 0; \
         } else if ((nType) == 0) {                                                         \
             CExoString sColumn("Exclusion");                                               \
-            bFound = g_pRules->Get2DArrays()->GetSpellsTable()->GetINTEntry(nId, sColumn,  \
+            bFound = g_pRules->Get2DArrays()->GetSpells()->GetINTEntry(nId, sColumn,  \
                                                                             &nExclusion) != 0; \
         }                                                                                  \
         if (bFound && nExclusion && (nExclusion | (nExclusionMask)))                       \

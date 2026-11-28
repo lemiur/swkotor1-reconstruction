@@ -34,9 +34,9 @@ int CSWCPlaceable::LoadLight()
         m_pLight = NewCAurObject("fx_placeable01", "placeablelight", 0, 0);
         if (!m_pLight)
             return 0;
-        g_pRules->Get2DArrays()->GetLightColors()->GetFLOATEntry(nLightColor, "RED", &vColor.x);
-        g_pRules->Get2DArrays()->GetLightColors()->GetFLOATEntry(nLightColor, "GREEN", &vColor.y);
-        g_pRules->Get2DArrays()->GetLightColors()->GetFLOATEntry(nLightColor, "BLUE", &vColor.z);
+        g_pRules->Get2DArrays()->GetLightColor()->GetFLOATEntry(nLightColor, "RED", &vColor.x);
+        g_pRules->Get2DArrays()->GetLightColor()->GetFLOATEntry(nLightColor, "GREEN", &vColor.y);
+        g_pRules->Get2DArrays()->GetLightColor()->GetFLOATEntry(nLightColor, "BLUE", &vColor.z);
         if (!g_pRules->Get2DArrays()->GetPlaceables()->GetFLOATEntry(m_nAppearance, "LightOffsetX", &vOffset.x))
             vOffset.x = 0.0f;
         if (!g_pRules->Get2DArrays()->GetPlaceables()->GetFLOATEntry(m_nAppearance, "LightOffsetY", &vOffset.y))

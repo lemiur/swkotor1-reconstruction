@@ -20,18 +20,13 @@ struct CResStruct;
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0x1c];
-    C2DA *m_pVisualEffectPersistent;    // 0x1c
-    C2DA *GetVisualEffectPersistent() { return m_pVisualEffectPersistent; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DArrays *m_p2DArrays;             // 0xb8
-    C2DArrays *Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays *m_p2DArrays;             // 0xb8
+    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
 };
 
 #include "shared/globals.h"

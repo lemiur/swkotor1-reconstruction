@@ -1,8 +1,8 @@
 #include "c/exo_base.h"
 
 #include "shared/two_da.h"
-class C2DAs { public: char pad_0x0[0x78]; C2DA* m_pReactionTable; };
-class CSWRules { public: char pad_0x0[0xb8]; C2DAs* m_p2DArrays; };
+#include "shared/two_dim_arrays.h"
+class CSWRules { public: char pad_0x0[0xb8]; CTwoDimArrays* m_p2DArrays; };
 #include "shared/globals.h"
 
 class CSWCCreature {
@@ -86,7 +86,7 @@ unsigned short CSWCCreature::ResolveReaction(int nAnimation, unsigned short nRea
         break;
     }
     if (nReaction != 0x2711) {
-        g_pRules->m_p2DArrays->m_pReactionTable->GetINTEntry(sRow, sColumn, &nResult);
+        g_pRules->m_p2DArrays->m_pCombatAnimations->GetINTEntry(sRow, sColumn, &nResult);
     }
     return (unsigned short)nResult;
 }

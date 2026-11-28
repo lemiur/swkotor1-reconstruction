@@ -289,18 +289,14 @@ public:
 
 #include "shared/two_da.h"
 
-class C2DAs {
-public:
-    char pad_0x0[0xc];
-    C2DA* m_pAppearanceTable;                       // 0x0c
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xab];
     unsigned char m_nNumSkills;                     // 0xab
     char pad_0xac[0xc];
-    C2DAs* m_p2DArrays;                             // 0xb8
+    CTwoDimArrays* m_p2DArrays;                             // 0xb8
 };
 
 
@@ -1062,7 +1058,7 @@ void __cdecl CSWCCreature::GetHeadTurnRateCallback(CGameObject* pObject, void* p
     float f = 0.0f;
     CSWCCreature* pCreature = ((CSWCObject*)pObject)->AsCreatureForCallback();
     if (pCreature) {
-        g_pRules->m_p2DArrays->m_pAppearanceTable->GetFLOATEntry(pCreature->m_pAppearance->m_nAppearanceType, g_nHeadTurnRateColumn, &f);
+        g_pRules->m_p2DArrays->m_pAppearance->GetFLOATEntry(pCreature->m_pAppearance->m_nAppearanceType, g_nHeadTurnRateColumn, &f);
         *pResult = f;
     }
 }
@@ -1073,7 +1069,7 @@ void __cdecl CSWCCreature::GetHeadBoneCallback(CGameObject* pObject, void* pUnus
     float f = 0.0f;
     CSWCCreature* pCreature = ((CSWCObject*)pObject)->AsCreatureForCallback();
     if (pCreature) {
-        g_pRules->m_p2DArrays->m_pAppearanceTable->GetFLOATEntry(pCreature->m_pAppearance->m_nAppearanceType, g_nHeadBoneColumn, &f);
+        g_pRules->m_p2DArrays->m_pAppearance->GetFLOATEntry(pCreature->m_pAppearance->m_nAppearanceType, g_nHeadBoneColumn, &f);
         *pResult = f;
     }
 }
@@ -1114,7 +1110,7 @@ float CSWCCreature::GetHeadTurnHorizontal()
 {
     float f;
     CCreatureAppearanceX* pAppearance = m_pAppearance;
-    C2DA* pTable = g_pRules->m_p2DArrays->m_pAppearanceTable;
+    C2DA* pTable = g_pRules->m_p2DArrays->m_pAppearance;
     unsigned short nAppearance = pAppearance->m_nAppearanceType;
     if (!pTable->GetFLOATEntry(nAppearance, g_nHeadTurnHColumn, &f)) {
         return g_fDefaultHeadTurnH;
@@ -1128,7 +1124,7 @@ float CSWCCreature::GetHeadTurnVertical()
 {
     float f;
     CCreatureAppearanceX* pAppearance = m_pAppearance;
-    C2DA* pTable = g_pRules->m_p2DArrays->m_pAppearanceTable;
+    C2DA* pTable = g_pRules->m_p2DArrays->m_pAppearance;
     unsigned short nAppearance = pAppearance->m_nAppearanceType;
     if (!pTable->GetFLOATEntry(nAppearance, g_nHeadTurnVColumn, &f)) {
         return g_fDefaultHeadTurnV;
@@ -1257,7 +1253,7 @@ CGob* CSWCCreature::ApplyShadowBlob()
     }
     int nSize;
     unsigned short nAppearance = m_pAppearance->m_nAppearanceType;
-    C2DA* pTable = g_pRules->m_p2DArrays->m_pAppearanceTable;
+    C2DA* pTable = g_pRules->m_p2DArrays->m_pAppearance;
     if (!pTable->GetINTEntry(nAppearance, g_nAppearanceCol_SIZECATEGORY, &nSize)) {
         nSize = 3;
     }

@@ -68,17 +68,12 @@ public:
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0x50];
-    C2DA* m_pAmbientMusic;                          // 0x50
-    C2DA* m_pAmbientSound;                          // 0x54
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DArrays* m_p2DArrays;                         // 0xb8
+    CTwoDimArrays* m_p2DArrays;                         // 0xb8
 };
 
 

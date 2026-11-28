@@ -392,10 +392,10 @@ int CSWSEffectListHandler::OnApplyEffectIcon(CSWSObject* pObject, CGameEffect* p
     }
     CExoString sResRef;
     int nPriority;
-    bool bFailed = !g_pRules->m_p2DArrays->m_pEffectIconTable->GetCExoStringEntry(
+    bool bFailed = !g_pRules->m_p2DArrays->m_pEffectIcon->GetCExoStringEntry(
         (short)nIcon, CExoString("IconResRef"), &sResRef);
     if (!bFailed) {
-        bFailed = !g_pRules->m_p2DArrays->m_pEffectIconTable->GetINTEntry(
+        bFailed = !g_pRules->m_p2DArrays->m_pEffectIcon->GetINTEntry(
             (short)nIcon, CExoString("Priority"), &nPriority);
     }
     if (bFailed) {
@@ -404,7 +404,7 @@ int CSWSEffectListHandler::OnApplyEffectIcon(CSWSObject* pObject, CGameEffect* p
     }
     int bGood;
     pIcon->m_bGoodFound =
-        g_pRules->m_p2DArrays->m_pEffectIconTable->GetINTEntry((short)nIcon, CExoString("Good"), &bGood);
+        g_pRules->m_p2DArrays->m_pEffectIcon->GetINTEntry((short)nIcon, CExoString("Good"), &bGood);
     pIcon->m_nIcon = (short)nIcon;
     pIcon->m_resIcon = sResRef;
     pIcon->m_bGood = bGood != 0;

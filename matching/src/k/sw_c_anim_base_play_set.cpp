@@ -5,16 +5,12 @@
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0x3c];
-    C2DA* m_pAnimations;                            // 0x3c
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DArrays* m_p2DArrays;                         // 0xb8
+    CTwoDimArrays* m_p2DArrays;                         // 0xb8
 };
 
 #include "shared/globals.h"

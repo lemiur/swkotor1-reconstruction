@@ -18,16 +18,16 @@ int CSWCMessage::HandleServerToPlayerDoorUpdate_Add()
  if (MessageReadOverflow(1)) return 0;
  if (generic) {
   { CExoString column("Model");
-   C2DA* table=g_pRules->Get2DArrays()->GetGenericDoors();
+   C2DA* table=g_pRules->Get2DArrays()->GetDoorTypes();
    table->GetCExoStringEntry(generic,column,&model);
   }
   { CExoString column("VisibleModel");
-   C2DA* table=g_pRules->Get2DArrays()->GetGenericDoors();
+   C2DA* table=g_pRules->Get2DArrays()->GetDoorTypes();
    table->GetINTEntry(generic,column,&visible);
   }
  } else {
   CExoString column("ModelName");
-  C2DA* table=g_pRules->Get2DArrays()->GetDoors();
+  C2DA* table=g_pRules->Get2DArrays()->GetGenericDoors();
   table->GetCExoStringEntry(doorType,column,&model);
  }
  CSWCDoor* door=g_pAppManager->m_pClientExoApp->GetDoorByGameObjectID(id);

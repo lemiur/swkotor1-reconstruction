@@ -68,7 +68,7 @@ float CSWCCreatureStats::GetCreatureSize(CExoString* pSize)
 CResRef CSWCCreatureStats::GetPortrait(int bUseAlignment)
 {
     CExoString sResRef;
-    C2DA* pPortraits = g_pRules->Get2DArrays()->GetPortraits();
+    C2DA* pPortraits = g_pRules->Get2DArrays()->GetPortrait();
     if (pPortraits == NULL) {
         return m_cPortrait;
     }

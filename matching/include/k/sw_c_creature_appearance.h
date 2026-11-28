@@ -28,23 +28,13 @@ public:
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0xc];
-    C2DA* m_pAppearanceTable;                       // 0x0c
-    C2DA* m_pGenderTable;                           // 0x10
-    char pad_0x14[0x44 - 0x14];
-    C2DA* m_pHeadTable;                             // 0x44
-    C2DA* GetAppearanceTable() { return m_pAppearanceTable; }
-    C2DA* GetGenderTable() { return m_pGenderTable; }
-    C2DA* GetHeadTable() { return m_pHeadTable; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DArrays* m_p2DArrays;                         // 0xb8
-    C2DArrays* Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays* m_p2DArrays;                         // 0xb8
+    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
 };
 
 

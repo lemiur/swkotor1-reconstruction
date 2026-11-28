@@ -49,20 +49,13 @@ public:
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0x9c];
-    C2DA *m_pFractionalCRTable;      // +0x9c
-    char pad_0xa0[0x8];
-    C2DA *m_pEncDifficultyTable;     // +0xa8
-    C2DA *GetFractionalCRTable() { return m_pFractionalCRTable; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DArrays *m_p2DArrays;          // +0xb8
-    C2DArrays *Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays *m_p2DArrays;          // +0xb8
+    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
 };
 
 #include "shared/globals.h"
@@ -410,7 +403,7 @@ void CSWSEncounter::ReadEncounterScriptsFromGff(CResGFF *pRes, CResStruct *pStru
 // FUNCTION: SWKOTOR 0x00593270
 void CSWSEncounter::LoadFractionalCRData()
 {
-    C2DA *pTable = g_pRules->Get2DArrays()->GetFractionalCRTable();
+    C2DA *pTable = g_pRules->Get2DArrays()->GetFractionalCR();
     if (pTable) {
         m_pFractionalCR = new CExoArrayList<float>;
         float fValue;

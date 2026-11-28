@@ -492,29 +492,14 @@ int BoxIntersect(Vector* pStart, Vector* pEnd, Vector* pMin, Vector* pMax); // 0
 // CSWArea at 0x0, CGameObject sub-object at 0x11c (only data placed here).
 #include "shared/two_da.h"
 
-class C2DAs {
-public:
-    char pad_0x0[0xc];
-    C2DA* m_pAppearance;                            // 0x0c
-    char pad_0x10[0x14 - 0x10];
-    C2DA* m_pSurfaceMaterial;                       // 0x14 (placeholder name)
-    char pad_0x18[0x24 - 0x18];
-    C2DA* m_pDoorTypes;                             // 0x24 (placeholder name)
-    C2DA* m_pGenericDoors;                          // 0x28 (placeholder name)
-    char pad_0x2c[0x88 - 0x2c];
-    C2DA* m_pVisualEffects;                         // 0x88
-
-    C2DA* GetAppearance() { return m_pAppearance; }
-    C2DA* GetDoorTypes() { return m_pDoorTypes; }
-    C2DA* GetGenericDoors() { return m_pGenericDoors; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DAs* m_p2DArrays;                             // 0xb8
+    CTwoDimArrays* m_p2DArrays;                             // 0xb8
 
-    C2DAs* Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
 };
 
 class CSWSArea {

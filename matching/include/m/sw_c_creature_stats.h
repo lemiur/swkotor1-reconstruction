@@ -52,11 +52,7 @@ public:
 
 #include "shared/two_da.h"
 
-class C2DAs {
-public:
-    char pad_0x0[0xc];
-    C2DA* m_pRacialTypes;                           // 0x0c
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWSkill {
 public:
@@ -173,7 +169,7 @@ public:
     CSWClass* m_lstClasses;                         // 0xac
     CSWRace* m_lstRaces;                            // 0xb0
     CSWSkill* m_lstSkills;                          // 0xb4
-    C2DAs* m_p2DArrays;                             // 0xb8
+    CTwoDimArrays* m_p2DArrays;                             // 0xb8
 };
 
 #include "shared/globals.h"

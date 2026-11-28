@@ -5,21 +5,7 @@
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x00[0xc];
-    C2DA *m_pRaceTable;                 // 0x0c
-    char pad_0x10[0x68];
-    C2DA *m_pCombatAnimations;          // 0x78
-    char pad_0x7c[0x68];
-    C2DA *m_pWeaponDischargeTable;      // 0xe4
-    C2DA *m_pDroidDischargeTable;       // 0xe8
-
-    C2DA *GetRaceTable() { return m_pRaceTable; }
-    C2DA *GetCombatAnimations() { return m_pCombatAnimations; }
-    C2DA *GetWeaponDischargeTable() { return m_pWeaponDischargeTable; }
-    C2DA *GetDroidDischargeTable() { return m_pDroidDischargeTable; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWBaseItemArray;
 
@@ -28,9 +14,9 @@ public:
     char pad_0x00[0x34];
     CSWBaseItemArray *m_pBaseItemArray; // 0x34
     char pad_0x38[0xb8 - 0x38];
-    C2DArrays *m_p2DArrays;             // 0xb8
+    CTwoDimArrays *m_p2DArrays;             // 0xb8
 
-    C2DArrays *Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
 };
 
 #include "shared/globals.h"
@@ -263,7 +249,7 @@ int CSWSCreature::IsCreature()
     int bCreature = 0;
     CExoString sModelType;
     CExoString sColumn("MODELTYPE");
-    g_pRules->Get2DArrays()->GetRaceTable()->GetCExoStringEntry(m_nAppearanceType, sColumn, &sModelType);
+    g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(m_nAppearanceType, sColumn, &sModelType);
     char c = sModelType[0];
     if (c == 'S' || c == 'L' || c == 's' || c == 'l')
         bCreature = 1;
@@ -356,13 +342,13 @@ CExoString CSWSCreature::GetWeaponDischargeRow(int nWeapon)
 {
     CExoString sRow(nWeapon);
     int bDroid = 0;
-    g_pRules->Get2DArrays()->GetWeaponDischargeTable()->GetINTEntry(sRow, "Droid", &bDroid);
+    g_pRules->Get2DArrays()->GetWeaponDischarge()->GetINTEntry(sRow, "Droid", &bDroid);
     if (bDroid) {
         CExoString sWeapon(nWeapon);
         CExoString sRace;
         CExoString sPrefix;
-        g_pRules->Get2DArrays()->GetRaceTable()->GetCExoStringEntry(m_nAppearanceType, "RACE", &sRace);
-        g_pRules->Get2DArrays()->GetDroidDischargeTable()->GetCExoStringEntry(sRace, sWeapon, &sPrefix);
+        g_pRules->Get2DArrays()->GetAppearance()->GetCExoStringEntry(m_nAppearanceType, "RACE", &sRace);
+        g_pRules->Get2DArrays()->GetDroidDischarge()->GetCExoStringEntry(sRace, sWeapon, &sPrefix);
         sRow = sPrefix + "_" + sRow;
     }
     else if (m_nAppearanceType == 3) {
@@ -376,7 +362,7 @@ int CSWSCreature::GetWeaponDischargeShots(int nWeapon)
 {
     CExoString sRow = GetWeaponDischargeRow(nWeapon);
     int nShots = 0;
-    g_pRules->Get2DArrays()->GetWeaponDischargeTable()->GetINTEntry(sRow, "Shots", &nShots);
+    g_pRules->Get2DArrays()->GetWeaponDischarge()->GetINTEntry(sRow, "Shots", &nShots);
     return nShots;
 }
 
@@ -385,7 +371,7 @@ int CSWSCreature::GetWeaponHitShots(int nWeapon)
 {
     CExoString sRow = GetWeaponDischargeRow(nWeapon);
     int nHits = 0;
-    g_pRules->Get2DArrays()->GetWeaponDischargeTable()->GetINTEntry(sRow, "Hits", &nHits);
+    g_pRules->Get2DArrays()->GetWeaponDischarge()->GetINTEntry(sRow, "Hits", &nHits);
     return nHits;
 }
 
@@ -394,7 +380,7 @@ int CSWSCreature::GetWeaponDischargeTime(int nWeapon, int nColumn)
 {
     CExoString sRow = GetWeaponDischargeRow(nWeapon);
     int nValue = 0;
-    g_pRules->Get2DArrays()->GetWeaponDischargeTable()->GetINTEntry(sRow, nColumn + 4, &nValue);
+    g_pRules->Get2DArrays()->GetWeaponDischarge()->GetINTEntry(sRow, nColumn + 4, &nValue);
     return nValue;
 }
 
@@ -403,7 +389,7 @@ int CSWSCreature::GetWeaponDischargeHand(int nWeapon, int nHand)
 {
     CExoString sRow = GetWeaponDischargeRow(nWeapon);
     CExoString sMask;
-    g_pRules->Get2DArrays()->GetWeaponDischargeTable()->GetCExoStringEntry(sRow, "SwitchMask", &sMask);
+    g_pRules->Get2DArrays()->GetWeaponDischarge()->GetCExoStringEntry(sRow, "SwitchMask", &sMask);
     return sMask.SubString(nHand, 1).AsINT();
 }
 

@@ -10,18 +10,13 @@
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0x2c];
-    C2DA *m_pPlaceablesTable;        // +0x2c
-    C2DA *GetPlaceablesTable() { return m_pPlaceablesTable; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DArrays *m_p2DArrays;          // +0xb8
-    C2DArrays *Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays *m_p2DArrays;          // +0xb8
+    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
 };
 
 #include "shared/globals.h"
@@ -162,7 +157,7 @@ int CSWSPlaceable::LoadBodyBag(unsigned char nAppearance)
     CExoString sName;
     int nStrRef;
     unsigned char bMissing =
-        !g_pRules->Get2DArrays()->GetPlaceablesTable()->GetINTEntry(nAppearance, "StrRef", &nStrRef);
+        !g_pRules->Get2DArrays()->GetPlaceables()->GetINTEntry(nAppearance, "StrRef", &nStrRef);
     if (bMissing)
         nStrRef = 0;
     sLocName.SetStrRef(nStrRef);

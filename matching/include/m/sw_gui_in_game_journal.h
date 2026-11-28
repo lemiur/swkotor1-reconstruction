@@ -69,18 +69,13 @@ public:
 
 #include "shared/two_da.h"
 
-class C2DAs {
-public:
-    char pad_0x0[0x104];
-    C2DA* m_pPlanets;                               // 0x104 (planets.2da)
-    C2DA* GetPlanets() { return m_pPlanets; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DAs* m_p2DArrays;                             // 0xb8
-    C2DAs* Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays* m_p2DArrays;                             // 0xb8
+    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
 };
 
 

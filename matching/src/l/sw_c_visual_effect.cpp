@@ -455,7 +455,7 @@ void CSWCVisualEffectOnObject::AttachVFXModelToTargetModel(CAurObject* pModel, C
                                                            const CExoString& sNode)
 {
     int bOrientationOff;
-    if (!g_pRules->Get2DArrays()->GetVisualEffectTable()->GetINTEntry(
+    if (!g_pRules->Get2DArrays()->GetVisualEffect()->GetINTEntry(
             CExoString(m_nEffect), "OrientationOff", &bOrientationOff)) {
         bOrientationOff = 0;
     }
@@ -638,15 +638,15 @@ void CSWCVisualEffectOnObject::StartVisualEffect()
         int nShakeType;
         float fShakeDuration;
         float fShakeDelay;
-        if (!g_pRules->Get2DArrays()->GetVisualEffectTable()->GetINTEntry(
+        if (!g_pRules->Get2DArrays()->GetVisualEffect()->GetINTEntry(
                 sRow, g_nVisualEffectCol_ShakeType, &nShakeType)) {
             nShakeType = 0;
         }
-        if (!g_pRules->Get2DArrays()->GetVisualEffectTable()->GetFLOATEntry(
+        if (!g_pRules->Get2DArrays()->GetVisualEffect()->GetFLOATEntry(
                 sRow, g_nVisualEffectCol_ShakeDuration, &fShakeDuration)) {
             fShakeDuration = 0.0f;
         }
-        if (!g_pRules->Get2DArrays()->GetVisualEffectTable()->GetFLOATEntry(
+        if (!g_pRules->Get2DArrays()->GetVisualEffect()->GetFLOATEntry(
                 sRow, g_nVisualEffectCol_ShakeDelay, &fShakeDelay)) {
             fShakeDelay = 0.0f;
         }
@@ -662,11 +662,11 @@ void CSWCVisualEffectOnObject::StartVisualEffect()
     CGameObject* pGameObject = g_pAppManager->GetClientExoApp()->GetGameObject(m_oidTargets[0]);
     CSWCObject* pObject = !pGameObject ? 0 : pGameObject->AsSWCObject();
     CExoString sRow(m_nEffect);
-    if (!g_pRules->Get2DArrays()->GetVisualEffectTable()->GetCExoStringEntry(
+    if (!g_pRules->Get2DArrays()->GetVisualEffect()->GetCExoStringEntry(
             sRow, g_nVisualEffectCol_SoundImpact, &sImpactSound)) {
         sImpactSound = "";
     }
-    if (!g_pRules->Get2DArrays()->GetVisualEffectTable()->GetCExoStringEntry(
+    if (!g_pRules->Get2DArrays()->GetVisualEffect()->GetCExoStringEntry(
             sRow, g_nVisualEffectCol_SoundDuration, &sDurationSound)) {
         sDurationSound = "";
     }

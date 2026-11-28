@@ -16,18 +16,13 @@ float GetFacing(const Vector &vOrientation);
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0x2c];
-    C2DA *m_pPlaceableTable;         // +0x2c
-    C2DA *GetPlaceableTable() { return m_pPlaceableTable; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DArrays *m_p2DArrays;          // +0xb8
-    C2DArrays *Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays *m_p2DArrays;          // +0xb8
+    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
 };
 
 #include "shared/globals.h"
@@ -104,13 +99,13 @@ void CSWSPlaceable::AddToArea(CSWSArea *pArea, const Vector &vPosition, int bRun
     CExoString sModelName;
     {
         int nPreciseUse;
-        g_pRules->Get2DArrays()->GetPlaceableTable()->GetINTEntry(GetAppearance(), "PreciseUse", &nPreciseUse);
+        g_pRules->Get2DArrays()->GetPlaceables()->GetINTEntry(GetAppearance(), "PreciseUse", &nPreciseUse);
         m_bPreciseUse = nPreciseUse == 1;
     }
     int nHostile;
-    g_pRules->Get2DArrays()->GetPlaceableTable()->GetINTEntry(GetAppearance(), "Hostile", &nHostile);
+    g_pRules->Get2DArrays()->GetPlaceables()->GetINTEntry(GetAppearance(), "Hostile", &nHostile);
     m_bHostile = nHostile == 1;
-    g_pRules->Get2DArrays()->GetPlaceableTable()->GetCExoStringEntry(GetAppearance(), "ModelName", &sModelName);
+    g_pRules->Get2DArrays()->GetPlaceables()->GetCExoStringEntry(GetAppearance(), "ModelName", &sModelName);
     CResRef cModel(sModelName);
     m_cWalkMesh.m_cResRef = cModel;
     if (m_cWalkMesh.LoadMesh(0)) {

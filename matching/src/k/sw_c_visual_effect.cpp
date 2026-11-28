@@ -26,18 +26,13 @@ public:
 
 #include "shared/two_da.h"
 
-class C2DAs {
-public:
-    char pad_0x0[0x88];
-    C2DA* m_pVisualEffects;                                          // +0x88
-    C2DA* GetVisualEffects() { return m_pVisualEffects; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DAs* m_p2DArrays;                                              // +0xB8
-    C2DAs* Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays* m_p2DArrays;                                              // +0xB8
+    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
 };
 
 #include "shared/globals.h"
@@ -133,7 +128,7 @@ int CSWCVisualEffect::LoadEffect(unsigned long nEffect)
     CExoString sModel;
     CExoString sRow((int)nEffect);
     int bOrient;
-    if (!g_pRules->Get2DArrays()->GetVisualEffects()->GetINTEntry(
+    if (!g_pRules->Get2DArrays()->GetVisualEffect()->GetINTEntry(
             sRow, g_nVisualEffectCol_OrientWithGround, &bOrient))
         bOrient = 0;
     if (bOrient)
@@ -142,36 +137,36 @@ int CSWCVisualEffect::LoadEffect(unsigned long nEffect)
         m_bOrient = 0;
     int bFound = 0;
     if ((((CClientExoAppVFX*)g_pAppManager->m_pClientExoApp)->GetClientOptions()->m_nGraphicsQuality & 0x80) == 0
-        && g_pRules->Get2DArrays()->GetVisualEffects()->GetCExoStringEntry(
+        && g_pRules->Get2DArrays()->GetVisualEffect()->GetCExoStringEntry(
             sRow, g_nVisualEffectCol_LowQuality, &sModel))
         bFound = 1;
-    else if (g_pRules->Get2DArrays()->GetVisualEffects()->GetCExoStringEntry(
+    else if (g_pRules->Get2DArrays()->GetVisualEffect()->GetCExoStringEntry(
             sRow, g_nVisualEffectCol_Imp_HeadCon_Node, &sModel))
         bFound = 1;
-    else if (g_pRules->Get2DArrays()->GetVisualEffects()->GetCExoStringEntry(
+    else if (g_pRules->Get2DArrays()->GetVisualEffect()->GetCExoStringEntry(
             sRow, g_nVisualEffectCol_Imp_Impact_Node, &sModel))
         bFound = 1;
-    else if (g_pRules->Get2DArrays()->GetVisualEffects()->GetCExoStringEntry(
+    else if (g_pRules->Get2DArrays()->GetVisualEffect()->GetCExoStringEntry(
             sRow, g_nVisualEffectCol_Imp_Root_M_Node, &sModel))
         bFound = 1;
-    else if (g_pRules->Get2DArrays()->GetVisualEffects()->GetCExoStringEntry(
+    else if (g_pRules->Get2DArrays()->GetVisualEffect()->GetCExoStringEntry(
             sRow, g_nVisualEffectCol_Imp_Root_S_Node, &sModel))
         bFound = 1;
-    else if (g_pRules->Get2DArrays()->GetVisualEffects()->GetCExoStringEntry(
+    else if (g_pRules->Get2DArrays()->GetVisualEffect()->GetCExoStringEntry(
             sRow, g_nVisualEffectCol_Imp_Root_L_Node, &sModel))
         bFound = 1;
-    else if (g_pRules->Get2DArrays()->GetVisualEffects()->GetCExoStringEntry(
+    else if (g_pRules->Get2DArrays()->GetVisualEffect()->GetCExoStringEntry(
             sRow, g_nVisualEffectCol_Imp_Root_H_Node, &sModel))
         bFound = 1;
     int nShakeType;
     float fDuration, fDelay;
-    if (!g_pRules->Get2DArrays()->GetVisualEffects()->GetINTEntry(
+    if (!g_pRules->Get2DArrays()->GetVisualEffect()->GetINTEntry(
             sRow, g_nVisualEffectCol_ShakeType, &nShakeType))
         nShakeType = 0;
-    if (!g_pRules->Get2DArrays()->GetVisualEffects()->GetFLOATEntry(
+    if (!g_pRules->Get2DArrays()->GetVisualEffect()->GetFLOATEntry(
             sRow, g_nVisualEffectCol_ShakeDuration, &fDuration))
         fDuration = 0.0f;
-    if (!g_pRules->Get2DArrays()->GetVisualEffects()->GetFLOATEntry(
+    if (!g_pRules->Get2DArrays()->GetVisualEffect()->GetFLOATEntry(
             sRow, g_nVisualEffectCol_ShakeDelay, &fDelay))
         fDelay = 0.0f;
     if (nShakeType == 1) {
@@ -205,7 +200,7 @@ void CSWCVisualEffect::SetAnimation(unsigned short nAnimation)
         fSpeed = 1.0f;
     if (nAnimation == 1) {
         CExoString sSound;
-        if (!g_pRules->Get2DArrays()->GetVisualEffects()->GetCExoStringEntry(sRow, "SoundImpact", &sSound))
+        if (!g_pRules->Get2DArrays()->GetVisualEffect()->GetCExoStringEntry(sRow, "SoundImpact", &sSound))
             sSound = "";
         g_pExoSound->Play3DOneShotSound(sSound, m_vPosition, 1.5f, 13, 0, 0, 0.0f, 0.0f);
         if (m_pModel) {
@@ -217,7 +212,7 @@ void CSWCVisualEffect::SetAnimation(unsigned short nAnimation)
         }
     } else if (nAnimation == 3) {
         CExoString sSound;
-        if (!g_pRules->Get2DArrays()->GetVisualEffects()->GetCExoStringEntry(sRow, "SoundCessation", &sSound))
+        if (!g_pRules->Get2DArrays()->GetVisualEffect()->GetCExoStringEntry(sRow, "SoundCessation", &sSound))
             sSound = "";
         g_pExoSound->Play3DOneShotSound(sSound, m_vPosition, 1.5f, 13, 0, 0, 0.0f, 0.0f);
         if (m_pSound) {
@@ -235,7 +230,7 @@ void CSWCVisualEffect::SetAnimation(unsigned short nAnimation)
         }
     } else {
         CExoString sSound;
-        if (!g_pRules->Get2DArrays()->GetVisualEffects()->GetCExoStringEntry(sRow, "SoundDuration", &sSound))
+        if (!g_pRules->Get2DArrays()->GetVisualEffect()->GetCExoStringEntry(sRow, "SoundDuration", &sSound))
             sSound = "";
         m_pSound = new CExoSoundSource(sSound);
         if (m_pSound) {

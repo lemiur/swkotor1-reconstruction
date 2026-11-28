@@ -23,18 +23,13 @@ public:
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0x28];
-    C2DA *m_pDoorTable;              // +0x28
-    C2DA *GetDoorTable() { return m_pDoorTable; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DArrays *m_p2DArrays;          // +0xb8
-    C2DArrays *Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays *m_p2DArrays;          // +0xb8
+    CTwoDimArrays *Get2DArrays() { return m_p2DArrays; }
 };
 
 #include "shared/globals.h"
@@ -193,7 +188,7 @@ void CSWSDoor::PostProcess()
     }
     if (m_b3C0) {
         CExoString sAnim;
-        if (!g_pRules->Get2DArrays()->GetDoorTable()->GetCExoStringEntry(m_nAppearance, "StaticAnim",
+        if (!g_pRules->Get2DArrays()->GetGenericDoors()->GetCExoStringEntry(m_nAppearance, "StaticAnim",
                                                                        &sAnim))
             sAnim = "";
         if (sAnim.CompareNoCase("busted"))

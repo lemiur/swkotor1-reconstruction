@@ -11,17 +11,13 @@ extern "C" double __cdecl fabs(double);
 
 #include "shared/two_da.h"
 
-class C2DAs {
-public:
-    char pad_0x0[0x74];
-    C2DA* m_pCameraStyles;                          // 0x74
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
-    C2DAs* Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
     char pad_0x0[0xb8];
-    C2DAs* m_p2DArrays;                             // 0xb8
+    CTwoDimArrays* m_p2DArrays;                             // 0xb8
 };
 
 #include "shared/globals.h"
@@ -218,7 +214,7 @@ void CSWPlayerControlCamRelative::Init()
     m_fCameraDistance = 480.0f;
     C2DA* pCameraStyles;
     int nCameraStyle = g_pAppManager->m_pClientExoApp->GetModule()->GetArea()->m_nCameraStyle;
-    pCameraStyles = g_pRules->Get2DArrays()->m_pCameraStyles;
+    pCameraStyles = g_pRules->Get2DArrays()->m_pCameraStyle;
     pCameraStyles->GetFLOATEntry(nCameraStyle, "MaxTurnRate", &m_fMaxTurnRate);
     pCameraStyles->GetFLOATEntry(nCameraStyle, "MinTurnRate", &m_fMinTurnRate);
     m_vVelocity = Vector(0.0f, 0.0f, 0.0f);

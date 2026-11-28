@@ -50,18 +50,13 @@ CAurObject* NewCAurObject(const char* szModel, const char* szName, int a, int b)
 
 #include "shared/two_da.h"
 
-class C2DArrays {
-public:
-    char pad_0x0[0x3c];
-    C2DA* m_pAnimations;                            // 0x3c
-    C2DA* GetAnimations() { return m_pAnimations; }
-};
+#include "shared/two_dim_arrays.h"
 
 class CSWRules {
 public:
     char pad_0x0[0xb8];
-    C2DArrays* m_p2DArrays;                         // 0xb8
-    C2DArrays* Get2DArrays() { return m_p2DArrays; }
+    CTwoDimArrays* m_p2DArrays;                         // 0xb8
+    CTwoDimArrays* Get2DArrays() { return m_p2DArrays; }
 };
 
 #include "shared/globals.h"

@@ -44,7 +44,7 @@ void CSWCDoor::UpdateAnimation()
                 || (unsigned short)animation == 0x149) {
                 CExoString sSound;
                 int nRow = m_n124;
-                C2DAs* p2DArrays = g_pRules->m_p2DArrays;
+                CTwoDimArrays* p2DArrays = g_pRules->m_p2DArrays;
                 C2DA* pTable;
                 if (nRow == 0) {
                     nRow = m_n125;
