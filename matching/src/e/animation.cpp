@@ -161,8 +161,6 @@ LookAtAnimation::~LookAtAnimation()
 
 // FUNCTION: SWKOTOR 0x00487170 SYMBOL: ??_GLookAtAnimation@@UAEPAXI@Z
 
-// Make sure the AnimTreeRun vtable (and its scalar deleting dtor) is emitted.
-AnimTreeRun* NewAnimTreeRun() { return new AnimTreeRun; }
 
 // FUNCTION: SWKOTOR 0x00481880
 void AnimationProcess(MaxTree* pTree, void* pData)

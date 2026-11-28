@@ -3,20 +3,6 @@
 void* operator new(unsigned int n);
 void operator delete(void* p);
 
-class CAurTextureBasic {
-public:
-    CAurTextureBasic() {}
-    virtual ~CAurTextureBasic();
-};
-
-// MSVC emits the vftable (and with it the scalar deleting destructor) in
-// the TU that instantiates the constructor; ~CAurTextureBasic itself lives
-// elsewhere and is called, not inlined.
-CAurTextureBasic* NewAurTextureBasic() { return new CAurTextureBasic; }
-
-// FUNCTION: SWKOTOR 0x004233C0
-/* CAurTextureBasic::`scalar deleting destructor'( */
-
 class CGameEffect {
 public:
     char pad_0x00[0x78];

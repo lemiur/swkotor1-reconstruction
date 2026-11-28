@@ -154,7 +154,6 @@ public:
 // FUNCTION: SWKOTOR 0x00678B00 SYMBOL: ??_G?$CResHelper@VCResSSF@@$0IAM@@@UAEPAXI@Z
 template class CResHelper<CResSSF, 2060>;
 
-CResHelper<CResSSF, 2060>* NewResHelperSSF() { return new CResHelper<CResSSF, 2060>; }
 
 // FUNCTION: SWKOTOR 0x00678820
 int CSoundSet::GetStrres(unsigned short nIndex, STR_RES& strRes)
@@ -212,7 +211,6 @@ CSoundSet::~CSoundSet()
 }
 
 // FUNCTION: SWKOTOR 0x00678EA0 SYMBOL: ??_GCSoundSet@@UAEPAXI@Z
-CSoundSet* NewSoundSet(const CResRef& cResRef) { return new CSoundSet(cResRef); }
 
 // FUNCTION: SWKOTOR 0x00678C10
 CSoundSetList::CSoundSetList()

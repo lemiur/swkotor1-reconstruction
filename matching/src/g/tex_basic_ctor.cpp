@@ -78,3 +78,5 @@ CAurTextureBasic::CAurTextureBasic(char* szName, char* szFile)
     m_nMemoryUsage = -1;
     m_bMemoryDirty = 1;
 }
+
+// FUNCTION: SWKOTOR 0x004233C0 SYMBOL: ??_GCAurTextureBasic@@UAEPAXI@Z

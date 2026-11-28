@@ -48,7 +48,6 @@ class CExoLinkedListNode;
 #include "shared/exo_linked_list.h"
 
 
-
 #include "shared/sws_player_luo_item.h"
 
 class CSWSPlayerLUOInventory {
@@ -95,47 +94,6 @@ CPathfindInformation::~CPathfindInformation()
 {
     Shutdown();
 }
-
-// ---------------------------------------------------------------------------
-// Scalar deleting destructors whose destructor lives elsewhere: MSVC emits
-// the vftable (and ??_G) in the TU that instantiates the constructor.
-
-class CVirtualMachineInternal {
-public:
-    CVirtualMachineInternal() {}
-    virtual ~CVirtualMachineInternal();
-};
-CVirtualMachineInternal *NewVirtualMachineInternal() { return new CVirtualMachineInternal; }
-
-// FUNCTION: SWKOTOR 0x005D4C10 SYMBOL: ??_GCVirtualMachineInternal@@UAEPAXI@Z
-
-class CRes {
-public:
-    CRes();
-    virtual ~CRes();
-    char pad_0x4[0x24];
-};
-
-class CResNCS : public CRes {
-public:
-    CResNCS() {}
-    virtual ~CResNCS();
-};
-CResNCS *NewResNCS() { return new CResNCS; }
-
-// FUNCTION: SWKOTOR 0x005D4C90 SYMBOL: ??_GCResNCS@@UAEPAXI@Z
-
-class CResLYT;
-
-template <class T, int nType>
-class CResHelper {
-public:
-    CResHelper() {}
-    virtual ~CResHelper();
-};
-CResHelper<CResLYT, 3000> *NewResHelperLYT() { return new CResHelper<CResLYT, 3000>; }
-
-// FUNCTION: SWKOTOR 0x005DE750 SYMBOL: ??_G?$CResHelper@VCResLYT@@$0LLI@@@UAEPAXI@Z
 
 // ---------------------------------------------------------------------------
 

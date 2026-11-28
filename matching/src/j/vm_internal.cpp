@@ -357,6 +357,8 @@ CVirtualMachineInternal::~CVirtualMachineInternal()
         DeleteScript(&m_pVirtualMachineScript[i]);
 }
 
+// FUNCTION: SWKOTOR 0x005D4C10 SYMBOL: ??_GCVirtualMachineInternal@@UAEPAXI@Z
+
 // FUNCTION: SWKOTOR 0x005D2260
 int CVirtualMachineInternal::ReadScriptFile(CExoString* sScriptName)
 {

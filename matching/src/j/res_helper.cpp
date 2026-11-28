@@ -14,13 +14,11 @@
 // CResHelper<T, nType>::SetResRef (j/res_helper.h)
 
 // FUNCTION: SWKOTOR 0x005D1C20 SYMBOL: ??_G?$CResHelper@VCResNCS@@$0HNK@@@UAEPAXI@Z
-CResHelper<CResNCS, 2010>* NewResHelperNCS() { return new CResHelper<CResNCS, 2010>; }
-
 // FUNCTION: SWKOTOR 0x005DAF30 SYMBOL: ??_G?$CResHelper@VCResWave@@$03@@UAEPAXI@Z
-CResHelper<CResWave, 4>* NewResHelperWave() { return new CResHelper<CResWave, 4>; }
-
 // FUNCTION: SWKOTOR 0x005D1240 SYMBOL: ??_G?$CResHelper@VCResNSS@@$0HNJ@@@UAEPAXI@Z
-CResHelper<CResNSS, 2009>* NewResHelperNSS() { return new CResHelper<CResNSS, 2009>; }
+// FUNCTION: SWKOTOR 0x005DE750 SYMBOL: ??_G?$CResHelper@VCResLYT@@$0LLI@@@UAEPAXI@Z
+// The explicit instantiations below emit the vtables and these scalar
+// deleting destructors.
 
 template class CResHelper<CResWave, 4>;
 template class CResHelper<CResLYT, 3000>;
