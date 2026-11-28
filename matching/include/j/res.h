@@ -6,22 +6,7 @@
 
 #include "shared/res_ref.h"
 
-class CRes {
-public:
-    CRes();                                         // 0x00406460
-    virtual ~CRes();                                // 0x00409D40
-    virtual int OnResourceFreed();
-
-    int IsLoaded();                                 // 0x004064B0
-    int Request();                                  // 0x00408620
-    void* Demand();                                 // 0x00409B10
-    int Release();                                  // 0x00409B80
-    int CancelRequest();                            // 0x00409B00
-
-    char pad_0x4[0xc];
-    void* m_pResource;                              // 0x10
-    char pad_0x14[0x14];
-};
+#include "shared/res.h"
 
 class CExoResMan {
 public:
@@ -55,9 +40,6 @@ public:
     CResWave();
     virtual ~CResWave();
     virtual int OnResourceFreed();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot0C();
-    virtual void VirtualSlot10();
     virtual void* GetWaveData();                    // vftable +0x14
 
     int m_n28;                                      // 0x28

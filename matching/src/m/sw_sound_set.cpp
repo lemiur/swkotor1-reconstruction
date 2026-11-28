@@ -5,19 +5,7 @@
 
 #include "shared/res_ref.h"
 
-class CRes {
-public:
-    CRes();                                         // 0x00406460
-    virtual ~CRes();                                // 0x00409D40
-
-    void* GetData();                                // 0x004064A0
-    int IsLoaded();                                 // 0x004064B0
-    int Request();                                  // 0x00408620
-    int Release();                                  // 0x00409B80
-    int CancelRequest();                            // 0x00409B00
-
-    char pad_0x4[0x24];
-};
+#include "shared/res.h"
 
 // Sound set resource (restype 2060, .ssf). Descriptive name.
 class CResSSF : public CRes {
@@ -205,7 +193,7 @@ CSoundSet::CSoundSet(const CResRef& cResRef)
 // FUNCTION: SWKOTOR 0x00678BA0
 CSoundSet::~CSoundSet()
 {
-    if (m_pRes && m_pRes->IsLoaded()) {
+    if (m_pRes && m_pRes->GetDemands()) {
         m_pRes->Release();
     }
 }

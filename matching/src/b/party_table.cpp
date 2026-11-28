@@ -784,7 +784,7 @@ void CSWPartyTable::CreateParty()
         m_aNPCObjectIds[m_nControlledNPC] = pServer->GetPlayerCreatureId();
     }
     CResGFF* pRes = new CResGFF(0, "INV ", "INVENTORY");
-    if (pRes->GetLoaded()) {
+    if (pRes->GetData()) {
         if (!m_pItems) {
             m_pItems = new CItemRepository(pServer->GetPlayerCreatureId(), 1);
         }

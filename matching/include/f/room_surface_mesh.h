@@ -28,14 +28,7 @@ Vector operator*(const Quaternion &q, const Vector &v);
 
 
 
-class CRes {
-public:
-    virtual ~CRes();
-    void *Demand();
-    int Release();
-    int Dump(int bForce);
-    char pad_0x4[0x2c];
-};
+#include "shared/res.h"
 
 class CExoResMan {
 public:
@@ -99,6 +92,8 @@ public:
     virtual ~CResMDL();
     char *GetMDLDataPtr();
     int GetMDLSize();
+    int m_n28;                       // +0x28
+    int m_n2C;                       // +0x2c
     int m_n30;                       // +0x30
 };
 
@@ -109,6 +104,8 @@ public:
     int IsBinary();
     char *GetBWMDataPtr();
     int GetBWMSize();
+    int m_bLoaded;                   // +0x28
+    int m_nDataSize;                 // +0x2c
     char *m_pData;                   // +0x30
     CSWWalkMeshHeader *m_pHeader;    // +0x34
 };

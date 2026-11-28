@@ -8,14 +8,7 @@ class CExoLocString;
 
 #include "shared/res_ref.h"
 
-class CRes {
-public:
-    virtual ~CRes();
-    int Demand();                                                       // 0x00409B10
-    int Dump(int bForce);                                               // 0x00409B40
-    int Release();                                                      // 0x00409B80
-    int GetLoaded();                                                    // 0x004064A0
-};
+#include "shared/res.h"
 
 class CExoResMan {
 public:
@@ -82,7 +75,7 @@ public:
     int WriteFieldVOID(CResStruct* pStruct, void* pData, unsigned long nSize, char* szLabel); // 0x00412C10
     int WriteGFFFile(CExoString& sFileName, unsigned short nType);      // 0x00413030
 
-    char pad_0x4[0x89];
+    char pad_0x28[0x65];
     char m_pFileType[4];                                                // 0x8d
     char pad_0x91[0x3];
     int m_bLoaded;                                                      // 0x94

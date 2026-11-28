@@ -24,14 +24,7 @@ public:
 
 #include "shared/res_struct.h"
 
-class CRes {
-public:
-    virtual ~CRes();                                // 0x00409D40
-    void* Demand();                                 // 0x00409B10
-    int Release();                                  // 0x00409B80
-
-    char pad_0x4[0x24];
-};
+#include "shared/res.h"
 
 class CResGFF : public CRes {
 public:

@@ -2,17 +2,7 @@
 
 extern "C" __declspec(dllimport) void __stdcall AIL_mem_free_lock(void *ptr);
 
-class CRes {
-public:
-    CRes();
-    virtual ~CRes();
-    virtual int OnResourceFreed();
-    int Release();
-
-    char pad_0x4[0xc];
-    void *m_pResource;       // +0x10
-    char pad_0x14[0x14];
-};
+#include "shared/res.h"
 
 class CResWave : public CRes {
 public:

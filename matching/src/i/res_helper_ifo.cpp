@@ -6,12 +6,7 @@ class CExoString;
 
 #include "shared/res_ref.h"
 
-class CRes {
-public:
-    virtual ~CRes();
-    int Request();                                  // 0x00408620
-    int CancelRequest();                            // 0x00409B00
-};
+#include "shared/res.h"
 
 class CExoResMan {
 public:
@@ -25,7 +20,7 @@ class CResGFF : public CRes {
 public:
     CResGFF();                                      // 0x004105A0
     virtual ~CResGFF();
-    char m_pad4[0xa0 - 4];
+    char pad_0x28[0xa0 - 0x28];
 };
 
 class CResIFO : public CResGFF {

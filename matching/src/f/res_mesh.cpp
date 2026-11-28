@@ -43,19 +43,7 @@ CSWSClient::~CSWSClient()
 // ---------------------------------------------------------------------------
 // CSWCollisionMesh and the door / placeable surface meshes
 
-class CRes {
-public:
-    CRes();
-    virtual ~CRes();
-
-    char pad_0x4[0xc];
-    char *m_pResource;               // +0x10
-    char pad_0x14[0x4];
-    int m_nSize;                     // +0x18
-    char pad_0x1c[0x4];
-    int m_n20;                       // +0x20
-    char pad_0x24[0x4];
-};
+#include "shared/res.h"
 
 #include "shared/exo_string.h"
 
@@ -200,7 +188,7 @@ CResMDL::CResMDL()
     m_n28 = 0;
     m_n2C = 0;
     m_n30 = 0;
-    m_n20 = 1;
+    m_bHeaderPrefix = 1;
 }
 
 // FUNCTION: SWKOTOR 0x005CEA80
@@ -242,9 +230,9 @@ int CResBWM::OnResourceServiced()
     if (m_bLoaded)
         return 1;
     m_nDataSize = m_nSize;
-    m_pData = m_pResource;
-    m_pHeader = m_pResource;
-    if (strncmp(m_pResource, "BWM V1.0", 8))
+    m_pData = (char *)m_pResource;
+    m_pHeader = (char *)m_pResource;
+    if (strncmp((char *)m_pResource, "BWM V1.0", 8))
         m_pHeader = 0;
     m_bLoaded = 1;
     return 1;

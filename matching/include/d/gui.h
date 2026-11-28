@@ -22,12 +22,7 @@ extern "C" int __cdecl strcmp(const char* a, const char* b);
 
 #include "shared/vector.h"
 
-class CRes {
-public:
-    virtual ~CRes();
-    void* Demand();                                 // 0x00409b10
-    int Release();                                  // 0x00409b80
-};
+#include "shared/res.h"
 
 class CResGFF : public CRes {
 public:
@@ -39,7 +34,7 @@ public:
     float ReadFieldFLOAT(CResStruct* pStruct, char* szLabel, int& bSuccess, float fDefault); // 0x00411d00
     CResRef ReadFieldCResRef(CResStruct* pStruct, char* szLabel, int& bSuccess, const CResRef& cDefault); // 0x00411e10
     Vector ReadFieldVector(CResStruct* pStruct, char* szLabel, int& bSuccess, const Vector& vDefault); // 0x004122a0
-    char pad_0x04[0x9c];
+    char pad_0x28[0x78];
 };
 
 template <class T>

@@ -1,19 +1,7 @@
 // CResSSF: the sound set resource (restype 2060, .ssf; vtable 0x00758000).
 // Descriptive class name (bucket m's sw_sound_set.cpp uses the same).
 
-class CRes {
-public:
-    CRes();                                         // 0x00406460
-    virtual ~CRes();                                // 0x00409D40
-    virtual void* GetData();                        // 0x04 (0x00406490)
-    virtual int v08();                              // 0x08
-    virtual int OnResourceFreed();                  // 0x0c
-    virtual int OnResourceServiced();               // 0x10
-
-    char pad_0x4[0xc];
-    void* m_pResource;                              // 0x10
-    char pad_0x14[0x14];
-};
+#include "shared/res.h"
 
 class CResSSF : public CRes {
 public:

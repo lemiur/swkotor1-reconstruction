@@ -6,12 +6,7 @@
 
 #include "shared/res_struct.h"
 
-class CRes {
-public:
-    CRes();                                                         // 0x00406460
-    virtual ~CRes();
-    char m_pad4[0x28 - 4];
-};
+#include "shared/res.h"
 
 class CResGFF : public CRes {
 public:

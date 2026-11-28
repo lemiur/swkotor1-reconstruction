@@ -9,33 +9,7 @@
 #include "shared/res_ref.h"
 
 // vtable 0x0073D86C
-class CRes {
-public:
-    CRes();                                         // 0x00406460
-    virtual ~CRes();                                // 0x00409D40
-    virtual int GetFixedResourceSize();             // 0x00406490
-    virtual int GetFixedResourceDataOffset();       // 0x0063E7F0
-    virtual int OnResourceFreed();                  // +0x0c
-    virtual int OnResourceServiced();               // +0x10
-
-    int GetDemands();                               // 0x004064B0
-    int Request();                                  // 0x00408620
-    int CancelRequest();                            // 0x00409B00
-    void* Demand();                                 // 0x00409B10
-    int ReadRaw(int nSize, char* pBuffer);          // 0x00409B20
-    int Release();                                  // 0x00409B80
-
-    unsigned short m_nDemands;                      // 0x04
-    unsigned short m_nRequests;                     // 0x06
-    unsigned long m_nID;                            // 0x08
-    unsigned long m_nStatus;                        // 0x0c
-    void* m_pResource;                              // 0x10
-    class CExoKeyEntry* m_pKeyEntry;                // 0x14
-    long m_nSize;                                   // 0x18
-    unsigned long m_nRefs;                          // 0x1c
-    int m_bHeaderPrefix;                            // 0x20
-    int m_bLargePrefix;                             // 0x24
-};
+#include "shared/res.h"
 
 class CExoResMan {
 public:

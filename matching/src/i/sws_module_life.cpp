@@ -11,11 +11,7 @@
 
 #include "shared/res_ref.h"
 
-class CRes {
-public:
-    virtual ~CRes();
-    int Release();                                  // 0x00409B80
-};
+#include "shared/res.h"
 
 class CResIFO : public CRes {
 public:

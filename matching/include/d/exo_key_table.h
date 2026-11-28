@@ -94,36 +94,7 @@ public:
 };
 
 // vtable 0x0073d86c
-class CRes {
-public:
-    CRes();                                         // 0x00406460
-    virtual ~CRes();
-    virtual int GetFixedResourceSize();             // 0x04
-    virtual int GetFixedResourceDataOffset();       // 0x08
-    virtual int OnResourceFreed();                  // 0x0c
-    virtual int OnResourceServiced();               // 0x10
-    unsigned short m_nDemands;      // 0x04
-    unsigned short m_nRequests;     // 0x06
-    unsigned long m_nID;            // 0x08
-    unsigned long m_nStatus;        // 0x0c
-    void* m_pResource;              // 0x10
-    class CExoKeyEntry* m_pKeyEntry; // 0x14
-    long m_nSize;                   // 0x18
-    unsigned long m_nRefs;          // 0x1c
-    int m_bHeaderPrefix;            // 0x20
-    int m_bLargePrefix;             // 0x24
-
-    unsigned long GetStatus();                      // 0x00405040
-    void* GetData();                                // 0x004064a0
-    void GetResRef(CResRef& cResRef, unsigned short& nType); // 0x004064c0
-    int Request();                                  // 0x00408620
-    int CancelRequest();                            // 0x00409b00
-    void* Demand();                                 // 0x00409b10
-    int Release();                                  // 0x00409b80
-    void Dump(int bRemove);         // 0x00409b40
-    int GetDemands();               // 0x004064b0
-    int ReadRaw(int nSize, char* pBuffer); // 0x00409b20
-};
+#include "shared/res.h"
 
 class CExoKeyEntry {
 public:

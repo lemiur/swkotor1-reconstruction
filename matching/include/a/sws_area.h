@@ -79,12 +79,7 @@ public:
 
 #include "shared/res_struct.h"
 
-class CRes {
-public:
-    virtual ~CRes();
-    void* Demand();                                 // 0x00409B10
-    int Release();                                  // 0x00409B80
-};
+#include "shared/res.h"
 
 class CExoString;
 class CExoLocString;
@@ -101,7 +96,7 @@ public:
     int GetListElement(CResStruct* pStruct, CResList* pList, unsigned long nIndex); // 0x00411990
     int GetStructFromStruct(CResStruct* pOut, CResStruct* pStruct, char* szLabel); // 0x00411A10
 
-    char pad_0x4[0x94 - 0x4];
+    char pad_0x28[0x94 - 0x28];
     int m_bLoaded94;                                // 0x94 (placeholder name)
     char pad_0x98[0xa0 - 0x98];
     int ReadFieldINT(CResStruct* pStruct, char* szLabel, int& bSuccess, int nDefault);         // 0x00411C90

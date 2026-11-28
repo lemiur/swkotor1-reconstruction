@@ -477,11 +477,7 @@ CSWSAreaOfEffectObject::~CSWSAreaOfEffectObject()
 
 // ---------------------------------------------------------------------------
 
-class CRes {
-public:
-    virtual ~CRes();
-    void Release();
-};
+#include "shared/res.h"
 
 class CExoResMan {
 public:
@@ -515,7 +511,7 @@ class CResWOK : public CRes {
 public:
     unsigned long GetType() { return m_pHeader ? m_pHeader->m_nType : 0; }
     Vector GetUse1() { return m_pHeader ? m_pHeader->m_vUse1 : Vector(0.0f, 0.0f, 0.0f); }
-    char pad_0x4[0x2c];
+    char pad_0x28[0x8];
     char *m_pData;                   // +0x30
     CResWOKHeader *m_pHeader;        // +0x34
 };

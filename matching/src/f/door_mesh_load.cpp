@@ -4,11 +4,7 @@
 
 #include "shared/vector.h"
 
-class CRes {
-public:
-    virtual ~CRes();
-    char pad_0x4[0x24];
-};
+#include "shared/res.h"
 
 class CResBWM : public CRes {
 public:

@@ -30,11 +30,7 @@ public:
     virtual void RemoveSource(void* pSource);       // 0x2c
 };
 
-class CRes {
-public:
-    void* Demand();                                 // 0x00409B10
-    int Release();                                  // 0x00409B80
-};
+#include "shared/res.h"
 
 class CSoundSet {
 public:

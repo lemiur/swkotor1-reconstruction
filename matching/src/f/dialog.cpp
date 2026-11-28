@@ -10,10 +10,7 @@ extern "C" double ceil(double x);
 
 #include "shared/exo_loc_string.h"
 
-class CRes {
-public:
-    void GetResRef(CResRef *pResRef, unsigned short *pType);
-};
+#include "shared/res.h"
 
 class CResGFFStruct;
 
@@ -301,7 +298,7 @@ void CSWSDialog::InitializePsuedoRandomCameraAngles(CRes *pRes)
     unsigned short nType;
     unsigned long nSum = 0;
     int i;
-    pRes->GetResRef(&cResRef, &nType);
+    pRes->GetResRef(cResRef, nType);
     cResRef.CopyToString(sResRef);
     for (i = 0; i < sResRef.GetLength(); i++)
         nSum += ((int)pow(10.0, i) + 1) * sResRef[i];

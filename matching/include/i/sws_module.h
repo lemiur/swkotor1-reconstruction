@@ -106,15 +106,7 @@ extern "C" int strcmp(const char* a, const char* b);
 
 #include "shared/res_struct.h"
 
-class CRes {
-public:
-    CRes();                                         // 0x00406460
-    virtual ~CRes();
-    void CancelRequest();                           // 0x00409B00
-    void* Demand();                                 // 0x00409B10
-    int Release();                                  // 0x00409B80
-    char m_pad4[0x28 - 4];
-};
+#include "shared/res.h"
 
 class CExoStringList {
 public:

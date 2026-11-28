@@ -14,7 +14,7 @@ int CExoSoundSourceInternal::Demand()
     if (!m_pRes) {
         return 0;
     }
-    if (m_bDemanded && m_pRes->IsLoaded()) {
+    if (m_bDemanded && m_pRes->GetDemands()) {
         return 1;
     }
     m_bDemanded = m_pRes->Demand() != 0;

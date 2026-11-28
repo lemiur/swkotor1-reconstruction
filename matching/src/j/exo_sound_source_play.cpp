@@ -74,7 +74,7 @@ int CExoSoundSourceInternal::Play(int bNoInterrupt, int bRestart)
             PLAY_FAILED()
         }
         if (m_pRes) {
-            SoundTrace(m_pRes->IsLoaded(), sName.CStr());
+            SoundTrace(m_pRes->GetDemands(), sName.CStr());
         }
         AILSOUNDINFO info;
         AIL_WAV_info(m_pRes->GetWaveData(), &info);
