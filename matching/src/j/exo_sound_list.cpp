@@ -473,11 +473,11 @@ void CExoSoundInternal::ApplyVolumes(int nMs)
     while (pos) {
         if (p) {
             p->SetVolume(p->m_nVolume, nMs, 1.0f);
-            if (p->m_n1C) {
+            if (p->m_b3D) {
                 if (m_bUseEAX && AIL_3D_room_type(m_hProvider) && AIL_3D_room_type(m_hProvider) != -1) {
-                    AIL_set_3D_sample_effects_level(p->m_pVoice->m_hSample, GetEffectsLevel());
+                    AIL_set_3D_sample_effects_level(p->m_p3DVoice->m_hSample, GetEffectsLevel());
                 } else {
-                    AIL_set_3D_sample_effects_level(p->m_pVoice->m_hSample, 0.0f);
+                    AIL_set_3D_sample_effects_level(p->m_p3DVoice->m_hSample, 0.0f);
                 }
             }
         }

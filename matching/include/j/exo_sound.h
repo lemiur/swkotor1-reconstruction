@@ -136,46 +136,7 @@ public:
 };
 
 // Size 0xA0.
-class CExoSoundSourceInternal {
-public:
-    CExoSoundSourceInternal(CExoSoundInternal* pSound);         // 0x005DAF50
-    virtual ~CExoSoundSourceInternal();
-
-    void SetResRef(const CResRef& cResRef, int bFlag);          // 0x005D5E90
-    unsigned long GetProperty0x28();                // 0x005D64F0
-    unsigned long GetOneShotDelay();                // 0x005D6500
-    unsigned long GetProperty0x64();                // 0x005D6510
-    unsigned char GetProperty0x85();                // 0x005D6520
-    int IsHardwarePlayingSoundPleaseDontUseThis();  // 0x005DB0E0
-    void SetLooping(int bLooping);                  // 0x005DB130
-    void Stop();                                    // 0x005DB2B0
-    void SetPosition(const Vector& vPos);           // 0x005DB2C0
-    void Set3D(int b3D);                            // 0x005DB320
-    int Play(int a, int b);                         // 0x005DB4D0
-    void SetVolume(unsigned char nVolume, int nMs, float fScale);   // 0x005DB800
-    int SetFixedVariance(float fVariance);          // 0x005DB980
-    void SetPitchVariance(float fVariance);         // 0x005DBA40
-    void SetPriorityGroup(unsigned char nGroup);    // 0x005DBB20
-
-    char pad_0x4[0x20];
-    unsigned long m_n24;                            // 0x24
-    unsigned long m_n28;                            // 0x28
-    char pad_0x2c[0x9];
-    unsigned char m_nPriorityGroup;                 // 0x35
-    char pad_0x36[0xe];
-    CExoSoundInternal* m_pSound;                    // 0x44
-    char pad_0x48[0x10];
-    unsigned long m_n58;                            // 0x58
-    unsigned long m_nOneShotDelay;                  // 0x5c
-    char pad_0x60[0x4];
-    unsigned long m_n64;                            // 0x64
-    char pad_0x68[0x4];
-    unsigned long m_n6C;                            // 0x6c
-    unsigned long m_n70;                            // 0x70
-    char pad_0x74[0x11];
-    unsigned char m_n85;                            // 0x85
-    char pad_0x86[0x1a];
-};
+#include "shared/exo_sound_source_internal.h"
 
 // Size 0x84.
 class CExoStreamingSoundSourceInternal {
@@ -235,7 +196,7 @@ public:
     void Stop();
     int SetFixedVariance(float fVariance);
     unsigned long GetProperty0x24();
-    void SetProperty0x70(unsigned long a, unsigned long b);
+    void SetProperty0x70(float a, float b);
     void SetResRef(const CResRef& cResRef, int bFlag);
 
     CExoSoundSourceInternal* m_pInternal;           // 0x04

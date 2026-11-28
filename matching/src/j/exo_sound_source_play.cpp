@@ -24,7 +24,7 @@ inline CExoSoundVoice* GetFree2DVoice(CExoSoundInternal* pSound, unsigned char n
 
 #define PLAY_FAILED()                                                          \
     {                                                                          \
-        if (m_n28) {                                                           \
+        if (m_bDeleteWhenDone) {                                                           \
             m_bPlayFailed = 1;                                                 \
         }                                                                      \
         return m_n58;                                                          \

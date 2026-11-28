@@ -312,17 +312,17 @@ CExoSoundSource::CExoSoundSource(const CResRef& cResRef)
 unsigned long CExoSoundSource::GetProperty0x24()
 {
     if (m_pInternal)
-        return m_pInternal->m_n24;
+        return m_pInternal->m_bLooping;
     return 0;
 }
 
 // FUNCTION: SWKOTOR 0x005D61A0
-void CExoSoundSource::SetProperty0x70(unsigned long a, unsigned long b)
+void CExoSoundSource::SetProperty0x70(float a, float b)
 {
     CExoSoundSourceInternal* pInternal = m_pInternal;
     if (pInternal) {
-        pInternal->m_n70 = a;
-        pInternal->m_n6C = b;
+        pInternal->m_fMinDistance = a;
+        pInternal->m_fMaxDistance = b;
     }
 }
 

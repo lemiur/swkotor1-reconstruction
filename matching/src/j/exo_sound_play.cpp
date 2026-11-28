@@ -11,7 +11,7 @@ int CExoSoundInternal::PlayOneShotSound(const CResRef& cResRef, unsigned char nG
     }
     CExoSoundSourceInternal* pSource = new CExoSoundSourceInternal(this);
     pSource->SetResRef(cResRef, 0);
-    pSource->m_n28 = 1;
+    pSource->m_bDeleteWhenDone = 1;
     pSource->SetPriorityGroup(nGroup);
     if (nVolume) {
         pSource->SetVolume(nVolume, 0, 1.0f);
@@ -65,7 +65,7 @@ int CExoSoundInternal::PlayOneShotSoundAt(const CResRef& cResRef, Vector vPos, u
     }
     CExoSoundSourceInternal* pSource = new CExoSoundSourceInternal(this);
     pSource->SetResRef(cResRef, 0);
-    pSource->m_n28 = 1;
+    pSource->m_bDeleteWhenDone = 1;
     pSource->Set3D(1);
     pSource->SetPriorityGroup(nGroup);
     pSource->SetPosition(vPos);

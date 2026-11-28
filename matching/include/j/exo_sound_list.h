@@ -110,31 +110,7 @@ struct CExoSoundVoice {
     unsigned long m_nC;                             // 0x0c
 };
 
-class CExoSoundSourceInternal {
-public:
-    virtual ~CExoSoundSourceInternal();
-    int IsHardwarePlayingSoundPleaseDontUseThis();  // 0x005DB0E0
-    void Pause();                                   // 0x005DB150
-    void Resume();                                  // 0x005DB1C0
-    void ShutDownSource();                          // 0x005DB210
-    int GetIgnorePause();                           // 0x0063E7F0 (folded return 0)
-    void SetVolume(unsigned char nVolume, int nMs, float fScale);   // 0x005DB800
-
-    char pad_0x4[0x8];
-    CResRef m_cResRef;                              // 0x0c
-    unsigned long m_n1C;                            // 0x1c
-    char pad_0x20[0x4];
-    int m_bLooping;                                 // 0x24
-    int m_bDeleteWhenDone;                          // 0x28
-    char pad_0x2c[0x8];
-    unsigned char m_nList;                          // 0x34
-    unsigned char m_nPriorityGroup;                 // 0x35
-    char pad_0x36[0x6];
-    CExoSoundVoice* m_pVoice;                       // 0x3c
-    CExoLinkedListPosition m_pos;                   // 0x40
-    char pad_0x44[0x41];
-    unsigned char m_nVolume;                        // 0x85
-};
+#include "shared/exo_sound_source_internal.h"
 
 class CExoStreamingSoundSourceInternal {
 public:

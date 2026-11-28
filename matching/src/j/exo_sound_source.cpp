@@ -47,7 +47,7 @@ CExoSoundSourceInternal::CExoSoundSourceInternal(CExoSoundInternal* pSound)
     m_b3D = 0;
     m_bLooping = 0;
     m_nVolume = g_nDefaultSourceVolume;
-    m_n28 = 0;
+    m_bDeleteWhenDone = 0;
     m_p3DVoice = 0;
     m_p2DVoice = 0;
     m_nRestartPosition = 0;

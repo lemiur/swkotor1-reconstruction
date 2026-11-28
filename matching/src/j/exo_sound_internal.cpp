@@ -63,7 +63,7 @@ CPriorityGroup* CExoSoundInternal::GetPriorityGroup(unsigned char nGroup)
 // FUNCTION: SWKOTOR 0x005D64F0
 unsigned long CExoSoundSourceInternal::GetProperty0x28()
 {
-    return m_n28;
+    return m_bDeleteWhenDone;
 }
 
 // FUNCTION: SWKOTOR 0x005D6500
@@ -75,13 +75,13 @@ unsigned long CExoSoundSourceInternal::GetOneShotDelay()
 // FUNCTION: SWKOTOR 0x005D6510
 unsigned long CExoSoundSourceInternal::GetProperty0x64()
 {
-    return m_n64;
+    return m_nDelayStart;
 }
 
 // FUNCTION: SWKOTOR 0x005D6520
 unsigned char CExoSoundSourceInternal::GetProperty0x85()
 {
-    return m_n85;
+    return m_nVolume;
 }
 
 // FUNCTION: SWKOTOR 0x005D6530
